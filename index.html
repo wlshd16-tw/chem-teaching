@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>高中化學課堂互動教學系統｜多章節總目錄</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f5fa;
+      --border: #d9e2ec;
+      --text: #102a43;
+      --text-muted: #486581;
+      --primary: #1d4ed8;
+      --primary-light: #dbeafe;
+      --primary-dark: #1e3a8a;
+      --accent: #0d9488;
+      --accent-light: #ccfbf1;
+      --warn: #d97706;
+      --warn-light: #fef3c7;
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --shadow: 0 10px 28px rgba(16, 42, 67, 0.08);
+      --radius: 16px;
+    }
+
+    body.dark-mode {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-alt: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --text-muted: #cbd5e1;
+      --primary: #60a5fa;
+      --primary-light: rgba(96, 165, 250, 0.18);
+      --primary-dark: #93c5fd;
+      --accent: #2dd4bf;
+      --accent-light: rgba(45, 212, 191, 0.18);
+      --warn: #fbbf24;
+      --warn-light: rgba(251, 191, 36, 0.18);
+      --success: #4ade80;
+      --success-light: rgba(74, 222, 128, 0.18);
+      --shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; }
+    html.zoom-lg { font-size: 19px; }
+
+    body {
+      font-family: "Noto Sans TC", "Microsoft JhengHei", "PingFang TC", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-size: 0.76rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.16s ease;
+      font-family: inherit;
+    }
+
+    .btn:hover {
+      border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+      border-color: var(--primary-dark);
+      color: #fff;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 28px 22px 56px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #0f766e 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 34px 32px;
+      box-shadow: var(--shadow);
+      margin-bottom: 26px;
+    }
+
+    .hero h1 {
+      font-size: 2rem;
+      font-weight: 900;
+      margin: 10px 0 8px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      opacity: 0.92;
+      max-width: 760px;
+      font-size: 0.98rem;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .filter-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s ease;
+    }
+
+    .pill-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .chapter-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .chapter-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .chapter-card.ready:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+    }
+
+    .chapter-card.pending {
+      opacity: 0.72;
+      border-style: dashed;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .ch-code {
+      font-size: 0.8rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 7px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .status-ready {
+      background: var(--success-light);
+      color: var(--success);
+    }
+
+    .status-pending {
+      background: var(--surface-alt);
+      color: var(--text-muted);
+    }
+
+    .ch-title {
+      font-size: 1.24rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .ch-desc {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .topic-list {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .topic-tag {
+      font-size: 0.78rem;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+    }
+
+    .url-hint {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .footer-note {
+      margin-top: 32px;
+      padding: 16px 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .footer-note strong { color: var(--text); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-badge">高中化學</span>
+      <span>課堂互動教學系統・多章節總目錄</span>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn" id="btn-zoom" onclick="toggleZoom()">🔎 投影大字</button>
+      <button class="btn" id="btn-dark" onclick="toggleDark()">🌙 深色投影</button>
+      <button class="btn" onclick="toggleFullscreen()">⛶ 全螢幕</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="brand-badge">高中選修化學・線上授課入口</span>
+      <h1>高中化學課堂互動教學系統</h1>
+      <p>整合微觀粒子動畫、即時物理化學模擬、隨堂點擊填空、分頁電子白板與歷屆大考實戰測驗。點選下方章節卡片即可直接進入課堂投影片模式。</p>
+      <div class="hero-meta">
+        <a class="btn btn-primary" href="./ch03/" style="background:#0d9488; border-color:#0d9488;">▶ 立即進入：第三章 液態與溶液</a>
+        <span style="font-size:0.86rem; opacity:0.88;" id="ready-summary"></span>
+      </div>
+    </section>
+
+    <div class="filter-bar">
+      <h2 class="section-title">📚 課程章節目錄</h2>
+      <div class="filter-pills">
+        <button class="pill-btn active" onclick="setFilter('all', this)">全部章節</button>
+        <button class="pill-btn" onclick="setFilter('ready', this)">已上線授課</button>
+        <button class="pill-btn" onclick="setFilter('pending', this)">規劃中</button>
+      </div>
+    </div>
+
+    <section class="chapter-grid" id="chapter-grid"></section>
+
+    <div class="footer-note">
+      <strong>💡 教師擴充說明：</strong>
+      往後新增其他章節時，只要將新的 HTML 檔上傳到對應資料夾（例如 <code>ch01/index.html</code>、<code>ch02/index.html</code>、<code>ch04/index.html</code>），並在本頁 <code>index.html</code> 的 <code>CHAPTERS</code> 清單將該章節改為 <code>ready: true</code>，即可立刻透過固定網址授課。
+    </div>
+  </main>
+
+  <script>
+    const CHAPTERS = [
+      {
+        code: "CH 1",
+        folder: "ch01/",
+        title: "第一章 物質的組成與反應",
+        desc: "原子量、分子量、莫耳計量、限量試劑與化學反應計量互動模擬。",
+        topics: ["化學計量", "限量試劑", "反應熱"],
+        version: "規劃中",
+        ready: false
+      },
+      {
+        code: "CH 2",
+        folder: "ch02/",
+        title: "第二章 氣體",
+        desc: "波以耳定律、查理定律、理想氣體方程式、道耳頓分壓與氣體動力論。",
+        topics: ["氣體定律", "分壓定律", "氣體擴散"],
+        version: "規劃中",
+        ready: false
+      },
+      {
+        code: "CH 3",
+        folder: "ch03/",
+        title: "第三章 液態與溶液",
+        desc: "水的性質與加熱曲線、水/CO₂ 三相圖、亨利定律、拉午耳定律、依數性質、實驗 3、電解質 i 值與指考實戰。",
+        topics: ["加熱曲線", "三相圖", "亨利定律", "拉午耳定律", "依數性質", "滲透壓", "廷得耳效應"],
+        version: "v2.8",
+        ready: true
+      },
+      {
+        code: "CH 4",
+        folder: "ch04/",
+        title: "第四章 反應速率",
+        desc: "碰撞學說、活化能、濃度與溫度對反應速率的影響、催化劑與速率定律式。",
+        topics: ["碰撞學說", "活化能", "速率定律"],
+        version: "規劃中",
+        ready: false
+      },
+      {
+        code: "CH 5",
+        folder: "ch05/",
+        title: "第五章 化學平衡",
+        desc: "可逆反應、平衡常數 K、反應商數 Q 與勒沙特列原理動態平衡模擬。",
+        topics: ["動態平衡", "平衡常數", "勒沙特列原理"],
+        version: "規劃中",
+        ready: false
+      },
+      {
+        code: "CH 6",
+        folder: "ch06/",
+        title: "第六章 酸鹼與鹽類水溶液",
+        desc: "布忍斯特-羅瑞酸鹼、pH 值計算、緩衝溶液與酸鹼滴定曲線互動模擬。",
+        topics: ["弱酸解離", "緩衝溶液", "滴定曲線"],
+        version: "規劃中",
+        ready: false
+      }
+    ];
+
+    let currentFilter = "all";
+
+    function renderChapters() {
+      const grid = document.getElementById("chapter-grid");
+      const readyCount = CHAPTERS.filter(c => c.ready).length;
+      document.getElementById("ready-summary").textContent =
+        `目前已上線 ${readyCount} 個章節 ／ 共規劃 ${CHAPTERS.length} 個章節`;
+
+      const filtered = CHAPTERS.filter(ch => {
+        if (currentFilter === "ready") return ch.ready;
+        if (currentFilter === "pending") return !ch.ready;
+        return true;
+      });
+
+      grid.innerHTML = filtered.map(ch => `
+        <article class="chapter-card ${ch.ready ? "ready" : "pending"}">
+          <div>
+            <div class="card-top">
+              <span class="ch-code">${ch.code}</span>
+              <span class="status-badge ${ch.ready ? "status-ready" : "status-pending"}">
+                ${ch.ready ? `✅ 已上線 ${ch.version}` : "🕒 建置中"}
+              </span>
+            </div>
+            <h3 class="ch-title">${ch.title}</h3>
+            <p class="ch-desc">${ch.desc}</p>
+            <ul class="topic-list">
+              ${ch.topics.map(t => `<li class="topic-tag">${t}</li>`).join("")}
+            </ul>
+          </div>
+          <div class="card-footer">
+            <span class="url-hint">/${ch.folder}</span>
+            ${ch.ready
+              ? `<a class="btn btn-primary" href="./${ch.folder}">進入授課 →</a>`
+              : `<span style="font-size:0.84rem; color:var(--text-muted); font-weight:700;">尚未上傳教材</span>`}
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function setFilter(filter, btn) {
+      currentFilter = filter;
+      document.querySelectorAll(".pill-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderChapters();
+    }
+
+    function toggleDark() {
+      document.body.classList.toggle("dark-mode");
+      document.getElementById("btn-dark").textContent =
+        document.body.classList.contains("dark-mode") ? "☀️ 淺色模式" : "🌙 深色投影";
+    }
+
+    function toggleZoom() {
+      document.documentElement.classList.toggle("zoom-lg");
+      document.getElementById("btn-zoom").textContent =
+        document.documentElement.classList.contains("zoom-lg") ? "🔎 標準字體" : "🔎 投影大字";
+    }
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {});
+      else document.exitFullscreen().catch(() => {});
+    }
+
+    renderChapters();
+  </script>
+</body>
+</html>
