@@ -3,10 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>選修化學｜第三章 液態與溶液（電子白板 36px 超大圖形版 v3.0）</title>
+<title>選修化學｜第三章 液態與溶液（電子白板 36px 超大圖形版 v3.1）</title>
 <style>
 /* =====================================================================
-   第三章 液態與溶液｜電子白板 36px 超大圖形版 v3.0
+   第三章 液態與溶液｜電子白板 36px 超大圖形版 v3.1
    與第二章 電化學 v11.1 採用完全一致之電子白板教學架構：
    1. 預設基準 36px 粗體優先（可切 40px 超巨 / 32px 標準），後排清晰可辨
    2. 嚴格單頁投影片禁止上下捲動（一頁一畫面 + 平滑 fitPage 保底）
@@ -400,12 +400,12 @@ input[type="range"] { accent-color: var(--primary); cursor: pointer; height: 24p
   padding: 4px; display: flex; justify-content: center; align-items: center; overflow: hidden;
 }
 .sim-canvas {
-  width: 100%; height: auto; max-height: calc(100vh - 238px); object-fit: contain; display: block;
+  width: 100%; height: auto; max-height: calc(100vh - 182px); object-fit: contain; display: block;
 }
 .svg-frame {
   background: var(--svg-bg); border-radius: 12px; border: 2px solid var(--border); padding: 8px;
 }
-.svg-frame svg { width: 100%; height: auto; max-height: calc(100vh - 190px); display: block; margin: 0 auto; }
+.svg-frame svg { width: 100%; height: auto; max-height: calc(100vh - 160px); display: block; margin: 0 auto; }
 
 .readout-bar {
   display: flex; flex-wrap: wrap; gap: 10px;
@@ -593,7 +593,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
     <a class="btn" href="../" title="返回多章節總目錄">🏠 <span class="btn-label-hide">總目錄</span></a>
     <button type="button" class="btn" id="btn-sidebar" onclick="toggleSidebar()" title="開啟／收合頁次目錄 (M)">☰ <span class="btn-label-hide">目錄</span></button>
     <div class="brand" onclick="goToSlide(0)" title="返回第三章首頁">
-      <span class="brand-badge">液態與溶液 v3.0</span>
+      <span class="brand-badge">液態與溶液 v3.1</span>
       <span>36px 超大圖形版</span>
     </div>
   </div>
@@ -627,7 +627,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 <!-- ==================== 導覽 ==================== -->
 <section class="slide active" data-sid="home" data-title="課程總覽：第三章 液態與溶液" data-group="導覽" data-lesson="home">
   <div class="cover-hero">
-    <span class="brand-badge">選修化學・電子白板 36px 超大圖形版 v3.0</span>
+    <span class="brand-badge">選修化學・電子白板 36px 超大圖形版 v3.1</span>
     <h1>第三章　液態與溶液（電子白板互動版）</h1>
     <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;">
       <button type="button" class="btn btn-accent" onclick="goToLesson('lesson1', 1)">▶ 開始 3-1 水的性質</button>
@@ -833,7 +833,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l1-sim-heating" data-title="🎬 互動：加熱曲線與晶格斷鍵" data-lesson="lesson1" data-group="第 1 節｜3-1 水的性質">
   <div class="slide-header">
-    <h2><span class="section-pill">3-1.1 互動</span> 加熱曲線與晶格斷鍵模擬（真實比熱 S液 ＞ S固 ≈ S氣）</h2>
+    <h2><span class="section-pill">3-1.1 互動</span> 加熱曲線與晶格斷鍵（真實比熱比例）</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -853,7 +853,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-heating" class="sim-canvas" width="1060" height="335"></canvas>
+      <canvas id="canvas-heating" class="sim-canvas" width="1060" height="365"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">區段：<span id="heat-seg">AB 段（固態升溫）</span></div>
@@ -946,7 +946,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l1-sim-phase" data-title="🎬 互動：水與 CO₂ 三相圖探索器" data-lesson="lesson1" data-group="第 1 節｜3-1 水的性質">
   <div class="slide-header">
-    <h2><span class="section-pill">3-1.2 互動</span> 水與 CO₂ 三相圖探索器（可直接點擊或拖曳座標！）</h2>
+    <h2><span class="section-pill">3-1.2 互動</span> 水與 CO₂ 三相圖（可直接點擊拖曳）</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -966,7 +966,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-phase" class="sim-canvas" width="1060" height="355" style="cursor:crosshair;"></canvas>
+      <canvas id="canvas-phase" class="sim-canvas" width="1060" height="405" style="cursor:crosshair;"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">物質：<span id="phase-sub-name">純水 (H₂O)</span></div>
@@ -1019,7 +1019,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l1-sim-henry" data-title="🎬 互動：亨利定律與潛水夫病" data-lesson="lesson1" data-group="第 1 節｜3-1 水的性質">
   <div class="slide-header">
-    <h2><span class="section-pill">3-1.3 互動</span> 亨利定律 (Henry's Law) 與潛水夫病模擬</h2>
+    <h2><span class="section-pill">3-1.3 互動</span> 亨利定律與潛水夫病模擬</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1036,7 +1036,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       <button type="button" class="btn" style="border-color:var(--danger); color:var(--danger);" onclick="triggerDiverDemo()">🤿 模擬潛水夫快速上浮（減壓病）</button>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-henry" class="sim-canvas" width="1060" height="330"></canvas>
+      <canvas id="canvas-henry" class="sim-canvas" width="1060" height="370"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">溶解質量 m=kP：<span id="henry-m">1.00 m₀</span></div>
@@ -1175,7 +1175,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-vp-temp" class="sim-canvas" width="1060" height="340"></canvas>
+      <canvas id="canvas-vp-temp" class="sim-canvas" width="1060" height="395"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">同溫蒸氣壓：<span id="vpt-order">乙醚 (545) ＞ 乙醇 (65) ＞ 水 (24 torr)</span></div>
@@ -1209,7 +1209,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l2-sim-vp" data-title="🎬 互動：托里切利／活塞／相對濕度" data-lesson="lesson2" data-group="第 2 節｜3-2 蒸氣壓與拉午耳">
   <div class="slide-header">
-    <h2><span class="section-pill">3-2 互動</span> 托里切利水銀柱・密閉活塞 (96指考)・相對濕度模擬</h2>
+    <h2><span class="section-pill">3-2 互動</span> 托里切利・密閉活塞・相對濕度</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1243,7 +1243,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-vp" class="sim-canvas" width="1060" height="335" style="cursor:pointer;"></canvas>
+      <canvas id="canvas-vp" class="sim-canvas" width="1060" height="375" style="cursor:pointer;"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">即時觀測：<span id="vp-readout-1">水：水銀柱高 736 mmHg → 飽和蒸氣壓 = 24 torr</span></div>
@@ -1254,7 +1254,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l2-sim-raoult" data-title="🎬 互動：拉午耳阻擋與三杯平衡" data-lesson="lesson2" data-group="第 2 節｜3-2 蒸氣壓與拉午耳">
   <div class="slide-header">
-    <h2><span class="section-pill">3-2.1 互動</span> 非揮發性溶質阻擋效應 ＆ 密閉三杯平衡模擬</h2>
+    <h2><span class="section-pill">3-2.1 互動</span> 溶質阻擋效應 ＆ 密閉三杯平衡</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1273,7 +1273,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-raoult" class="sim-canvas" width="1060" height="330"></canvas>
+      <canvas id="canvas-raoult" class="sim-canvas" width="1060" height="355"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill" id="raoult-pill-1">25°C 純水蒸氣壓 P°A：<span>23.8 mmHg</span></div>
@@ -1310,7 +1310,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-raoult-graph" class="sim-canvas" width="1060" height="335"></canvas>
+      <canvas id="canvas-raoult-graph" class="sim-canvas" width="1060" height="395"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">溶劑 X_A：<span id="rg-xa">0.90</span> ｜ 溶質 X_B：<span id="rg-xb-out">0.10</span></div>
@@ -1467,7 +1467,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-raoult-ex1" class="sim-canvas" width="1060" height="390"></canvas>
+      <canvas id="canvas-raoult-ex1" class="sim-canvas" width="1060" height="405"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">階段：<span id="ex1-stage">步驟 ① 初態比較：PA (23.80) ＞ PB (23.38) ＞ PC (22.58 mmHg)</span></div>
@@ -1479,7 +1479,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l2-sim-ideal" data-title="🎬 互動：理想溶液與正負偏差" data-lesson="lesson2" data-group="第 2 節｜3-2 蒸氣壓與拉午耳">
   <div class="slide-header">
-    <h2><span class="section-pill">3-2.2 互動</span> 理想溶液、正偏差與負偏差（含共沸點反轉）</h2>
+    <h2><span class="section-pill">3-2.2 互動</span> 理想溶液、正負偏差與共沸反轉</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1501,7 +1501,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-ideal" class="sim-canvas" width="1060" height="345"></canvas>
+      <canvas id="canvas-ideal" class="sim-canvas" width="1060" height="400"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill" id="ideal-pill-1">溶液總壓 Ptotal：<span id="ideal-pt">69.6 mmHg</span></div>
@@ -1617,7 +1617,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l3-sim-bp" data-title="🎬 互動：沸點上升與凝固點下降" data-lesson="lesson3" data-group="第 3 節｜3-3 依數與滲透壓">
   <div class="slide-header">
-    <h2><span class="section-pill">3-3.1 互動</span> 沸點上升 (ΔT<sub>b</sub>) 與凝固點下降 (ΔT<sub>f</sub>) 相圖位移</h2>
+    <h2><span class="section-pill">3-3.1 互動</span> 沸點上升與凝固點下降相圖位移</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1638,7 +1638,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-bp" class="sim-canvas" width="1060" height="360"></canvas>
+      <canvas id="canvas-bp" class="sim-canvas" width="1060" height="410"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">溶質：<span id="bp-sol-name">葡萄糖 (i=1)</span></div>
@@ -1708,15 +1708,15 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
         <line x1="88" y1="290" x2="510" y2="290" stroke="var(--text)" stroke-width="3"/>
         <line x1="88" y1="54" x2="495" y2="54" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 4"/>
         <text x="16" y="61" font-size="22" fill="var(--text)" font-weight="900">760</text>
-        <text x="12" y="162" font-size="20" fill="var(--text-muted)" font-weight="800">蒸氣壓</text>
+        <text x="8" y="162" font-size="24" fill="var(--text)" font-weight="900">蒸氣壓</text>
         <text x="48" y="238" font-size="25" fill="var(--danger)" font-weight="900">P</text>
         <!-- Curves a, b, c -->
         <path d="M 135 162 Q 210 124 242 54" fill="none" stroke="var(--primary)" stroke-width="5"/>
         <path d="M 162 218 Q 282 174 338 54" fill="none" stroke="var(--accent)" stroke-width="5"/>
         <path d="M 192 276 Q 355 210 442 54" fill="none" stroke="var(--danger)" stroke-width="5"/>
-        <text x="234" y="42" font-size="25" font-weight="900" fill="var(--primary)">a (純溶劑)</text>
-        <text x="334" y="42" font-size="25" font-weight="900" fill="var(--accent)">b</text>
-        <text x="438" y="42" font-size="25" font-weight="900" fill="var(--danger)">c</text>
+        <text x="242" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="var(--primary)">a (純)</text>
+        <text x="338" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="var(--accent)">b</text>
+        <text x="442" y="42" text-anchor="middle" font-size="26" font-weight="900" fill="var(--danger)">c</text>
         <!-- Dashed guides -->
         <line x1="242" y1="54" x2="242" y2="290" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5"/>
         <line x1="338" y1="54" x2="338" y2="290" stroke="var(--text-muted)" stroke-width="2" stroke-dasharray="6 5"/>
@@ -1755,7 +1755,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       <svg viewBox="0 0 520 340">
         <line x1="92" y1="26" x2="92" y2="275" stroke="var(--text)" stroke-width="3"/>
         <line x1="92" y1="275" x2="495" y2="275" stroke="var(--text)" stroke-width="3"/>
-        <text x="10" y="34" font-size="20" fill="var(--text)" font-weight="900">fp (°C)</text>
+        <text x="6" y="36" font-size="24" fill="var(--text)" font-weight="900">fp (°C)</text>
         <text x="42" y="74" font-size="22" fill="var(--text)" font-weight="900">6.0</text>
         <text x="42" y="142" font-size="22" fill="var(--text)" font-weight="900">4.0</text>
         <text x="42" y="210" font-size="22" fill="var(--text)" font-weight="900">2.0</text>
@@ -1841,7 +1841,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
         <line x1="92" y1="160" x2="174" y2="160" stroke="var(--danger)" stroke-width="3" stroke-dasharray="6 4"/>
         <line x1="174" y1="160" x2="280" y2="188" stroke="var(--danger)" stroke-width="3.5" stroke-dasharray="7 4"/>
         <circle cx="174" cy="160" r="9" fill="var(--danger)"/>
-        <text x="360" y="324" font-size="21" fill="var(--text-muted)" font-weight="900">冷卻時間 (t)</text>
+        <text x="350" y="326" font-size="25" fill="var(--text)" font-weight="900">冷卻時間 (t)</text>
       </svg>
     </div>
     <div class="example-card">
@@ -1877,7 +1877,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l3-sim-exp3" data-title="🎬 互動：實驗 3 冷卻曲線與過冷外插" data-lesson="lesson3" data-group="第 3 節｜3-3 依數與滲透壓">
   <div class="slide-header">
-    <h2><span class="section-pill">實驗 3 互動</span> 純水與尿素冷卻曲線 ＆ 過冷現象四步驟外插法</h2>
+    <h2><span class="section-pill">實驗 3 互動</span> 實驗 3 冷卻曲線 ＆ 過冷外插法</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.54–55</span></div>
   </div>
   <div class="sim-box">
@@ -1891,7 +1891,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
       </div>
     </div>
     <div class="sim-canvas-wrap">
-      <canvas id="canvas-exp3" class="sim-canvas" width="1060" height="335"></canvas>
+      <canvas id="canvas-exp3" class="sim-canvas" width="1060" height="395"></canvas>
     </div>
     <div class="readout-bar">
       <div class="readout-pill">冷劑配方：<span>碎冰 : 食鹽 ≈ 3 : 1（約 -12°C）</span></div>
@@ -1943,7 +1943,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l3-sim-osm" data-title="🎬 互動：滲透壓、逆滲透與紅血球" data-lesson="lesson3" data-group="第 3 節｜3-3 依數與滲透壓">
   <div class="slide-header">
-    <h2><span class="section-pill">3-3.2 互動</span> 半透膜滲透、逆滲透 (RO) ＆ 37°C 紅血球張力</h2>
+    <h2><span class="section-pill">3-3.2 互動</span> 滲透壓、逆滲透 ＆ 37°C 紅血球</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -2034,7 +2034,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l4-sim-vh" data-title="🎬 互動：凡特荷夫因子 i 解離與偶合" data-lesson="lesson4" data-group="第 4 節｜3-4 電解質與膠體">
   <div class="slide-header">
-    <h2><span class="section-pill">3-4 互動</span> 凡特荷夫因子 (i)、解離度 (α) ＆ 苯中醋酸偶合</h2>
+    <h2><span class="section-pill">3-4 互動</span> 凡特荷夫因子 i ＆ 醋酸偶合</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -2113,7 +2113,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 
 <section class="slide" data-sid="l4-sim-tyndall" data-title="🎬 互動：膠體廷得耳效應與凝聚" data-lesson="lesson4" data-group="第 4 節｜3-4 電解質與膠體">
   <div class="slide-header">
-    <h2><span class="section-pill">延伸互動</span> 膠體溶液廷得耳效應雷射模擬 ＆ 電解質凝聚</h2>
+    <h2><span class="section-pill">延伸互動</span> 膠體廷得耳效應與電解質凝聚</h2>
     <div class="slide-header-right">
       <span class="page-ref">講義 p.14</span>
       <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
@@ -2289,8 +2289,8 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
         <line x1="62" y1="205" x2="345" y2="205" stroke="var(--text)" stroke-width="2.5"/>
         <line x1="62" y1="132" x2="335" y2="132" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 4"/>
         <text x="12" y="138" font-size="18" fill="var(--text)" font-weight="900">1.0</text>
-        <text x="8" y="34" font-size="16" fill="var(--text-muted)" font-weight="900">P(atm)</text>
-        <text x="260" y="238" font-size="17" fill="var(--text-muted)" font-weight="900">溫度 (°C)</text>
+        <text x="4" y="34" font-size="20" fill="var(--text)" font-weight="900">P(atm)</text>
+        <text x="248" y="242" font-size="20" fill="var(--text)" font-weight="900">溫度 (°C)</text>
         <path d="M 74 198 Q 108 192 138 172" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
         <line x1="138" y1="172" x2="108" y2="28" stroke="var(--danger)" stroke-width="4"/>
         <path d="M 138 172 Q 214 164 256 132 T 325 38" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
@@ -2496,7 +2496,7 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
 <script>
 
 /* =====================================================================
-   第三章 液態與溶液（電子白板 36px 超大圖形版 v3.0）— 統一投影片與白板引擎
+   第三章 液態與溶液（電子白板 36px 超大圖形版 v3.1）— 統一投影片與白板引擎
    ===================================================================== */
 const CONST_DATA = [
   { cat: "溶劑 K 值", name: "水 (H₂O)", val: "Kb=0.52 ｜ Kf=1.86 °C/m", note: "正常沸點 100.0°C、凝固點 0.0°C" },
@@ -2542,7 +2542,7 @@ function fitPage() {
   s.style.overflowY = "hidden";
   const H = s.clientHeight, h = wrap.offsetHeight;
   if (H > 0 && h > H + 2) {
-    const sc = Math.max(0.62, (H - 4) / h);
+    const sc = Math.max(0.50, (H - 4) / h);
     wrap.style.width = (100 / sc) + "%";
     wrap.style.transform = `scale(${sc})`;
   }
@@ -3067,12 +3067,12 @@ function initCanvasPointerEvents() {
     const setFromEvent = (e) => {
       const rect = pc.getBoundingClientRect();
       const lw = parseInt(pc.dataset.logicalW || 1060, 10);
-      const lh = parseInt(pc.dataset.logicalH || 355, 10);
+      const lh = parseInt(pc.dataset.logicalH || 405, 10);
       const x = (e.clientX - rect.left) * (lw / rect.width);
       const y = (e.clientY - rect.top) * (lh / rect.height);
-      if (x < 90 || x > 730 || y < 34 || y > 304) return;
-      phaseT = Math.max(0, Math.min(100, ((x - 90) / 640) * 100));
-      phaseP = Math.max(0, Math.min(100, ((304 - y) / 270) * 100));
+      if (x < 114 || x > 710 || y < 52 || y > 332) return;
+      phaseT = Math.max(0, Math.min(100, ((x - 114) / 596) * 100));
+      phaseP = Math.max(0, Math.min(100, ((332 - y) / 280) * 100));
       document.getElementById('phase-t').value = phaseT.toFixed(1);
       document.getElementById('phase-p').value = phaseP.toFixed(1);
       drawPhaseCanvas();
@@ -3206,7 +3206,7 @@ function drawHeatingCanvas(dt = 0.016) {
   const bx = 28, by = 34, bw = 265, bh = 248;
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.2;
   ctx.strokeRect(bx, by, bw, bh);
-  ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('微觀粒子與晶格斷鍵模擬', bx + 48, 22);
 
   // Burner Flame
@@ -3216,7 +3216,7 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.moveTo(bx + bw / 2 - 14, by + bh + 28);
   ctx.quadraticCurveTo(bx + bw / 2, by + bh + 2 - flamePulse, bx + bw / 2 + 14, by + bh + 28);
   ctx.closePath(); ctx.fill();
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('穩定熱源 (Q ∝ t)', bx + bw / 2 + 20, by + bh + 24);
 
   const liqFrac = heatingProgress < 6 ? 0 : heatingProgress < 20 ? (heatingProgress - 6) / 14 : 1;
@@ -3269,12 +3269,12 @@ function drawHeatingCanvas(dt = 0.016) {
 
   // Middle: Energy Bars
   const ex = 322, ey = 58, eh = 212;
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
   ctx.fillText('能量分配 (示意)', ex + 10, 22);
   const isRising = m.phase === 's' || m.phase === 'l' || m.phase === 'g';
   ctx.fillStyle = tc.grid; ctx.fillRect(ex + 12, ey, 38, eh);
   ctx.fillStyle = tc.amber; ctx.fillRect(ex + 12, ey + eh * (1 - m.ke), 38, eh * m.ke);
-  ctx.fillStyle = isRising ? tc.amber : tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = isRising ? tc.amber : tc.muted; ctx.font = 'bold 18.5px "Noto Sans TC"';
   ctx.fillText(isRising ? '動能↑' : '動能', ex + 11, ey - 8);
 
   ctx.fillStyle = tc.grid; ctx.fillRect(ex + 70, ey, 38, eh);
@@ -3283,13 +3283,15 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.fillText(!isRising ? '位能↑' : '位能', ex + 69, ey - 8);
 
   // Right: Heating Curve
-  const gx = 515, gy = 38, gw = 510, gh = 244;
+  const gx = 548, gy = 48, gw = 486, gh = 248;
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('溫度 (°C)', gx - 24, gy - 12);
-  ctx.fillText('加熱時間 (熱量 Q)', gx + gw - 120, gy + gh + 28);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"';
+  ctx.fillText('溫度 (°C)', gx - 42, gy - 16);
+  ctx.textAlign = 'right';
+  ctx.fillText('加熱時間 (熱量 Q)', gx + gw, gy + gh + 44);
+  ctx.textAlign = 'left';
 
   const mapX = (p) => gx + (p / 100) * (gw - 18);
   const mapY = (t) => gy + gh - ((t + 36) / 185) * gh;
@@ -3299,9 +3301,10 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.moveTo(gx, mapY(0)); ctx.lineTo(gx + gw - 18, mapY(0));
   ctx.moveTo(gx, mapY(100)); ctx.lineTo(gx + gw - 18, mapY(100));
   ctx.stroke(); ctx.setLineDash([]);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('0°C 熔點', gx - 58, mapY(0) + 4);
-  ctx.fillText('100°C 沸點', gx - 70, mapY(100) + 4);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"'; ctx.textAlign = 'right';
+  ctx.fillText('0°C 熔點', gx - 10, mapY(0) + 6);
+  ctx.fillText('100°C 沸點', gx - 10, mapY(100) + 6);
+  ctx.textAlign = 'left';
 
   const pts = [
     { p: 0, t: -30, lbl: 'A' }, { p: 6, t: 0, lbl: 'B' },
@@ -3323,12 +3326,12 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.lineTo(mapX(heatingProgress), mapY(m.temp));
   ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  pts.forEach(pt => ctx.fillText(pt.lbl, mapX(pt.p) - 4, mapY(pt.t) - 10));
-  ctx.fillStyle = tc.teal; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('CD 最平緩 (S液最大)', mapX(25), mapY(46));
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
+  pts.forEach(pt => ctx.fillText(pt.lbl, mapX(pt.p) - 6, mapY(pt.t) - 12));
+  ctx.fillStyle = tc.teal; ctx.font = 'bold 16.5px "Noto Sans TC"';
+  ctx.fillText('CD 最平緩 (S液最大)', mapX(22), mapY(42));
   ctx.fillStyle = tc.red;
-  ctx.fillText('DE 遠長於 BC (ΔHvap ≫ ΔHfus)', mapX(58), mapY(100) + 18);
+  ctx.fillText('DE ≫ BC (ΔHvap ≫ ΔHfus)', mapX(53), mapY(100) + 24);
 
   const cx = mapX(heatingProgress), cy = mapY(m.temp);
   ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
@@ -3398,7 +3401,7 @@ function drawPhaseCanvas() {
   const tc = getThemeColors();
   ctx.fillStyle = tc.bg; ctx.fillRect(0, 0, w, h);
 
-  const gx = 90, gy = 34, gw = 640, gh = 270;
+  const gx = 114, gy = 52, gw = 596, gh = 280;
   const toX = (u) => gx + (u / 100) * gw;
   const toY = (v) => gy + gh - (v / 100) * gh;
   const isH2O = phaseSub === 'h2o';
@@ -3433,19 +3436,24 @@ function drawPhaseCanvas() {
 
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('壓力 P (非等比例)', gx - 58, gy - 10);
-  ctx.fillText('溫度 T (°C，示意刻度)', gx + gw - 140, gy + gh + 32);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 23px "Noto Sans TC"';
+  ctx.fillText('壓力 P (非等比例)', 14, gy - 18);
+  ctx.textAlign = 'right';
+  ctx.fillText('溫度 T (°C，示意刻度)', gx + gw, gy + gh + 58);
+  ctx.textAlign = 'left';
 
   ctx.setLineDash([6, 5]); ctx.strokeStyle = tc.muted; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(gx, toY(p1atm)); ctx.lineTo(gx + gw, toY(p1atm)); ctx.stroke();
   const u1atm = getCurveUForP(p1atm, isH2O);
   ctx.beginPath(); ctx.moveTo(toX(u1atm), toY(p1atm)); ctx.lineTo(toX(u1atm), gy + gh); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('1 atm', gx - 42, toY(p1atm) + 4);
-  ctx.fillText(isH2O ? '100°C' : '-78.6°C', toX(u1atm) - 20, gy + gh + 16);
-  ctx.fillText(isH2O ? '0.01°C' : '-56.6°C', toX(tp.u) - 18, gy + gh + 16);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 19px "Noto Sans TC"';
+  ctx.textAlign = 'right';
+  ctx.fillText('1 atm', gx - 10, toY(p1atm) + 6);
+  ctx.textAlign = 'center';
+  ctx.fillText(isH2O ? '100°C' : '-78.6°C', toX(u1atm), gy + gh + 25);
+  ctx.fillText(isH2O ? '0.01°C' : '-56.6°C', toX(tp.u), gy + gh + 25);
+  ctx.textAlign = 'left';
 
   ctx.strokeStyle = tc.blue; ctx.lineWidth = 3.2;
   ctx.beginPath();
@@ -3461,18 +3469,19 @@ function drawPhaseCanvas() {
   ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(toX(tp.u), toY(tp.v), 6, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = tc.purple; ctx.beginPath(); ctx.arc(toX(cp.u), toY(cp.v), 6, 0, Math.PI * 2); ctx.fill();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 15px "Noto Sans TC"';
-  ctx.fillText('固相', toX(9), toY(68));
-  ctx.fillText('液相', toX(47), toY(72));
-  ctx.fillText('氣相', toX(64), toY(18));
-  ctx.fillStyle = tc.purple; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('超臨界流體', toX(82), toY(88));
+  ctx.fillStyle = tc.text; ctx.font = 'bold 26px "Noto Sans TC"';
+  ctx.fillText('固相', toX(7), toY(66));
+  ctx.fillText('液相', toX(45), toY(68));
+  ctx.fillText('氣相', toX(64), toY(17));
+  ctx.fillStyle = tc.purple; ctx.font = 'bold 18px "Noto Sans TC"';
+  ctx.fillText('超臨界流體', toX(79), toY(88));
+  ctx.font = 'bold 17.5px "Noto Sans TC"';
   ctx.fillStyle = tc.red;
-  ctx.fillText(isH2O ? 'A (0.01°C, 0.006atm)' : 'A (-56.6°C, 5.11atm)', toX(tp.u) + 8, toY(tp.v) + 16);
+  ctx.fillText(isH2O ? 'A (0.01°C, 0.006atm)' : 'A (-56.6°C, 5.11atm)', toX(tp.u) + 10, toY(tp.v) + 20);
   ctx.fillStyle = tc.purple;
-  ctx.fillText(isH2O ? 'C (374°C, 218atm)' : 'C (31.3°C, 72.9atm)', toX(cp.u) - 115, toY(cp.v) - 10);
+  ctx.fillText(isH2O ? 'C (374°C, 218atm)' : 'C (31.3°C, 72.9atm)', toX(cp.u) - 165, toY(cp.v) - 12);
   ctx.fillStyle = isH2O ? tc.red : tc.teal;
-  ctx.fillText(isH2O ? '負斜率 (P↑ → Tm↓)' : '正斜率 (P↑ → Tm↑)', toX(meltTop.u) + 8, toY(92));
+  ctx.fillText(isH2O ? '負斜率 (P↑→Tm↓)' : '正斜率 (P↑→Tm↑)', toX(meltTop.u) + 8, toY(91));
 
   const px = toX(phaseT), py = toY(phaseP);
   ctx.setLineDash([4, 4]); ctx.strokeStyle = tc.amber; ctx.lineWidth = 1.6;
@@ -3508,12 +3517,12 @@ function drawPhaseCanvas() {
     note = '分子間距大，自由運動';
   }
 
-  const rx = 755, ry = 36, rw = 282, rh = 268;
+  const rx = 732, ry = 36, rw = 312, rh = 310;
   ctx.fillStyle = tc.grid;
   drawRoundRect(ctx, rx, ry, rw, rh, 12); ctx.fill();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 15px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('📍 即時相態與微觀示意', rx + 16, ry + 30);
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 14px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText(stateName, rx + 16, ry + 58);
 
   const mx = rx + 16, my = ry + 72, mw = 250, mh = 95;
@@ -3541,10 +3550,10 @@ function drawPhaseCanvas() {
     ctx.beginPath(); ctx.arc(x, y, 5.5, 0, Math.PI * 2); ctx.fill();
   }
 
-  ctx.fillStyle = tc.muted; ctx.font = '12.5px "Noto Sans TC"';
-  ctx.fillText('提示：可按住滑鼠/手指在圖中拖曳！', rx + 16, ry + 192);
-  ctx.fillText(isH2O ? '• 壓力鍋：加壓沸點升至 ~120°C' : '• 1 atm 下 -78.6°C 乾冰直接昇華', rx + 16, ry + 216);
-  ctx.fillText(isH2O ? '• 聖母峰：低壓沸點降至 ~71°C' : '• 滅火器鋼瓶內為高壓液態 CO₂', rx + 16, ry + 240);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 15px "Noto Sans TC"';
+  ctx.fillText('提示：可按住滑鼠/手指拖曳！', rx + 14, ry + 210);
+  ctx.fillText(isH2O ? '• 壓力鍋：加壓沸點升至 ~120°C' : '• 1 atm 下 -78.6°C 直接昇華', rx + 14, ry + 242);
+  ctx.fillText(isH2O ? '• 聖母峰：低壓沸點降至 ~71°C' : '• 滅火器內為高壓液態 CO₂', rx + 14, ry + 274);
 
   document.getElementById('phase-sub-name').textContent = isH2O ? '純水 (H₂O)' : '二氧化碳 (CO₂)';
   document.getElementById('phase-state-out').textContent = stateName;
@@ -3605,12 +3614,12 @@ function drawHenryCanvas() {
   for (let wIdx = 0; wIdx < nW; wIdx++) {
     ctx.fillStyle = tc.badgeAmber;
     drawRoundRect(ctx, cx + 22 + wIdx * 46, pistonY - 22, 38, 20, 4); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('1P', cx + 33 + wIdx * 46, pistonY - 8);
   }
   ctx.fillStyle = '#475569';
   ctx.fillRect(cx + 2, pistonY, cw - 4, 18);
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(`壓力 P = ${P.toFixed(1)} atm`, cx + 62, pistonY + 13);
 
   const nGas = Math.round(9 * P);
@@ -3641,24 +3650,24 @@ function drawHenryCanvas() {
       const by = cy + ch - 12 - posMod(diverAnimStep * 130 + i * 19, 95);
       ctx.beginPath(); ctx.arc(bx, by, 5.5 + (i % 3), 0, Math.PI * 2); ctx.stroke();
     }
-    ctx.fillStyle = tc.red; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = tc.red; ctx.font = 'bold 18.5px "Noto Sans TC"';
     ctx.fillText('⚠️ 減壓冒出 N₂ 氣泡！', cx + 44, waterY + 52);
   }
 
-  drawMiniGraph(ctx, tc, 345, 48, 295, 224, '重量溶解度 (m) vs 氣體分壓 (P)', '氣體分壓 P', '重量溶解度 m', (x) => x * tempFactor * 0.23, P, tc.blue, true);
-  drawMiniGraph(ctx, tc, 720, 48, 295, 224, '體積溶解度 (V) vs 氣體分壓 (P)', '氣體分壓 P', '體積溶解度 V', () => tempFactor * 0.65, P, tc.teal, false);
+  drawMiniGraph(ctx, tc, 340, 56, 304, 240, '重量溶解度 (m) vs 氣體分壓 (P)', '氣體分壓 P', '重量溶解度 m', (x) => x * tempFactor * 0.23, P, tc.blue, true);
+  drawMiniGraph(ctx, tc, 722, 56, 304, 240, '體積溶解度 (V) vs 氣體分壓 (P)', '氣體分壓 P', '體積溶解度 V', () => tempFactor * 0.65, P, tc.teal, false);
 }
 
 function drawMiniGraph(ctx, tc, gx, gy, gw, gh, title, xLbl, yLbl, fn, curP, color, isLinear) {
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText(title, gx + 10, gy - 14);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 19px "Noto Sans TC"';
+  ctx.fillText(title, gx - 6, gy - 18);
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
 
   ctx.save();
-  ctx.translate(gx - 28, gy + gh / 2 + 38);
+  ctx.translate(gx - 24, gy + gh / 2 + 48);
   ctx.rotate(-Math.PI / 2);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 19px "Noto Sans TC"';
   ctx.fillText(yLbl, 0, 0);
   ctx.restore();
 
@@ -3674,16 +3683,20 @@ function drawMiniGraph(ctx, tc, gx, gy, gw, gh, title, xLbl, yLbl, fn, curP, col
       if (p === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
     }
     ctx.stroke(); ctx.setLineDash([]);
-    ctx.fillStyle = active ? color : tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = active ? color : tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
     const ly = gy + gh - (isLinear ? (4 * tf * 0.23) : (tf * 0.65)) * gh;
-    ctx.fillText(idx === 0 ? 'T₁ (20°C)' : 'T₂ (50°C)', gx + gw - 58, ly - 6);
+    ctx.textAlign = 'right';
+    ctx.fillText(idx === 0 ? 'T₁ (20°C)' : 'T₂ (50°C)', gx + gw, ly - 8);
+    ctx.textAlign = 'left';
   });
 
   const dx = gx + (curP / 4.2) * gw;
   const dy = gy + gh - fn(curP) * gh;
   ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(dx, dy, 6.8, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText(xLbl, gx + gw - 65, gy + gh + 22);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 19px "Noto Sans TC"';
+  ctx.textAlign = 'right';
+  ctx.fillText(xLbl, gx + gw, gy + gh + 36);
+  ctx.textAlign = 'left';
 }
 
 // =========================================================================
@@ -3725,7 +3738,7 @@ function drawVpCanvas() {
     ctx.setLineDash([6, 4]); ctx.strokeStyle = tc.red; ctx.lineWidth = 1.4;
     ctx.beginPath(); ctx.moveTo(25, y760); ctx.lineTo(w - 25, y760); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = tc.red; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.red; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('760 mmHg 基準線', 28, y760 - 6);
 
     const keys = ['vac', 'water', 'ethanol', 'ether'];
@@ -3749,12 +3762,12 @@ function drawVpCanvas() {
       ctx.fillStyle = '#64748b'; ctx.fillRect(tx + 2, 255 - colH, tw - 4, colH + 10);
       if (d.vp > 0) {
         ctx.fillStyle = d.color; ctx.fillRect(tx + 2, 255 - colH - 5, tw - 4, 5);
-        ctx.fillStyle = tc.red; ctx.font = 'bold 12.5px "Noto Sans TC"';
+        ctx.fillStyle = tc.red; ctx.font = 'bold 15.5px "Noto Sans TC"';
         ctx.fillText(`↓${d.vp}`, tx + tw + 6, Math.max(topY + 14, (y760 + 255 - colH) / 2 + 4));
       }
-      ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"'; ctx.textAlign = 'center';
+      ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"'; ctx.textAlign = 'center';
       ctx.fillText(d.name, bx + 23, 38);
-      ctx.fillStyle = d.color; ctx.font = 'bold 12.5px "Noto Sans TC"';
+      ctx.fillStyle = d.color; ctx.font = 'bold 17px "Noto Sans TC"';
       ctx.fillText(`汞柱 ${d.h} mm`, bx + 23, 308);
       ctx.textAlign = 'left';
     });
@@ -3796,22 +3809,26 @@ function drawVpCanvas() {
     const ang = -Math.PI * 0.75 + pRatio * Math.PI * 1.15;
     ctx.strokeStyle = tc.red; ctx.lineWidth = 3;
     ctx.beginPath(); ctx.moveTo(gx0, gy0); ctx.lineTo(gx0 + Math.cos(ang) * 26, gy0 + Math.sin(ang) * 26); ctx.stroke();
-    ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(`P = ${pRatio.toFixed(2)}P°`, gx0 - 34, gy0 + 54);
 
-    const gx = 420, gy = 42, gw = 580, gh = 230;
+    const gx = 456, gy = 52, gw = 568, gh = 240;
     const v1x = gx + (1.0 / 2.1) * gw;
     ctx.fillStyle = 'rgba(59, 130, 246, 0.08)'; ctx.fillRect(gx, gy, v1x - gx, gh);
     ctx.fillStyle = 'rgba(245, 158, 11, 0.08)'; ctx.fillRect(v1x, gy, gx + gw - v1x, gh);
 
     ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-    ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-    ctx.fillText('壓力 P', gx - 48, gy + 12);
-    ctx.fillText('容器體積 V', gx + gw - 70, gy + gh + 26);
-    ctx.fillStyle = tc.blue; ctx.fillText('P°', gx - 24, gy + gh - 0.78 * gh + 4);
-    ctx.fillText('氣液共存 (定壓)', gx + 45, gy + 24);
-    ctx.fillStyle = tc.amber; ctx.fillText('僅氣體 (波以耳 PV=定值)', v1x + 55, gy + 24);
+    ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"';
+    ctx.textAlign = 'right';
+    ctx.fillText('壓力 P', gx - 10, gy + 10);
+    ctx.fillText('容器體積 V', gx + gw, gy + gh + 54);
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 20px "Noto Sans TC"';
+    ctx.fillText('P°', gx - 12, gy + gh - 0.78 * gh + 7);
+    ctx.textAlign = 'left';
+    ctx.font = 'bold 18px "Noto Sans TC"';
+    ctx.fillText('氣液共存 (定壓)', gx + 18, gy + 26);
+    ctx.fillStyle = tc.amber; ctx.fillText('僅氣體 (波以耳 PV=定值)', v1x + 18, gy + 26);
 
     ctx.strokeStyle = tc.blue; ctx.lineWidth = 3.5;
     ctx.beginPath();
@@ -3825,8 +3842,10 @@ function drawVpCanvas() {
     ctx.setLineDash([5, 5]); ctx.strokeStyle = tc.red; ctx.lineWidth = 1.5;
     ctx.beginPath(); ctx.moveTo(v1x, gy + 28); ctx.lineTo(v1x, gy + gh); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = tc.red; ctx.font = 'bold 12.5px "Noto Sans TC"';
-    ctx.fillText('V₁ (恰全汽化)', v1x - 42, gy + gh + 20);
+    ctx.fillStyle = tc.red; ctx.font = 'bold 18.5px "Noto Sans TC"';
+    ctx.textAlign = 'center';
+    ctx.fillText('V₁ (恰全汽化)', v1x, gy + gh + 26);
+    ctx.textAlign = 'left';
 
     const curX = gx + (vRatio / 2.1) * gw, curY = gy + gh - (pRatio * 0.78) * gh;
     ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(curX, curY, 7.5, 0, Math.PI * 2); ctx.fill();
@@ -3853,29 +3872,30 @@ function drawVpCanvas() {
       const lh = Math.min(60, 12 + remLiquid * 110);
       ctx.fillStyle = 'rgba(59, 130, 246, 0.35)';
       ctx.fillRect(bx + 2, by + bh - lh, bw - 4, lh - 2);
-      ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
+      ctx.fillStyle = tc.blue; ctx.font = 'bold 18.5px "Noto Sans TC"';
       ctx.fillText(`殘餘液態水：${remLiquid.toFixed(3)} g`, bx + 55, by + bh - lh / 2 + 5);
     } else {
-      ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+      ctx.fillStyle = tc.muted; ctx.font = 'bold 18.5px "Noto Sans TC"';
       ctx.fillText('水已全部汽化（無液態水）', bx + 55, by + bh - 16);
     }
-    ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
     ctx.fillText(`10 L 密閉真空容器 (${tC}°C)`, bx + 48, by - 12);
 
-    const rx = 415, ry = 45, rw = 580, rhH = 235;
+    const rx = 398, ry = 36, rw = 635, rhH = 285;
     ctx.fillStyle = tc.grid; drawRoundRect(ctx, rx, ry, rw, rhH, 12); ctx.fill();
-    ctx.fillStyle = tc.text; ctx.font = 'bold 16px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 21.5px "Noto Sans TC"';
     ctx.fillText(`相對濕度 RH = ${rh.toFixed(1)}%　（${isSat ? '已達飽和！' : '未飽和'}）`, rx + 24, ry + 40);
 
     ctx.fillStyle = tc.bg; drawRoundRect(ctx, rx + 24, ry + 60, rw - 48, 28, 8); ctx.fill();
     ctx.fillStyle = isSat ? tc.blue : tc.teal;
     drawRoundRect(ctx, rx + 24, ry + 60, (rw - 48) * (rh / 100), 28, 8); ctx.fill();
 
-    ctx.fillStyle = tc.text; ctx.font = '14px "Noto Sans TC"';
-    ctx.fillText(`• ${tC}°C 飽和水蒸氣壓 P° = ${pSat} mmHg`, rx + 24, ry + 124);
-    ctx.fillText(`• 10 L 容器達飽和所需最大水量 = ${mSat.toFixed(3)} g`, rx + 24, ry + 154);
-    ctx.fillText(`• 容器內實際水蒸氣壓 P = ${pActual.toFixed(1)} mmHg`, rx + 24, ry + 184);
-    ctx.fillText(`• 結論：${isSat ? `超過飽和量，剩餘 ${remLiquid.toFixed(3)} g 液態水共存，RH 鎖定 100%` : `全數汽化，RH = (${pActual.toFixed(1)} / ${pSat}) × 100% = ${rh.toFixed(1)}%`}`, rx + 24, ry + 214);
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
+    ctx.fillText(`• ${tC}°C 飽和水蒸氣壓 P° = ${pSat} mmHg`, rx + 20, ry + 132);
+    ctx.fillText(`• 10 L 飽和最大水量 = ${mSat.toFixed(3)} g`, rx + 20, ry + 168);
+    ctx.fillText(`• 容器內實際水蒸氣壓 P = ${pActual.toFixed(1)} mmHg`, rx + 20, ry + 204);
+    ctx.fillStyle = isSat ? tc.red : tc.teal;
+    ctx.fillText(`• ${isSat ? `過量！剩 ${remLiquid.toFixed(3)} g 液態水，RH = 100%` : `全汽化，RH = (${pActual.toFixed(1)}/${pSat})×100% = ${rh.toFixed(1)}%`}`, rx + 20, ry + 242);
 
     document.getElementById('vp-readout-1').textContent = `10 L 容器 (${tC}°C) 注入 ${massG.toFixed(2)} g 水 → RH = ${rh.toFixed(1)}%，殘餘液態水 ${remLiquid.toFixed(3)} g`;
     document.getElementById('vp-readout-2').textContent = '考題核心：先算飽和所需水量，再判斷「完全汽化」或「飽和有液水」！';
@@ -3958,17 +3978,17 @@ function drawRaoultCanvas() {
       const vy = by + 16 + ((i * 31) % 72) + Math.cos(simTime * 2.2 + i) * 7;
       ctx.beginPath(); ctx.arc(vx, vy, 4.3, 0, Math.PI * 2); ctx.fill();
     }
-    ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
     ctx.fillText(`液面非揮發性溶質阻擋效應 (X_B = ${xb.toFixed(2)})`, bx + 42, by - 12);
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText('● 藍：水分子(↑逸出)　● 橘：溶質(↓阻擋反彈)', bx + 48, by + bh + 22);
 
     const ux = 555, uy = 56, p0H = 195, paH = (pa / p0) * p0H;
-    ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
     ctx.fillText('飽和蒸氣壓高度比較（25°C）', ux + 40, uy - 16);
 
     ctx.fillStyle = tc.badgeBlue; ctx.fillRect(ux + 30, uy + 10, 74, p0H);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 18.5px "Noto Sans TC"';
     ctx.fillText('純水', ux + 53, uy + 105); ctx.fillText('23.8', ux + 53, uy + 126);
 
     ctx.fillStyle = tc.badgeTeal; ctx.fillRect(ux + 155, uy + 10 + (p0H - paH), 74, paH);
@@ -3978,7 +3998,7 @@ function drawRaoultCanvas() {
 
     if (dp > 0.1) {
       ctx.fillStyle = 'rgba(220, 38, 38, 0.24)'; ctx.fillRect(ux + 155, uy + 10, 74, p0H - paH);
-      ctx.fillStyle = tc.red; ctx.font = 'bold 14px "Noto Sans TC"';
+      ctx.fillStyle = tc.red; ctx.font = 'bold 20px "Noto Sans TC"';
       ctx.fillText(`↓ ΔP = ${dp.toFixed(1)} mmHg`, ux + 244, uy + 10 + (p0H - paH) / 2 + 5);
     }
   } else {
@@ -3993,7 +4013,7 @@ function drawRaoultCanvas() {
 
     ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.5;
     drawRoundRect(ctx, 115, 28, 830, 272, [58, 58, 12, 12]); ctx.stroke();
-    ctx.fillStyle = cupsProgress >= 0.99 ? tc.teal : tc.muted; ctx.font = 'bold 14px "Noto Sans TC"';
+    ctx.fillStyle = cupsProgress >= 0.99 ? tc.teal : tc.muted; ctx.font = 'bold 20px "Noto Sans TC"';
     ctx.fillText(cupsProgress >= 0.99 ? '✅ 已達動態平衡：B、C 兩杯 Cm 同為 1.33 m（純水 A 完全蒸乾！）' : '密閉真空玻璃罩：水蒸氣由高蒸氣壓 (A, B) 淨轉移至低蒸氣壓 (C)', 255, 56);
 
     const cups = [
@@ -4007,10 +4027,10 @@ function drawRaoultCanvas() {
       ctx.fillStyle = cup.color + '44'; ctx.fillRect(cup.x + 2, by + bh - liqH, bw - 4, liqH);
       ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.moveTo(cup.x, by); ctx.lineTo(cup.x, by + bh); ctx.lineTo(cup.x + bw, by + bh); ctx.lineTo(cup.x + bw, by); ctx.stroke();
-      ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
+      ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
       ctx.fillText(cup.lbl, cup.x + 12, by + bh + 20);
       ctx.fillStyle = cup.color; ctx.fillText(`水: ${cup.w.toFixed(0)} g`, cup.x + 34, by + bh - 12);
-      ctx.fillStyle = cup.mol === 0 ? tc.red : tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+      ctx.fillStyle = cup.mol === 0 ? tc.red : tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
       ctx.fillText(cup.mol === 0 ? (cup.w < 1 ? '已蒸乾！' : 'P 最高') : `Cm = ${(cup.mol / (cup.w / 1000)).toFixed(2)} m`, cup.x + 22, by - 8);
     });
 
@@ -4090,7 +4110,7 @@ function updateIdealCanvas() {
     return { pA, pB, pT: pA + pB, pA_id, pB_id, pT_id: pA_id + pB_id };
   };
 
-  const gx = 88, gy = 40, gw = 530, gh = 240;
+  const gx = 118, gy = 60, gw = 482, gh = 244;
   const toX = (x) => gx + x * gw;
   const toY = (p) => gy + gh - (p / cfg.maxP) * gh;
 
@@ -4171,9 +4191,9 @@ function updateIdealCanvas() {
       ctx.beginPath(); ctx.moveTo(gx, cy); ctx.lineTo(cx, cy); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = color;
-      drawRoundRect(ctx, gx - 64, cy - 10, 58, 20, 5); ctx.fill();
-      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
-      ctx.fillText(val.toFixed(1), gx - 35, cy + 4);
+      drawRoundRect(ctx, gx - 72, cy - 12, 66, 24, 6); ctx.fill();
+      ctx.fillStyle = '#ffffff'; ctx.font = 'bold 15.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+      ctx.fillText(val.toFixed(1), gx - 39, cy + 5);
       ctx.textAlign = 'left';
     }
     ctx.fillStyle = color;
@@ -4181,7 +4201,7 @@ function updateIdealCanvas() {
     ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.8; ctx.stroke();
 
     if (label) {
-      ctx.fillStyle = color; ctx.font = 'bold 13px "Noto Sans TC"';
+      ctx.fillStyle = color; ctx.font = 'bold 17px "Noto Sans TC"';
       const lblX = cx > gx + gw - 135 ? cx - 122 : cx + 10;
       const lblY = Math.max(gy + 16, cy - 10);
       ctx.fillText(label, lblX, lblY);
@@ -4203,41 +4223,43 @@ function updateIdealCanvas() {
   [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => {
     const tx = toX(v);
     ctx.fillStyle = showA ? tc.blue : tc.muted;
-    ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
-    ctx.fillText(v.toFixed(2), tx, gy + gh + 16);
+    ctx.font = 'bold 17px "Noto Sans TC"'; ctx.textAlign = 'center';
+    ctx.fillText(v.toFixed(1), tx, gy + gh + 26);
     ctx.fillStyle = showB ? tc.teal : tc.muted;
-    ctx.fillText((1 - v).toFixed(2), tx, gy + gh + 32);
+    ctx.fillText((1 - v).toFixed(1), tx, gy + gh + 52);
   });
-  ctx.textAlign = 'left';
-  ctx.fillStyle = showA ? tc.blue : tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
-  ctx.fillText(`X_${cfg.shortA}→`, gx - 56, gy + gh + 16);
+  ctx.textAlign = 'right';
+  ctx.fillStyle = showA ? tc.blue : tc.muted; ctx.font = 'bold 18px "Noto Sans TC"';
+  ctx.fillText(`X_${cfg.shortA}→`, gx - 12, gy + gh + 26);
   ctx.fillStyle = showB ? tc.teal : tc.muted;
-  ctx.fillText(`X_${cfg.shortB}←`, gx - 56, gy + gh + 32);
+  ctx.fillText(`X_${cfg.shortB}←`, gx - 12, gy + gh + 52);
+  ctx.textAlign = 'left';
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('蒸氣壓 (mmHg)', gx - 78, gy - 12);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 21px "Noto Sans TC"';
+  ctx.fillText('蒸氣壓 (mmHg)', 10, gy - 22);
   if (showB || showT) {
-    ctx.fillStyle = tc.teal; ctx.font = 'bold 13px "Noto Sans TC"';
-    ctx.fillText(`P°_${cfg.shortB}=${cfg.pB0}`, gx - 78, toY(cfg.pB0) + 4);
+    ctx.fillStyle = tc.teal; ctx.font = 'bold 16.5px "Noto Sans TC"'; ctx.textAlign = 'right';
+    ctx.fillText(`P°_${cfg.shortB}=${cfg.pB0}`, gx - 8, toY(cfg.pB0) + 6);
+    ctx.textAlign = 'left';
   }
   if (showA || showT) {
-    ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
-    ctx.fillText(`P°_${cfg.shortA}=${cfg.pA0}`, gx + gw + 6, toY(cfg.pA0) + 4);
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 16.5px "Noto Sans TC"';
+    ctx.fillText(`P°_${cfg.shortA}=${cfg.pA0}`, gx + gw + 8, toY(cfg.pA0) + 6);
   }
 
-  let legX = gx + 96;
-  ctx.font = 'bold 13px "Noto Sans TC"';
-  if (showT) { ctx.fillStyle = tc.red;  const t = '━ 溶液總壓'; ctx.fillText(t, legX, gy - 12); legX += ctx.measureText(t).width + 14; }
-  if (showA) { ctx.fillStyle = tc.blue; const t = `━ ${cfg.shortA}分壓`; ctx.fillText(t, legX, gy - 12); legX += ctx.measureText(t).width + 14; }
-  if (showB) { ctx.fillStyle = tc.teal; const t = `━ ${cfg.shortB}分壓`; ctx.fillText(t, legX, gy - 12); legX += ctx.measureText(t).width + 14; }
-  if (solType !== 'ideal') { ctx.fillStyle = tc.muted; ctx.fillText('┈ 理想線', legX, gy - 12); }
+  let legX = gx + 70;
+  ctx.font = 'bold 16px "Noto Sans TC"';
+  if (showT) { ctx.fillStyle = tc.red;  const t = '━ 總壓'; ctx.fillText(t, legX, gy - 22); legX += ctx.measureText(t).width + 12; }
+  if (showA) { ctx.fillStyle = tc.blue; const t = `━ ${cfg.shortA}`; ctx.fillText(t, legX, gy - 22); legX += ctx.measureText(t).width + 12; }
+  if (showB) { ctx.fillStyle = tc.teal; const t = `━ ${cfg.shortB}`; ctx.fillText(t, legX, gy - 22); legX += ctx.measureText(t).width + 12; }
+  if (solType !== 'ideal') { ctx.fillStyle = tc.muted; ctx.fillText('┈ 理想', legX, gy - 22); }
 
   const ya = cur.pT > 0 ? cur.pA / cur.pT : 0;
-  const rx = 704, ry = 36, rw = 328;
-  ctx.fillStyle = tc.text; ctx.font = 'bold 14.5px "Noto Sans TC"';
+  const rx = 716, ry = 36, rw = 330;
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('液相組成 (X) vs 氣相組成 (Y)', rx + 36, ry + 6);
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(`液相：X_${cfg.shortA} = ${xa.toFixed(2)} ｜ X_${cfg.shortB} = ${xb.toFixed(2)}`, rx, ry + 32);
   ctx.fillStyle = tc.badgeBlue; ctx.fillRect(rx, ry + 40, rw * xa, 30);
   ctx.fillStyle = tc.badgeTeal; ctx.fillRect(rx + rw * xa, ry + 40, rw * xb, 30);
@@ -4247,49 +4269,49 @@ function updateIdealCanvas() {
   ctx.fillStyle = tc.badgeBlue; ctx.fillRect(rx, ry + 104, rw * ya, 30);
   ctx.fillStyle = tc.badgeTeal; ctx.fillRect(rx + rw * ya, ry + 104, rw * (1 - ya), 30);
 
-  const fx = rx, fy = ry + 150, fw = rw, fh = 128;
+  const fx = rx, fy = ry + 156, fw = rw, fh = 172;
   const focusCol = idealView === 'a' ? tc.blue : (idealView === 'b' ? tc.teal : tc.red);
   ctx.fillStyle = tc.dark ? 'rgba(30,41,59,0.8)' : '#f8fafc';
   drawRoundRect(ctx, fx, fy, fw, fh, 10); ctx.fill();
   ctx.strokeStyle = focusCol; ctx.lineWidth = 2; ctx.stroke();
 
-  ctx.fillStyle = focusCol; ctx.font = 'bold 13.5px "Noto Sans TC"';
+  ctx.fillStyle = focusCol; ctx.font = 'bold 18.5px "Noto Sans TC"';
   if (idealView === 'a') {
     ctx.fillText(`🔵 目前單獨顯示：${cfg.shortA}分壓 (PA)`, fx + 12, fy + 24);
-    ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(`公式：P_${cfg.shortA} = X_${cfg.shortA} × P°_${cfg.shortA}`, fx + 12, fy + 50);
     ctx.fillText(`理想值：${xa.toFixed(2)} × ${cfg.pA0} = ${cur.pA_id.toFixed(1)} mmHg`, fx + 12, fy + 74);
     ctx.fillStyle = tc.blue;
     ctx.fillText(`實際分壓：${cur.pA.toFixed(1)} mmHg（占總壓 ${(ya * 100).toFixed(0)}%）`, fx + 12, fy + 98);
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(`特徵：隨 X_${cfg.shortA} 增加，由 0 升至 P°_${cfg.shortA} (${cfg.pA0})`, fx + 12, fy + 118);
   } else if (idealView === 'b') {
     ctx.fillText(`🟢 目前單獨顯示：${cfg.shortB}分壓 (PB)`, fx + 12, fy + 24);
-    ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(`公式：P_${cfg.shortB} = X_${cfg.shortB} × P°_${cfg.shortB}`, fx + 12, fy + 50);
     ctx.fillText(`理想值：${xb.toFixed(2)} × ${cfg.pB0} = ${cur.pB_id.toFixed(1)} mmHg`, fx + 12, fy + 74);
     ctx.fillStyle = tc.teal;
     ctx.fillText(`實際分壓：${cur.pB.toFixed(1)} mmHg（占總壓 ${((1 - ya) * 100).toFixed(0)}%）`, fx + 12, fy + 98);
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(`特徵：隨 X_${cfg.shortA} 增加，由 P°_${cfg.shortB} (${cfg.pB0}) 降至 0`, fx + 12, fy + 118);
   } else if (idealView === 'total') {
     ctx.fillText(`🔴 目前單獨顯示：溶液總蒸氣壓 (P總)`, fx + 12, fy + 24);
-    ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(`公式：P_總 = P_${cfg.shortA} + P_${cfg.shortB}`, fx + 12, fy + 50);
     ctx.fillText(`計算：${cur.pA.toFixed(1)} + ${cur.pB.toFixed(1)} = ${cur.pT.toFixed(1)} mmHg`, fx + 12, fy + 74);
     ctx.fillStyle = tc.red;
     ctx.fillText(`理想總壓：${cur.pT_id.toFixed(1)} mmHg`, fx + 12, fy + 98);
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(solType === 'ideal' ? '特徵：連接 P°B 與 P°A 的直線（符合拉午耳）' : (solType === 'pos' ? '特徵：上凸高於理想線（正偏差）' : '特徵：下凹低於理想線（負偏差）'), fx + 12, fy + 118);
   } else {
     ctx.fillText(`📊 全部曲線疊加（道耳頓分壓定律）`, fx + 12, fy + 24);
-    ctx.fillStyle = tc.blue; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(`● ${cfg.shortA}分壓 PA = ${cur.pA.toFixed(1)} mmHg`, fx + 12, fy + 50);
     ctx.fillStyle = tc.teal;
     ctx.fillText(`● ${cfg.shortB}分壓 PB = ${cur.pB.toFixed(1)} mmHg`, fx + 12, fy + 74);
     ctx.fillStyle = tc.red;
     ctx.fillText(`● 溶液總壓 P總 = ${cur.pT.toFixed(1)} mmHg (理想: ${cur.pT_id.toFixed(1)})`, fx + 12, fy + 98);
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('💡 點擊上方按鈕可單獨觀察單一成分或溶液總壓！', fx + 12, fy + 118);
   }
 
@@ -4365,7 +4387,7 @@ function updateBpCanvas() {
   document.getElementById('bp-tb').textContent = (100 + dtb).toFixed(2) + ' °C (+' + dtb.toFixed(2) + ')';
   document.getElementById('bp-tf').textContent = (-dtf).toFixed(2) + ' °C (-' + dtf.toFixed(2) + ')';
 
-  const gx = 86, gy = 48, gw = 916, gh = 244;
+  const gx = 104, gy = 60, gw = 900, gh = 250;
   const yTopLimit = gy + 10;
   const y1atm = gy + 54;
   const xTp0 = gx + 360;
@@ -4400,15 +4422,17 @@ function updateBpCanvas() {
 
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('蒸氣壓 P', gx - 64, gy + 6);
-  ctx.fillText('溫度 T (°C)', gx + gw - 62, gy + gh + 44);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"';
+  ctx.fillText('蒸氣壓 P', 8, gy + 6);
+  ctx.textAlign = 'right';
+  ctx.fillText('溫度 T (°C)', gx + gw, gy + gh + 66);
+  ctx.textAlign = 'left';
 
   ctx.setLineDash([6, 5]); ctx.strokeStyle = tc.muted; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(gx, y1atm); ctx.lineTo(gx + gw, y1atm); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('1 atm', gx - 44, y1atm + 4);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 19px "Noto Sans TC"'; ctx.textAlign = 'right';
+  ctx.fillText('1 atm', gx - 10, y1atm + 6); ctx.textAlign = 'left';
 
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.8;
   ctx.beginPath();
@@ -4416,7 +4440,7 @@ function updateBpCanvas() {
     if (x === xSub0) ctx.moveTo(x, subY(x)); else ctx.lineTo(x, subY(x));
   }
   ctx.stroke();
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
   ctx.fillText('固態冰昇華線', xSub0 + 4, ySub0 - 10);
 
   const drawSolutionCurve = (effIcm, color, width, dash, dashOffset) => {
@@ -4476,14 +4500,15 @@ function updateBpCanvas() {
     ctx.beginPath(); ctx.arc(p.xTp, p.yTp, 3.5, 0, Math.PI * 2); ctx.fill();
 
     ctx.fillStyle = r.col;
-    ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.textAlign = 'center';
+    ctx.font = 'bold 17px "Noto Sans TC"';
     if (idx === 0) {
-      ctx.fillText('0°C', p.xTf1, gy + gh + 16);
-      ctx.fillText('100°C', p.xTb1, gy + gh + 16);
+      ctx.fillText('0°C', p.xTf1, gy + gh + 25);
+      ctx.fillText('100°C', p.xTb1, gy + gh + 25);
     } else {
-      ctx.fillText(r.shortLbl, p.xTf1, gy + gh + 16);
-      ctx.fillText(r.shortLbl, p.xTb1, gy + gh + 16);
+      ctx.fillText(r.shortLbl, p.xTf1, gy + gh + 25);
+      ctx.fillText(r.shortLbl, p.xTb1, gy + gh + 25);
     }
     ctx.textAlign = 'left';
   });
@@ -4500,7 +4525,7 @@ function updateBpCanvas() {
       ctx.lineTo(xTb0 - 4.5, yDynAt100 - 7);
       ctx.lineTo(xTb0 + 4.5, yDynAt100 - 7);
       ctx.closePath(); ctx.fill();
-      ctx.font = 'bold 12.5px "Noto Sans TC"';
+      ctx.font = 'bold 15.5px "Noto Sans TC"';
       ctx.fillText('↓ΔP', xTb0 - 30, (y1atm + yDynAt100) / 2 + 4);
     }
 
@@ -4512,7 +4537,7 @@ function updateBpCanvas() {
     ctx.lineTo(pDyn.xTf1 + 7, yArr - 4);
     ctx.lineTo(pDyn.xTf1 + 7, yArr + 4);
     ctx.closePath(); ctx.fill();
-    ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.textAlign = 'center';
     const tfLblX = Math.max(gx + 55, (p0.xTf1 + pDyn.xTf1) / 2);
     ctx.fillText(`← ΔTf = ${dtf.toFixed(2)}°C`, tfLblX, yArr - 7);
@@ -4534,7 +4559,7 @@ function updateBpCanvas() {
     });
 
     const drawBadge = (cx, txt) => {
-      ctx.font = 'bold 12.5px "Noto Sans TC"';
+      ctx.font = 'bold 15.5px "Noto Sans TC"';
       const tw = ctx.measureText(txt).width + 14;
       const bx = Math.max(gx + 2, Math.min(gx + gw - tw - 2, cx - tw / 2));
       const by = gy + gh + 24;
@@ -4542,7 +4567,7 @@ function updateBpCanvas() {
       drawRoundRect(ctx, bx, by, tw, 20, 6); ctx.fill();
       ctx.fillStyle = '#ffffff';
       ctx.textAlign = 'center';
-      ctx.fillText(txt, bx + tw / 2, by + 14);
+      ctx.fillText(txt, bx + tw / 2, by + 17);
       ctx.textAlign = 'left';
     };
     drawBadge(pDyn.xTf1, `Tf ${(-dtf).toFixed(2)}°C`);
@@ -4558,7 +4583,7 @@ function updateBpCanvas() {
   ];
   let lx = 26;
   const ly = 22;
-  ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.font = 'bold 17px "Noto Sans TC"';
   legItems.forEach((it, idx) => {
     if (idx >= 1 && idx <= 3 && !bpShowRefs) return;
     ctx.save();
@@ -4598,11 +4623,11 @@ function drawExp3Canvas() {
   const tc = getThemeColors();
   ctx.fillStyle = tc.bg; ctx.fillRect(0, 0, w, h);
 
-  const gx = 88, gy = 36, gw = 920, gh = 242;
+  const gx = 108, gy = 54, gw = 900, gh = 256;
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('溫度 (°C)', gx - 62, gy - 10);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"';
+  ctx.fillText('溫度 (°C)', 12, gy - 18);
 
   if (expMode === 'data') {
     const mapX = (i) => gx + (i / 46) * gw;
@@ -4611,13 +4636,17 @@ function drawExp3Canvas() {
     ctx.setLineDash([5, 5]); ctx.strokeStyle = tc.muted; ctx.lineWidth = 1.2;
     ctx.beginPath(); ctx.moveTo(gx, mapY(0)); ctx.lineTo(gx + gw, mapY(0)); ctx.stroke();
     ctx.setLineDash([]);
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
-    ctx.fillText('0.0°C', gx - 44, mapY(0) + 4);
-    ctx.fillText('-3.0°C', gx - 48, mapY(-3) + 4);
+    ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
+    ctx.textAlign = 'right';
+    ctx.fillText('0.0°C', gx - 10, mapY(0) + 6);
+    ctx.fillText('-3.0°C', gx - 10, mapY(-3) + 6);
+    ctx.textAlign = 'center';
     [0, 10, 20, 30, 40].forEach(i => {
-      ctx.fillText(`${i * 0.5}分`, mapX(i) - 10, gy + gh + 20);
+      ctx.fillText(`${i * 0.5}分`, mapX(i), gy + gh + 26);
     });
-    ctx.fillText('冷卻時間 (分)', gx + gw - 90, gy + gh + 36);
+    ctx.font = 'bold 22px "Noto Sans TC"'; ctx.textAlign = 'right';
+    ctx.fillText('冷卻時間 (分)', gx + gw, gy + gh + 58);
+    ctx.textAlign = 'left';
 
     ctx.strokeStyle = tc.blue; ctx.lineWidth = 3.2;
     ctx.beginPath();
@@ -4629,15 +4658,15 @@ function drawExp3Canvas() {
     EXP_UREA.forEach((t, i) => { if (i === 0) ctx.moveTo(mapX(i), mapY(t)); else ctx.lineTo(mapX(i), mapY(t)); });
     ctx.stroke();
 
-    ctx.fillStyle = tc.blue; ctx.font = 'bold 14px "Noto Sans TC"';
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 20px "Noto Sans TC"';
     ctx.fillText('● 純水冷卻曲線 (凝固點 0.0°C，水平平台)', gx + 360, gy + 26);
     ctx.fillStyle = tc.red;
     ctx.fillText('● 尿素水溶液 (3g/25g水，凝固點 -3.0°C，持續微降)', gx + 360, gy + 52);
   } else {
     const mapX = (u) => gx + (u / 100) * gw;
     const mapY = (v) => gy + gh - (v / 100) * gh;
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
-    ctx.fillText('冷卻時間 (t)', gx + gw - 80, gy + gh + 24);
+    ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"'; ctx.textAlign = 'right';
+    ctx.fillText('冷卻時間 (t)', gx + gw, gy + gh + 44); ctx.textAlign = 'left';
 
     ctx.strokeStyle = tc.blue; ctx.lineWidth = 3;
     ctx.beginPath();
@@ -4651,7 +4680,7 @@ function drawExp3Canvas() {
     ctx.quadraticCurveTo(mapX(38), mapY(18), mapX(45), mapY(40)); ctx.lineTo(mapX(92), mapY(26));
     ctx.stroke();
 
-    ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 18.5px "Noto Sans TC"';
     ctx.fillText('純溶劑 (固液共存水平線)', mapX(68), mapY(74));
     ctx.fillStyle = tc.teal;
     ctx.fillText('③ 結晶放熱回升 → 濃度增加故斜向下', mapX(50), mapY(44));
@@ -4666,9 +4695,9 @@ function drawExp3Canvas() {
       ctx.beginPath(); ctx.moveTo(mapX(22.9), mapY(46.6)); ctx.lineTo(gx, mapY(46.6)); ctx.stroke();
       ctx.setLineDash([]);
       ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(mapX(22.9), mapY(46.6), 7.5, 0, Math.PI * 2); ctx.fill();
-      ctx.font = 'bold 13.5px "Noto Sans TC"';
+      ctx.font = 'bold 18.5px "Noto Sans TC"';
       ctx.fillText('④ 外插交點即真實凝固點 Tf！', mapX(25), mapY(56));
-      ctx.fillText('Tf', gx - 26, mapY(46.6) + 5);
+      ctx.textAlign = 'right'; ctx.fillText('Tf', gx - 12, mapY(46.6) + 6); ctx.textAlign = 'left';
     }
   }
 }
@@ -4722,7 +4751,7 @@ function drawOsmCanvas() {
   ctx.setLineDash([5, 4]); ctx.strokeStyle = tc.muted; ctx.lineWidth = 1.2;
   ctx.beginPath(); ctx.moveTo(tx, baseLevel); ctx.lineTo(tx + tw, baseLevel); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
   ctx.fillText('初始等高線', tx + 8, baseLevel - 5);
 
   ctx.setLineDash([8, 6]); ctx.strokeStyle = tc.purple; ctx.lineWidth = 4;
@@ -4732,7 +4761,7 @@ function drawOsmCanvas() {
   if (pExt > 0) {
     ctx.fillStyle = tc.badgeAmber;
     ctx.fillRect(midX + 4, rightLevel - 18, tw / 2 - 8, 18);
-    ctx.fillStyle = '#fff'; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = '#fff'; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(`↓ 外壓 P_ext = ${pExt.toFixed(1)} atm`, midX + 60, rightLevel - 5);
   }
 
@@ -4755,15 +4784,15 @@ function drawOsmCanvas() {
     ctx.beginPath(); ctx.arc(midX + offset, ty + 145 + (i - 3.5) * 15, 4.2, 0, Math.PI * 2); ctx.fill();
   }
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('純水（溶劑）', tx + 85, ty - 12);
   ctx.fillText(`溶液 (${cm.toFixed(2)} M)`, midX + 85, ty - 12);
-  ctx.fillStyle = tc.purple; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.purple; ctx.font = 'bold 18.5px "Noto Sans TC"';
   ctx.fillText('半透膜', midX - 20, ty + th + 22);
 
   const rx = 675, ry = 46, rw = 345, rh = 230;
   ctx.fillStyle = tc.grid; drawRoundRect(ctx, rx, ry, rw, rh, 12); ctx.fill();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 14.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('🩸 37°C 紅血球張力 (血液 π ≈ 7.7 atm)', rx + 18, ry + 32);
 
   const cxR = rx + rw / 2, cyR = ry + 118;
@@ -4791,7 +4820,7 @@ function drawOsmCanvas() {
     ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.beginPath(); ctx.ellipse(cxR, cyR, 20, 12, 0, 0, Math.PI * 2); ctx.fill();
   }
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"'; ctx.textAlign = 'center';
   ctx.fillText(cellStatus, cxR, ry + 202);
   ctx.textAlign = 'left';
 }
@@ -4839,7 +4868,7 @@ function drawVhCanvas() {
   document.getElementById('vh-formula').textContent = formula;
 
   const bx = 48, by = 44, bw = 550, bh = 230;
-  ctx.fillStyle = tc.text; ctx.font = 'bold 14px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText(eqStr, bx + 6, 28);
   ctx.fillStyle = 'rgba(59, 130, 246, 0.09)'; ctx.fillRect(bx, by, bw, bh);
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.4; ctx.strokeRect(bx, by, bw, bh);
@@ -4855,7 +4884,7 @@ function drawVhCanvas() {
       ctx.beginPath(); ctx.moveTo(x - 10, y); ctx.lineTo(x + 10, y); ctx.stroke(); ctx.setLineDash([]);
       ctx.fillStyle = '#6d28d9';
       ctx.beginPath(); ctx.arc(x - 12, y, 10, 0, Math.PI * 2); ctx.arc(x + 12, y, 10, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Noto Sans TC"';
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 13.5px "Noto Sans TC"';
       ctx.fillText('二聚', x - 10, y + 3.5);
     }
     for (let s = 0; s < nSingle; s++) {
@@ -4873,7 +4902,7 @@ function drawVhCanvas() {
       if (diss) {
         const dx = 18 + Math.sin(simTime * 1.8 + u) * 5;
         ctx.fillStyle = '#dc2626'; ctx.beginPath(); ctx.arc(baseX - dx, baseY - 6, 10, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px sans-serif';
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 15.5px sans-serif';
         ctx.fillText(vhType === 'cacl2' ? '2+' : '+', baseX - dx - (vhType === 'cacl2' ? 6 : 3.5), baseY - 2);
 
         ctx.fillStyle = '#1d4ed8'; ctx.beginPath(); ctx.arc(baseX + dx, baseY - 4, 9.5, 0, Math.PI * 2); ctx.fill();
@@ -4886,14 +4915,14 @@ function drawVhCanvas() {
       } else {
         const jx = Math.sin(simTime + u) * 4;
         ctx.fillStyle = tc.badgeTeal; ctx.beginPath(); ctx.arc(baseX + jx, baseY, 13, 0, Math.PI * 2); ctx.fill();
-        ctx.fillStyle = '#fff'; ctx.font = 'bold 12px "Noto Sans TC"';
+        ctx.fillStyle = '#fff'; ctx.font = 'bold 13.5px "Noto Sans TC"';
         ctx.fillText('分子', baseX + jx - 10, baseY + 4);
       }
     }
   }
 
   const rx = 635, ry = 54, rw = 375;
-  ctx.fillStyle = tc.text; ctx.font = 'bold 15px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('依數性質放大倍率 (相對非電解質)', rx, ry);
   [
     { name: '非電解質 (i = 1.00)', val: 1, col: tc.muted },
@@ -4901,7 +4930,7 @@ function drawVhCanvas() {
     { name: '完全解離 CaCl₂ (i = 3.00)', val: 3, col: tc.blue }
   ].forEach((b, idx) => {
     const y = ry + 34 + idx * 60;
-    ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
     ctx.fillText(`${b.name}：${b.val.toFixed(2)}×`, rx, y);
     ctx.fillStyle = tc.grid; ctx.fillRect(rx, y + 8, rw, 22);
     ctx.fillStyle = b.col; ctx.fillRect(rx, y + 8, (b.val / 3.2) * rw, 22);
@@ -4928,7 +4957,7 @@ function drawTyndallCanvas() {
 
   ctx.fillStyle = '#475569'; drawRoundRect(ctx, 22, 108, 72, 28, 6); ctx.fill();
   ctx.fillStyle = laserOn ? '#ef4444' : '#64748b'; ctx.beginPath(); ctx.arc(94, 122, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('雷射筆', 36, 126);
 
   const beakers = [
@@ -4966,7 +4995,7 @@ function drawTyndallCanvas() {
         ctx.beginPath(); ctx.arc(px, py, 3.2, 0, Math.PI * 2); ctx.fill();
       }
       if (coagMode !== 'none') {
-        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 13px "Noto Sans TC"';
+        ctx.fillStyle = '#4ade80'; ctx.font = 'bold 17px "Noto Sans TC"';
         ctx.fillText(coagMode === 'alcl3' ? 'Al³⁺ 高價離子快速凝聚！' : 'Na⁺ 緩慢凝聚中...', bk.x + 22, by + 38);
       }
     } else if (bk.type === 'susp') {
@@ -4982,9 +5011,9 @@ function drawTyndallCanvas() {
       }
     }
 
-    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 13.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+    ctx.fillStyle = '#f8fafc'; ctx.font = 'bold 18.5px "Noto Sans TC"'; ctx.textAlign = 'center';
     ctx.fillText(bk.name, bk.x + bw / 2, by + bh + 22);
-    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(bk.size, bk.x + bw / 2, by + bh + 40);
     ctx.textAlign = 'left';
   });
@@ -5086,9 +5115,9 @@ function drawBoilCanvas() {
   drawRoundRect(ctx, x1, y1, w1, h1, 12); ctx.fill();
   ctx.strokeStyle = tc.grid; ctx.lineWidth = 1.5; ctx.stroke();
 
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 15px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('① 蒸發 (Evaporation)', x1 + 52, y1 + 24);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('無特定溫度・僅表面粒子汽化', x1 + 48, y1 + 43);
 
   const b1x = x1 + 60, b1y = y1 + 96, b1w = 145, b1h = 158;
@@ -5103,11 +5132,11 @@ function drawBoilCanvas() {
   ctx.lineTo(b1x + b1w, b1y + 8); ctx.lineTo(b1x + b1w + 8, b1y);
   ctx.stroke();
 
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('大氣壓力', b1x + 48, b1y - 26);
   [b1x + 28, b1x + 72, b1x + 116].forEach(ax => drawDownArrow(ctx, ax, b1y - 18, 22, tc.blue));
 
-  ctx.fillStyle = tc.red; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.red; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('蒸發', b1x + 59, b1y + 22);
   for (let i = 0; i < 5; i++) {
     const ex = b1x + 16 + i * 28;
@@ -5120,7 +5149,7 @@ function drawBoilCanvas() {
     const py = b1y + 38 - posMod(simTime * 16 + i * 18, 42);
     ctx.beginPath(); ctx.arc(px, py, 3.6, 0, Math.PI * 2); ctx.fill();
   }
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('✔ 僅表面汽化　✔ 無氣泡', x1 + 56, y1 + 280);
 
   const x2 = 315, y2 = 22, w2 = 305, h2 = 298;
@@ -5128,9 +5157,9 @@ function drawBoilCanvas() {
   drawRoundRect(ctx, x2, y2, w2, h2, 12); ctx.fill();
   ctx.strokeStyle = isBoiling ? tc.amber : tc.grid; ctx.lineWidth = isBoiling ? 2 : 1.5; ctx.stroke();
 
-  ctx.fillStyle = isBoiling ? tc.red : tc.teal; ctx.font = 'bold 15px "Noto Sans TC"';
+  ctx.fillStyle = isBoiling ? tc.red : tc.teal; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText(isBoiling ? `② 沸騰中！(T = ${tC}°C)` : `② 加熱中 (T = ${tC}°C，未達沸點)`, x2 + 52, y2 + 24);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(`外界壓力 ${pExtPa}×10⁵ Pa (${boilPExtAtm.toFixed(2)} atm)｜沸點 ${bpC.toFixed(1)}°C`, x2 + 24, y2 + 43);
 
   const b2x = x2 + 78, b2y = y2 + 96, b2w = 152, b2h = 154;
@@ -5155,7 +5184,7 @@ function drawBoilCanvas() {
     ctx.closePath(); ctx.fill();
   }
 
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(`大氣壓力 ${pExtPa}×10⁵ Pa`, b2x + 14, b2y - 26);
   const arrCount = boilPExtAtm > 0.8 ? 4 : 2;
   for (let a = 0; a < arrCount; a++) {
@@ -5181,7 +5210,7 @@ function drawBoilCanvas() {
       ctx.beginPath(); ctx.arc(bx, by, rad, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = tc.blue; ctx.lineWidth = 1.5; ctx.stroke();
     }
-    ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('氣泡', b2x + 16, b2y + 112);
   } else {
     for (let i = 0; i < 4; i++) {
@@ -5192,7 +5221,7 @@ function drawBoilCanvas() {
       ctx.beginPath(); ctx.arc(bx, by, rad, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = tc.muted; ctx.lineWidth = 1; ctx.stroke();
     }
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('微氣泡被大氣壓壓扁', b2x + 18, b2y + 112);
   }
 
@@ -5203,7 +5232,7 @@ function drawBoilCanvas() {
   ctx.moveTo(zoomBubX + 15, zoomBubY + 15); ctx.lineTo(645, 308);
   ctx.stroke(); ctx.setLineDash([]);
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(isBoiling ? '✔ 表面與內部均汽化　✔ 大量氣泡' : '目前仍僅表面蒸發（調高溫度看沸騰！）', x2 + 44, y2 + 289);
 
   const x3 = 645, y3 = 22, w3 = 385, h3 = 298;
@@ -5216,13 +5245,13 @@ function drawBoilCanvas() {
   ctx.strokeStyle = tc.blue; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.moveTo(x3 + 2, y3 + 96); ctx.lineTo(x3 + w3 - 2, y3 + 96); ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 15px "Noto Sans TC"'; ctx.textAlign = 'center';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"'; ctx.textAlign = 'center';
   ctx.fillText(`外界大氣壓力  ${pExtPa} × 10⁵ Pa (${boilPExtAtm.toFixed(2)} atm)`, x3 + w3 / 2, y3 + 30);
   ctx.textAlign = 'left';
   for (let i = 0; i < 6; i++) {
     drawDownArrow(ctx, x3 + 48 + i * 58, y3 + 44, 38, tc.blue);
   }
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 18.5px "Noto Sans TC"';
   ctx.fillText('水（液體內部）', x3 + 18, y3 + 122);
 
   const bCx = x3 + 148, bCy = y3 + 196;
@@ -5261,18 +5290,18 @@ function drawBoilCanvas() {
     }
   }
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
   ctx.fillText('氣泡', bCx - 14, bCy - bRad - 10);
 
   ctx.strokeStyle = tc.text; ctx.lineWidth = 1.4;
   ctx.beginPath(); ctx.moveTo(bCx + bRad - 2, bCy); ctx.lineTo(x3 + 225, bCy); ctx.stroke();
-  ctx.fillStyle = isBoiling ? tc.red : tc.amber; ctx.font = 'bold 14px "Noto Sans TC"';
+  ctx.fillStyle = isBoiling ? tc.red : tc.amber; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText('氣泡內蒸氣壓', x3 + 232, bCy - 14);
   ctx.fillText(`${pVapPa} × 10⁵ Pa`, x3 + 232, bCy + 8);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(isBoiling ? '= 外界壓力 (穩定撐開！)' : '< 外界壓力 (被壓扁！)', x3 + 232, bCy + 30);
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('💡 局部放大：氣泡須「內部蒸氣壓 ≥ 外界壓力」才能持續長大上浮！', x3 + 14, y3 + h3 - 14);
 }
 
@@ -5305,7 +5334,7 @@ function drawVpTempCanvas() {
   const pExt = parseFloat(document.getElementById('vpt-pext').value);
   document.getElementById('vpt-temp-val').textContent = curT.toFixed(1) + ' °C';
 
-  const gx = 74, gy = 30, gw = 600, gh = 262;
+  const gx = 98, gy = 52, gw = 574, gh = 266;
   const mapX = (t) => gx + (t / 105) * gw;
   const mapY = (p) => gy + gh - (p / 920) * gh;
 
@@ -5313,35 +5342,41 @@ function drawVpTempCanvas() {
   for (let t = 0; t <= 100; t += 10) {
     const x = mapX(t);
     ctx.beginPath(); ctx.moveTo(x, gy); ctx.lineTo(x, gy + gh); ctx.stroke();
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
-    ctx.fillText(String(t), x, gy + gh + 16);
+    if (t % 20 === 0) {
+      ctx.fillStyle = tc.text; ctx.font = 'bold 18px "Noto Sans TC"'; ctx.textAlign = 'center';
+      ctx.fillText(String(t), x, gy + gh + 25);
+    }
   }
   for (let p = 0; p <= 900; p += 100) {
     const y = mapY(p);
     ctx.beginPath(); ctx.moveTo(gx, y); ctx.lineTo(gx + gw, y); ctx.stroke();
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'right';
-    ctx.fillText(String(p), gx - 8, y + 4);
+    if (p % 200 === 0) {
+      ctx.fillStyle = tc.text; ctx.font = 'bold 18px "Noto Sans TC"'; ctx.textAlign = 'right';
+      ctx.fillText(String(p), gx - 10, y + 6);
+    }
   }
   ctx.textAlign = 'left';
 
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('蒸氣壓 (torr)', gx - 58, gy - 10);
-  ctx.fillText('溫度 (°C)', gx + gw - 52, gy + gh + 34);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"';
+  ctx.fillText('蒸氣壓 (torr)', 10, gy - 18);
+  ctx.textAlign = 'right';
+  ctx.fillText('溫度 (°C)', gx + gw, gy + gh + 56);
+  ctx.textAlign = 'left';
 
   const yPext = mapY(pExt);
   ctx.setLineDash([7, 5]); ctx.strokeStyle = tc.red; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.moveTo(gx, yPext); ctx.lineTo(gx + gw, yPext); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.red; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText(pExt === 760 ? '760 torr (1 atm)' : `${pExt} torr`, gx + gw - 105, yPext - 6);
+  ctx.fillStyle = tc.red; ctx.font = 'bold 18px "Noto Sans TC"'; ctx.textAlign = 'right';
+  ctx.fillText(pExt === 760 ? '760 torr (1 atm)' : `${pExt} torr`, gx + gw, yPext - 8); ctx.textAlign = 'left';
 
   const xCurT = mapX(curT);
   ctx.setLineDash([4, 4]); ctx.strokeStyle = tc.purple; ctx.lineWidth = 1.6;
   ctx.beginPath(); ctx.moveTo(xCurT, gy); ctx.lineTo(xCurT, gy + gh); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.purple; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.purple; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText(`T=${curT.toFixed(1)}°C`, Math.min(gx + gw - 68, xCurT + 4), gy + 14);
 
   const bpList = [];
@@ -5365,13 +5400,13 @@ function drawVpTempCanvas() {
       ctx.fillStyle = sub.color;
       ctx.beginPath(); ctx.arc(bx, yPext, 6, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.fillStyle = sub.color; ctx.font = 'bold 13px "Noto Sans TC"';
+      ctx.fillStyle = sub.color; ctx.font = 'bold 17px "Noto Sans TC"';
       ctx.fillText(`${bpT.toFixed(1)}°C`, bx - 18, yPext - 10);
     }
 
     const lblT = idx === 0 ? 22 : idx === 1 ? 66 : 86;
     const lblP = vptCalcP(sub, lblT);
-    ctx.fillStyle = sub.color; ctx.font = 'bold 13.5px "Noto Sans TC"';
+    ctx.fillStyle = sub.color; ctx.font = 'bold 18.5px "Noto Sans TC"';
     ctx.fillText(sub.name, mapX(lblT) + 8, mapY(lblP) + 4);
 
     const curP = vptCalcP(sub, curT);
@@ -5383,15 +5418,15 @@ function drawVpTempCanvas() {
     }
   });
 
-  const rx = 700, ry = 22, rw = 335, rh = 296;
+  const rx = 692, ry = 18, rw = 354, rh = 356;
   ctx.fillStyle = tc.grid;
   drawRoundRect(ctx, rx, ry, rw, rh, 12); ctx.fill();
-  ctx.fillStyle = tc.text; ctx.font = 'bold 14.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
   ctx.fillText(`📍 ${curT.toFixed(1)}°C 即時蒸氣壓比較`, rx + 16, ry + 28);
 
   vpList.forEach((item, i) => {
     const yy = ry + 56 + i * 26;
-    ctx.fillStyle = item.color; ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.fillStyle = item.color; ctx.font = 'bold 18.5px "Noto Sans TC"';
     const pTxt = item.p > 915 ? '> 900 torr' : `${item.p.toFixed(0)} torr`;
     const stTxt = item.boiled ? '🔥 已達沸騰' : '💧 液態';
     ctx.fillText(`● ${item.name}：${pTxt}　(${stTxt})`, rx + 16, yy);
@@ -5400,15 +5435,15 @@ function drawVpTempCanvas() {
   ctx.strokeStyle = tc.axis + '44'; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(rx + 14, ry + 132); ctx.lineTo(rx + rw - 14, ry + 132); ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
-  ctx.fillText('🔑 不同物質性質比較規律（講義 p.17–18）', rx + 16, ry + 156);
-  ctx.font = '12.5px "Noto Sans TC"'; ctx.fillStyle = tc.text;
-  ctx.fillText('1. 同溫蒸氣壓：乙醚 ＞ 乙醇 ＞ 水', rx + 16, ry + 182);
-  ctx.fillText('2. 正常沸點 (1 atm)：乙醚 ＜ 乙醇 ＜ 水', rx + 16, ry + 206);
-  ctx.fillText('3. 分子間作用力：乙醚 ＜ 乙醇 ＜ 水', rx + 16, ry + 230);
-  ctx.fillText('4. 莫耳汽化熱 ΔHvap：乙醚 ＜ 乙醇 ＜ 水', rx + 16, ry + 254);
-  ctx.fillStyle = tc.red; ctx.font = 'bold 13px "Noto Sans TC"';
-  ctx.fillText('★ 各物質於正常沸點時，蒸氣壓均 = 760 torr！', rx + 16, ry + 280);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
+  ctx.fillText('🔑 不同物質比較規律（p.17–18）', rx + 14, ry + 178);
+  ctx.font = 'bold 15.5px "Noto Sans TC"'; ctx.fillStyle = tc.text;
+  ctx.fillText('1. 同溫蒸氣壓：乙醚 ＞ 乙醇 ＞ 水', rx + 14, ry + 208);
+  ctx.fillText('2. 正常沸點：乙醚 ＜ 乙醇 ＜ 水', rx + 14, ry + 238);
+  ctx.fillText('3. 分子間引力：乙醚 ＜ 乙醇 ＜ 水', rx + 14, ry + 268);
+  ctx.fillText('4. 莫耳汽化熱：乙醚 ＜ 乙醇 ＜ 水', rx + 14, ry + 298);
+  ctx.fillStyle = tc.red; ctx.font = 'bold 15px "Noto Sans TC"';
+  ctx.fillText('★ 正常沸點時蒸氣壓皆 = 760 torr！', rx + 14, ry + 332);
 
   document.getElementById('vpt-order').textContent = vpList.map(v => `${v.name} (${v.p > 915 ? '>900' : v.p.toFixed(0)})`).join(' ＞ ') + ' torr';
   document.getElementById('vpt-bp').textContent = bpList.map(b => `${b.name} ${b.bp.toFixed(1)}°C`).join(' ＜ ');
@@ -5446,21 +5481,22 @@ function drawRaoultGraphCanvas() {
     if (b) b.classList.toggle('btn-primary', Math.abs(xb - v) < 0.005);
   });
 
-  const g1x = 58, g1y = 44, g1w = 270, g1h = 218;
+  const g1x = 76, g1y = 58, g1w = 256, g1h = 234;
   const x1 = (v) => g1x + v * g1w;
   const y1 = (p) => g1y + g1h - (p / (p0 * 1.15)) * g1h;
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
-  ctx.fillText('圖① 溶液蒸氣壓 PA vs 溶劑莫耳分率 XA', g1x - 10, 22);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
+  ctx.fillText('圖① 蒸氣壓 PA vs 溶劑 XA', g1x - 42, 30);
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(g1x, g1y); ctx.lineTo(g1x, g1y + g1h); ctx.lineTo(g1x + g1w, g1y + g1h); ctx.stroke();
 
   ctx.setLineDash([5, 4]); ctx.strokeStyle = tc.muted; ctx.lineWidth = 1.3;
   ctx.beginPath(); ctx.moveTo(g1x, y1(p0)); ctx.lineTo(g1x + g1w, y1(p0)); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
-  ctx.fillText(`P°=${p0}`, g1x - 52, y1(p0) + 4);
-  ctx.fillText('0', g1x - 14, g1y + g1h + 4);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 16.5px "Noto Sans TC"'; ctx.textAlign = 'right';
+  ctx.fillText(`P°=${p0}`, g1x - 8, y1(p0) + 6);
+  ctx.fillText('0', g1x - 8, g1y + g1h + 6);
+  ctx.textAlign = 'left';
 
   ctx.strokeStyle = tc.blue; ctx.lineWidth = 3.2;
   ctx.beginPath(); ctx.moveTo(x1(0), y1(0)); ctx.lineTo(x1(1), y1(p0)); ctx.stroke();
@@ -5472,29 +5508,30 @@ function drawRaoultGraphCanvas() {
   if (dp > 0.2) {
     ctx.strokeStyle = tc.red; ctx.lineWidth = 2.6;
     ctx.beginPath(); ctx.moveTo(cx1, y1(p0)); ctx.lineTo(cx1, cy1); ctx.stroke();
-    ctx.fillStyle = tc.red; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.red; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(`ΔP=${dp.toFixed(1)}`, cx1 - 62, (y1(p0) + cy1) / 2 + 4);
   }
   ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(cx1, cy1, 6, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('PA = XA·P°A (斜率=P°A)', g1x + 18, g1y + 62);
 
-  [0, 0.2, 0.4, 0.6, 0.8, 1.0].forEach(v => {
-    ctx.fillStyle = tc.blue; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
-    ctx.fillText(v.toFixed(1), x1(v), g1y + g1h + 15);
+  [0, 0.5, 1.0].forEach(v => {
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 17px "Noto Sans TC"'; ctx.textAlign = 'center';
+    ctx.fillText(v.toFixed(1), x1(v), g1y + g1h + 24);
     ctx.fillStyle = tc.red;
-    ctx.fillText((1 - v).toFixed(1), x1(v), g1y + g1h + 30);
+    ctx.fillText((1 - v).toFixed(1), x1(v), g1y + g1h + 48);
   });
+  ctx.textAlign = 'right';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 17px "Noto Sans TC"'; ctx.fillText('XA→', g1x - 10, g1y + g1h + 24);
+  ctx.fillStyle = tc.red; ctx.fillText('XB←', g1x - 10, g1y + g1h + 48);
   ctx.textAlign = 'left';
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.fillText('XA→', g1x - 36, g1y + g1h + 16);
-  ctx.fillStyle = tc.red; ctx.fillText('XB←', g1x - 36, g1y + g1h + 31);
 
-  const g2x = 408, g2y = 44, g2w = 270, g2h = 218;
+  const g2x = 424, g2y = 58, g2w = 256, g2h = 234;
   const x2 = (v) => g2x + (v / 0.6) * g2w;
   const y2 = (p) => g2y + g2h - (p / (p0 * 1.15)) * g2h;
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
-  ctx.fillText('圖② PA 與 ΔP 對溶質莫耳分率 XB', g2x - 4, 22);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
+  ctx.fillText('圖② PA 與 ΔP vs 溶質 XB', g2x - 24, 30);
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(g2x, g2y); ctx.lineTo(g2x, g2y + g2h); ctx.lineTo(g2x + g2w, g2y + g2h); ctx.stroke();
 
@@ -5503,7 +5540,7 @@ function drawRaoultGraphCanvas() {
   ctx.strokeStyle = tc.red; ctx.lineWidth = 3.2;
   ctx.beginPath(); ctx.moveTo(x2(0), y2(0)); ctx.lineTo(x2(0.6), y2(p0 * 0.6)); ctx.stroke();
 
-  ctx.fillStyle = tc.blue; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.blue; ctx.font = 'bold 15.5px "Noto Sans TC"';
   ctx.fillText('PA = P°A(1−XB)', g2x + 125, y2(p0 * 0.72) - 8);
   ctx.fillStyle = tc.red;
   ctx.fillText('ΔP = XB·P°A (正比)', g2x + 115, y2(p0 * 0.32) + 22);
@@ -5520,18 +5557,20 @@ function drawRaoultGraphCanvas() {
   ctx.fillStyle = tc.blue; ctx.beginPath(); ctx.arc(cx2, y2(pa), 5.8, 0, Math.PI * 2); ctx.fill();
   ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(cx2, y2(dp), 5.8, 0, Math.PI * 2); ctx.fill();
 
-  [0, 0.1, 0.2, 0.3, 0.4, 0.5].forEach(v => {
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
-    ctx.fillText(v.toFixed(1), x2(v), g2y + g2h + 15);
+  [0, 0.2, 0.4].forEach(v => {
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"'; ctx.textAlign = 'center';
+    ctx.fillText(v.toFixed(1), x2(v), g2y + g2h + 24);
   });
+  ctx.textAlign = 'right';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18px "Noto Sans TC"';
+  ctx.fillText('溶質莫耳分率 XB', g2x + g2w, g2y + g2h + 52);
+  ctx.font = 'bold 16.5px "Noto Sans TC"';
+  ctx.fillText(`P°=${p0}`, g2x - 8, y2(p0) + 6);
   ctx.textAlign = 'left';
-  ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
-  ctx.fillText('溶質莫耳分率 XB', g2x + g2w - 92, g2y + g2h + 32);
-  ctx.fillStyle = tc.muted; ctx.fillText(`P°=${p0}`, g2x - 50, y2(p0) + 4);
 
-  const g3x = 752, g3y = 44, g3w = 278, g3h = 218;
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
-  ctx.fillText('圖③ 講義 p.21 不同 XB 的曲線下移', g3x - 4, 22);
+  const g3x = 766, g3y = 58, g3w = 272, g3h = 234;
+  ctx.fillStyle = tc.text; ctx.font = 'bold 18.5px "Noto Sans TC"';
+  ctx.fillText('圖③ 不同 XB 曲線下移', g3x - 8, 30);
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(g3x, g3y); ctx.lineTo(g3x, g3y + g3h); ctx.lineTo(g3x + g3w, g3y + g3h); ctx.stroke();
 
@@ -5556,7 +5595,7 @@ function drawRaoultGraphCanvas() {
     ctx.stroke();
     const p25 = p0 * (1 - cv.xVal);
     ctx.fillStyle = cv.col; ctx.beginPath(); ctx.arc(x3(25), y3(p25), 4.5, 0, Math.PI * 2); ctx.fill();
-    ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(`${cv.lbl}`, g3x + 12, y3(vptCalcP(VPT_SUBS[2], 12) * scaleFactor * (1 - cv.xVal)) - 4 + idx * 13);
   });
 
@@ -5577,18 +5616,20 @@ function drawRaoultGraphCanvas() {
   ctx.setLineDash([4, 4]); ctx.strokeStyle = tc.muted; ctx.lineWidth = 1.3;
   ctx.beginPath(); ctx.moveTo(x25, g3y + 18); ctx.lineTo(x25, g3y + g3h); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
-  ctx.fillText('25°C', x25 - 12, g3y + g3h + 15);
-  ctx.fillText('溫度 (°C)', g3x + g3w - 54, g3y + g3h + 31);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"'; ctx.textAlign = 'center';
+  ctx.fillText('25°C', x25, g3y + g3h + 24);
+  ctx.font = 'bold 18.5px "Noto Sans TC"'; ctx.textAlign = 'right';
+  ctx.fillText('溫度 (°C)', g3x + g3w, g3y + g3h + 52);
+  ctx.textAlign = 'left';
   if (dp > 0.1) {
     const yTop = y3(p0), yBot = y3(pa);
     ctx.strokeStyle = tc.red; ctx.fillStyle = tc.red; ctx.lineWidth = 2.6;
     ctx.beginPath(); ctx.moveTo(x25, yTop); ctx.lineTo(x25, yBot - 4); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(x25, yBot); ctx.lineTo(x25 - 4.5, yBot - 7); ctx.lineTo(x25 + 4.5, yBot - 7); ctx.closePath(); ctx.fill();
   }
-  ctx.fillStyle = tc.red; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.red; ctx.font = 'bold 15.5px "Noto Sans TC"';
   ctx.fillText(`25°C 下移 ΔP=${dp.toFixed(1)}`, x25 + 6, y3(pa) + 12);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
   ctx.fillText(`純 ${p0.toFixed(1)} → 現 ${pa.toFixed(1)}`, g3x + 8, g3y + 18);
 }
 
@@ -5790,7 +5831,7 @@ function drawRaoultEx1Canvas() {
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2.2; ctx.stroke();
 
   ctx.fillStyle = isEq ? tc.teal : tc.blue;
-  ctx.font = 'bold 13.5px "Noto Sans TC"';
+  ctx.font = 'bold 18.5px "Noto Sans TC"';
   ctx.textAlign = 'center';
   ctx.fillText(
     isEq ? '✅ 密閉玻璃罩（25°C）已達動態平衡：PB = PC = 23.24 mmHg' : '密閉玻璃罩（定溫 25°C，每杯容量 500 mL）水蒸氣淨轉移示意',
@@ -5813,10 +5854,10 @@ function drawRaoultEx1Canvas() {
     drawRoundRect(ctx, gx0, gy0, gw0, gh0, 7); ctx.fill();
     ctx.strokeStyle = cup.col + 'aa'; ctx.lineWidth = 1.4; ctx.stroke();
 
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 13.5px "Noto Sans TC"';
     ctx.fillText(`蒸氣壓 P${cup.id}`, gx0 + 7, gy0 + 14);
     if (cup.vp !== null) {
-      ctx.fillStyle = cup.col; ctx.font = 'bold 13px "Noto Sans TC"';
+      ctx.fillStyle = cup.col; ctx.font = 'bold 17px "Noto Sans TC"';
       ctx.fillText(`${cup.vp.toFixed(2)}`, gx0 + 62, gy0 + 14);
       const frac = Math.max(0.08, Math.min(1, (cup.vp - 22.0) / 2.0));
       ctx.fillStyle = tc.grid; ctx.fillRect(gx0 + 7, gy0 + 22, gw0 - 14, 12);
@@ -5825,21 +5866,21 @@ function drawRaoultEx1Canvas() {
       ctx.strokeStyle = tc.red; ctx.lineWidth = 1.6;
       ctx.beginPath(); ctx.moveTo(eqTickX, gy0 + 20); ctx.lineTo(eqTickX, gy0 + 36); ctx.stroke();
     } else {
-      ctx.fillStyle = tc.red; ctx.font = 'bold 12.5px "Noto Sans TC"';
+      ctx.fillStyle = tc.red; ctx.font = 'bold 15.5px "Noto Sans TC"';
       ctx.fillText('已蒸乾！', gx0 + 58, gy0 + 14);
       ctx.fillStyle = tc.grid; ctx.fillRect(gx0 + 7, gy0 + 22, gw0 - 14, 12);
-      ctx.fillStyle = tc.muted; ctx.font = 'bold 12px "Noto Sans TC"';
+      ctx.fillStyle = tc.muted; ctx.font = 'bold 13.5px "Noto Sans TC"';
       ctx.fillText('無液態水共存', gx0 + 24, gy0 + 32);
     }
   });
 
   if (!isEq) {
     drawCurvedArrow(ctx, 118, 154, 290, 96, 466, 152, tc.blue, 3.0, simTime * 0.28);
-    ctx.fillStyle = tc.blue; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('水蒸氣淨移：A → C (共 100 g)', 210, 108);
 
     drawCurvedArrow(ctx, 308, 158, 378, 126, 444, 156, tc.teal, 2.2, simTime * 0.22 + 0.3);
-    ctx.fillStyle = tc.teal; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.teal; ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText('B → C (25 g)', 346, 134);
   } else {
     const ax1 = 310, ax2 = 446, ay = 132;
@@ -5848,7 +5889,7 @@ function drawRaoultEx1Canvas() {
     ctx.beginPath(); ctx.moveTo(ax2, ay - 5); ctx.lineTo(ax2 - 9, ay - 10); ctx.lineTo(ax2 - 9, ay); ctx.closePath(); ctx.fill();
     ctx.beginPath(); ctx.moveTo(ax2 - 8, ay + 5); ctx.lineTo(ax1 + 8, ay + 5); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(ax1, ay + 5); ctx.lineTo(ax1 + 9, ay); ctx.lineTo(ax1 + 9, ay + 10); ctx.closePath(); ctx.fill();
-    ctx.font = 'bold 13px "Noto Sans TC"'; ctx.textAlign = 'center';
+    ctx.font = 'bold 17px "Noto Sans TC"'; ctx.textAlign = 'center';
     ctx.fillText('蒸發速率 ＝ 凝結速率 (動態平衡)', (ax1 + ax2) / 2, ay - 16);
     ctx.fillStyle = tc.red;
     ctx.fillText('A 杯已完全蒸乾', 118, 138);
@@ -5893,7 +5934,7 @@ function drawRaoultEx1Canvas() {
     ctx.lineTo(cup.x + bw, by + 6); ctx.lineTo(cup.x + bw + 5, by);
     ctx.stroke();
 
-    ctx.fillStyle = tc.muted; ctx.font = 'bold 12px "Noto Sans TC"';
+    ctx.fillStyle = tc.muted; ctx.font = 'bold 13.5px "Noto Sans TC"';
     [100, 200].forEach(g => {
       const ty = by + bh - (g / 300.0) * maxWaterPx;
       ctx.strokeStyle = tc.muted; ctx.lineWidth = 1;
@@ -5905,16 +5946,16 @@ function drawRaoultEx1Canvas() {
     const dw = cup.w - 100;
     const dwStr = Math.abs(dw) < 0.2 ? '初態 100g' : (dw > 0 ? `+${dw.toFixed(0)} g` : `${dw.toFixed(0)} g`);
     ctx.fillStyle = cup.w < 0.5 ? tc.red : cup.col;
-    ctx.font = 'bold 13px "Noto Sans TC"';
+    ctx.font = 'bold 18.5px "Noto Sans TC"';
     ctx.fillText(`水 ${cup.w.toFixed(1)} g`, cxMid, Math.min(by + bh - 48, liqTop - 8));
     ctx.fillStyle = dw > 0.5 ? tc.teal : (dw < -0.5 ? tc.red : tc.muted);
-    ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(`(${dwStr})`, cxMid, Math.min(by + bh - 33, liqTop + 8));
 
-    ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.fillStyle = tc.text; ctx.font = 'bold 17px "Noto Sans TC"';
     ctx.fillText(cup.title, cxMid, by + bh + 18);
     ctx.fillStyle = cup.mol === 0 ? tc.muted : cup.col;
-    ctx.font = 'bold 12.5px "Noto Sans TC"';
+    ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.fillText(cup.mol === 0 ? '非溶質・純水' : `${cup.sub}｜${cup.cm.toFixed(2)}m`, cxMid, by + bh + 34);
     ctx.textAlign = 'left';
   });
@@ -5925,10 +5966,10 @@ function drawRaoultEx1Canvas() {
   ctx.strokeStyle = stepIdx === 3 ? tc.amber : tc.grid;
   ctx.lineWidth = stepIdx === 3 ? 2.2 : 1.5; ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
-  ctx.fillText('📊 繪圖解題：總水量 300 g 的即時分配比例條圖', rx + 14, ry + 24);
-  ctx.fillStyle = tc.muted; ctx.font = 'bold 12.5px "Noto Sans TC"';
-  ctx.fillText('（溶質不揮發且莫耳數不變，平衡時水量比 ＝ 溶質莫耳數比 ＝ 1 : 3）', rx + 14, ry + 42);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 16.5px "Noto Sans TC"';
+  ctx.fillText('📊 總水量 300 g 即時分配比例條圖', rx + 12, ry + 24);
+  ctx.fillStyle = tc.muted; ctx.font = 'bold 13.5px "Noto Sans TC"';
+  ctx.fillText('平衡時水量比 ＝ 溶質莫耳數比 ＝ 1 : 3', rx + 12, ry + 44);
 
   const barX = rx + 16, barY = ry + 54, barW = rw - 32, barH = 34;
   const wApx = (wA / 300.0) * barW;
@@ -5939,13 +5980,13 @@ function drawRaoultEx1Canvas() {
     ctx.fillStyle = tc.badgeBlue;
     ctx.fillRect(barX, barY, wApx, barH);
     if (wApx > 42) {
-      ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+      ctx.fillStyle = '#fff'; ctx.font = 'bold 15.5px "Noto Sans TC"'; ctx.textAlign = 'center';
       ctx.fillText(`A:${wA.toFixed(0)}g`, barX + wApx / 2, barY + 22);
     }
   }
   ctx.fillStyle = tc.badgeTeal;
   ctx.fillRect(barX + wApx, barY, wBpx, barH);
-  ctx.fillStyle = '#fff'; ctx.font = 'bold 12.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+  ctx.fillStyle = '#fff'; ctx.font = 'bold 15.5px "Noto Sans TC"'; ctx.textAlign = 'center';
   ctx.fillText(`B:${wB.toFixed(0)}g`, barX + wApx + wBpx / 2, barY + 22);
 
   ctx.fillStyle = '#7c3aed';
@@ -5961,12 +6002,12 @@ function drawRaoultEx1Canvas() {
     ctx.setLineDash([]);
   }
 
-  ctx.fillStyle = tc.teal; ctx.font = 'bold 13px "Noto Sans TC"';
+  ctx.fillStyle = tc.teal; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('├── 1 份 (75 g) ──┤', barX + 2, barY + barH + 19);
   ctx.fillStyle = tc.purple;
   ctx.fillText('├────────────── 3 份 (225 g) ──────────────┤', barX + barW * 0.25 + 6, barY + barH + 19);
-  ctx.fillStyle = tc.text; ctx.font = 'bold 12.5px "Noto Sans TC"';
-  ctx.fillText('每 1 份水量 = 300 g ÷ (1 + 3) = 75 g　⇒　B 拿 1 份 = 75 g，C 拿 3 份 = 225 g', rx + 16, barY + barH + 38);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 13.5px "Noto Sans TC"';
+  ctx.fillText('1份 = 300÷4 = 75g ⇒ B=75g，C=225g', rx + 14, barY + barH + 40);
 
   const sy = 164, sh = 210;
   ctx.fillStyle = tc.dark ? 'rgba(30,41,59,0.75)' : '#f8fafc';
@@ -6010,12 +6051,12 @@ function drawRaoultEx1Canvas() {
     }
 
     ctx.fillStyle = isActive ? tc.blue : (isDone ? tc.teal : tc.text);
-    ctx.font = 'bold 13px "Noto Sans TC"';
-    ctx.fillText((isDone && !isActive ? '✓ ' : (isActive ? '▶ ' : '')) + st.title, rx + 16, rowY + 17);
+    ctx.font = 'bold 14.5px "Noto Sans TC"';
+    ctx.fillText((isDone && !isActive ? '✓ ' : (isActive ? '▶ ' : '')) + st.title, rx + 14, rowY + 18);
 
     ctx.fillStyle = isActive ? tc.text : tc.muted;
-    ctx.font = (isActive ? 'bold ' : '') + 'bold 12.5px "Noto Sans TC"';
-    ctx.fillText(st.body, rx + 18, rowY + 35);
+    ctx.font = 'bold 12.8px "Noto Sans TC"';
+    ctx.fillText(st.body, rx + 14, rowY + 37);
   });
 }
 
