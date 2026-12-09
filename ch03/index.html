@@ -4312,7 +4312,7 @@ function updateIdealCanvas() {
     ctx.fillStyle = tc.red;
     ctx.fillText(`● 溶液總壓 P總 = ${cur.pT.toFixed(1)} mmHg (理想: ${cur.pT_id.toFixed(1)})`, fx + 12, fy + 98);
     ctx.fillStyle = tc.muted; ctx.font = 'bold 15.5px "Noto Sans TC"';
-    ctx.fillText('💡 點擊上方按鈕可單獨觀察單一成分或溶液總壓！', fx + 12, fy + 118);
+    ctx.font = 'bold 14.5px "Noto Sans TC"'; ctx.fillText('💡 點上方按鈕可單獨檢視 PA / PB / P總', fx + 12, fy + 132);
   }
 
   const aIsMoreVolatile = cfg.pA0 > cfg.pB0;
@@ -4502,13 +4502,14 @@ function updateBpCanvas() {
     ctx.fillStyle = r.col;
     ctx.font = 'bold 15.5px "Noto Sans TC"';
     ctx.textAlign = 'center';
-    ctx.font = 'bold 17px "Noto Sans TC"';
     if (idx === 0) {
-      ctx.fillText('0°C', p.xTf1, gy + gh + 25);
-      ctx.fillText('100°C', p.xTb1, gy + gh + 25);
+      ctx.font = 'bold 17.5px "Noto Sans TC"';
+      ctx.fillText('0°C', p.xTf1, gy + gh + 24);
+      ctx.fillText('100°C', p.xTb1, gy + gh + 24);
     } else {
-      ctx.fillText(r.shortLbl, p.xTf1, gy + gh + 25);
-      ctx.fillText(r.shortLbl, p.xTb1, gy + gh + 25);
+      ctx.font = 'bold 14.5px "Noto Sans TC"';
+      ctx.fillText(r.shortLbl, p.xTf1, gy + gh + 44);
+      ctx.fillText(r.shortLbl, p.xTb1, gy + gh + 44);
     }
     ctx.textAlign = 'left';
   });
@@ -5369,8 +5370,8 @@ function drawVpTempCanvas() {
   ctx.setLineDash([7, 5]); ctx.strokeStyle = tc.red; ctx.lineWidth = 1.8;
   ctx.beginPath(); ctx.moveTo(gx, yPext); ctx.lineTo(gx + gw, yPext); ctx.stroke();
   ctx.setLineDash([]);
-  ctx.fillStyle = tc.red; ctx.font = 'bold 18px "Noto Sans TC"'; ctx.textAlign = 'right';
-  ctx.fillText(pExt === 760 ? '760 torr (1 atm)' : `${pExt} torr`, gx + gw, yPext - 8); ctx.textAlign = 'left';
+  ctx.fillStyle = tc.red; ctx.font = 'bold 18px "Noto Sans TC"'; ctx.textAlign = 'left';
+  ctx.fillText(pExt === 760 ? '760 torr (1 atm)' : `${pExt} torr`, gx + 10, yPext - 10);
 
   const xCurT = mapX(curT);
   ctx.setLineDash([4, 4]); ctx.strokeStyle = tc.purple; ctx.lineWidth = 1.6;
@@ -5400,8 +5401,8 @@ function drawVpTempCanvas() {
       ctx.fillStyle = sub.color;
       ctx.beginPath(); ctx.arc(bx, yPext, 6, 0, Math.PI * 2); ctx.fill();
       ctx.strokeStyle = '#fff'; ctx.lineWidth = 1.8; ctx.stroke();
-      ctx.fillStyle = sub.color; ctx.font = 'bold 17px "Noto Sans TC"';
-      ctx.fillText(`${bpT.toFixed(1)}°C`, bx - 18, yPext - 10);
+      ctx.fillStyle = sub.color; ctx.font = 'bold 16.5px "Noto Sans TC"'; ctx.textAlign = 'center';
+      ctx.fillText(`${bpT.toFixed(1)}°C`, Math.min(gx + gw - 26, bx), yPext - 12); ctx.textAlign = 'left';
     }
 
     const lblT = idx === 0 ? 22 : idx === 1 ? 66 : 86;
