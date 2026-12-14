@@ -3,14 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>選修化學｜第三章 液態與溶液（電子白板 36px 超大圖形版 v3.5）</title>
+<title>選修化學｜第三章 液態與溶液（電子白板 36px 超大圖形版 v3.7）</title>
 <style>
 /* =====================================================================
    第三章 液態與溶液｜電子白板 36px 超大圖形版 v3.1
    與第二章 電化學 v11.1 採用完全一致之電子白板教學架構：
    1. 預設基準 36px 粗體優先（可切 40px 超巨 / 32px 標準），後排清晰可辨
    2. 嚴格單頁投影片禁止上下捲動（一頁一畫面 + 平滑 fitPage 保底）
-   3. 15 組互動物理化學模擬全寬大畫布＋一鍵放大彈窗＋定格凍結
+   3. 16 組互動物理化學模擬全寬大畫布＋一鍵放大彈窗＋定格凍結
    4. 6 組核心圖解放大佔 2/3 畫面＋可收合目錄＋向量白板筆＋常數速查表
    ===================================================================== */
 :root {
@@ -270,7 +270,6 @@ button:focus-visible, a:focus-visible, select:focus-visible, input:focus-visible
 .slide-cover[data-lesson="lesson2"] .fit-wrap { background: linear-gradient(135deg, #0f172a 0%, #0f766e 55%, #0369a1 100%); }
 .slide-cover[data-lesson="lesson3"] .fit-wrap { background: linear-gradient(135deg, #1e1b4b 0%, #5b21b6 55%, #1d4ed8 100%); }
 .slide-cover[data-lesson="lesson4"] .fit-wrap { background: linear-gradient(135deg, #431407 0%, #c2410c 52%, #b45309 100%); }
-.slide-cover[data-lesson="lesson5"] .fit-wrap { background: linear-gradient(135deg, #450a0a 0%, #9f1239 52%, #1e3a8a 100%); }
 .slide-cover .cover-tag {
   display: inline-block; padding: 4px 14px; background: rgba(255,255,255,0.18);
   border: 2px solid rgba(255,255,255,0.35); border-radius: 999px;
@@ -555,19 +554,127 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
   padding-top: 4px; border-top: 2px solid var(--border); font-size: 14px;
 }
 
-/* 大字依數計算器專屬 */
+/* 大字依數計算器專屬（含即時算式與代入步驟） */
+.calc-prereq {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: var(--primary-light);
+  border: 2px solid var(--primary-border);
+  border-left: 7px solid var(--primary);
+  border-radius: 11px;
+  padding: 6px 14px;
+  font-size: 0.72rem;
+  font-weight: 900;
+  color: var(--text);
+}
+.calc-prereq .cp-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 2px 10px;
+}
+.calc-prereq .cp-val {
+  color: var(--primary-dark);
+  font-family: "Consolas", "Cambria Math", monospace;
+}
 .calc-grid {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 2px;
 }
 .calc-metric {
-  background: #0f172a; color: #f8fafc; border-radius: 14px; padding: 14px 18px;
-  border: 2px solid #334155; display: flex; flex-direction: column; gap: 4px;
+  background: #0f172a;
+  color: #f8fafc;
+  border-radius: 13px;
+  padding: 10px 14px;
+  border: 2px solid #334155;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
 }
-.calc-metric .lbl { font-size: 0.72rem; color: #94a3b8; font-weight: 800; }
-.calc-metric .val { font-family: "Consolas", monospace; font-size: 1.28rem; color: #38bdf8; font-weight: 900; }
+.calc-metric .calc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  border-bottom: 1.5px solid rgba(148, 163, 184, 0.28);
+  padding-bottom: 4px;
+}
+.calc-metric .lbl {
+  font-size: 0.70rem;
+  color: #cbd5e1;
+  font-weight: 900;
+}
+.calc-metric .val {
+  font-family: "Consolas", monospace;
+  font-size: 1.08rem;
+  color: #38bdf8;
+  font-weight: 900;
+  white-space: nowrap;
+}
 .calc-metric.hot .val { color: #fbbf24; }
 .calc-metric.cold .val { color: #4ade80; }
-
+.calc-metric .calc-eq-f {
+  font-size: 0.70rem;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 8px;
+  padding: 5px 9px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+}
+.calc-metric .calc-eq-s {
+  font-size: 0.70rem;
+  color: #fef08a;
+  background: rgba(56, 189, 248, 0.11);
+  border-left: 4px solid #38bdf8;
+  border-radius: 0 8px 8px 0;
+  padding: 5px 9px;
+  min-height: 54px;
+  display: flex;
+  align-items: center;
+}
+.calc-metric.hot .calc-eq-s { border-left-color: #fbbf24; background: rgba(251, 191, 36, 0.11); }
+.calc-metric.cold .calc-eq-s { border-left-color: #4ade80; background: rgba(74, 222, 128, 0.11); }
+.calc-metric .math-expr {
+  color: inherit;
+  gap: 4px;
+}
+.calc-metric .mfrac {
+  font-size: 0.88em;
+  margin: 0 2px;
+}
+.calc-metric .mfrac .mnum {
+  border-bottom: 2px solid currentColor;
+  padding: 0 5px 1px;
+}
+.calc-metric .mfrac .mden {
+  padding: 1px 5px 0;
+}
+.calc-eq-tag {
+  font-family: "Noto Sans TC", sans-serif;
+  font-size: 0.56rem;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: rgba(148, 163, 184, 0.25);
+  color: #e2e8f0;
+  margin-right: 4px;
+  flex-shrink: 0;
+}
+.calc-eq-s .calc-eq-tag {
+  background: rgba(250, 204, 21, 0.22);
+  color: #fde68a;
+}
 
 /* 統一上下標排版（不撐高按鈕與表格行高） */
 sub, sup { font-size: 0.72em; line-height: 0; position: relative; vertical-align: baseline; }
@@ -798,6 +905,79 @@ sup { top: -0.35em; }
   .cmxb-print-head { display: block !important; font-size: 0.95rem; font-weight: 900; margin-bottom: 6px; color: var(--primary-dark); }
 }
 
+/* ===== 目錄必講／選講標記與篩選 ===== */
+.sidebar-filter {
+  display: flex;
+  gap: 5px;
+  padding: 2px 4px 8px;
+  border-bottom: 1.5px solid var(--border);
+  margin-bottom: 4px;
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  z-index: 2;
+}
+.sidebar-filter .btn {
+  flex: 1;
+  justify-content: center;
+  font-size: 13px;
+  padding: 4px 6px;
+  min-height: 30px;
+}
+.nav-tier {
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 900;
+  padding: 1px 6px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+.nav-tier.core {
+  background: var(--primary-light);
+  color: var(--primary-dark);
+  border: 1px solid var(--primary-border);
+}
+.nav-tier.opt {
+  background: var(--warn-light);
+  color: var(--warn-dark);
+  border: 1px solid var(--warn-border);
+}
+
+/* ===== 模擬前「先預測再操作」收合提示 ===== */
+.predict-wrap {
+  position: relative;
+  display: inline-block;
+}
+.predict-pop {
+  display: none;
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  width: min(560px, 84vw);
+  background: var(--surface);
+  border: 2.5px solid var(--purple);
+  border-left: 7px solid var(--purple);
+  border-radius: 12px;
+  padding: 10px 14px;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.28);
+  z-index: 48;
+  font-size: 0.68rem;
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--text);
+}
+.predict-pop.open { display: block; animation: fadeIn 0.14s ease; }
+
+/* ===== 768px 較矮筆電／投影螢幕最佳化（避免模擬底部裁切） ===== */
+@media (max-height: 820px) {
+  .slide-header { padding-bottom: 3px; margin-bottom: 5px; }
+  .sim-box { padding: 6px 10px; gap: 5px; }
+  .sim-controls { padding: 4px 8px; gap: 6px; }
+  .sim-canvas { max-height: calc(100vh - 236px); }
+  .readout-bar { padding: 6px 12px; font-size: 16px; gap: 6px; }
+  .readout-pill { padding: 3px 9px; font-size: 16px; }
+}
+
 @media (max-width: 1340px) {
   .progress-track, .brand span:not(.brand-badge), .btn-label-hide { display: none; }
 }
@@ -823,14 +1003,14 @@ sup { top: -0.35em; }
     <a class="btn" href="../" title="返回多章節總目錄">🏠 <span class="btn-label-hide">總目錄</span></a>
     <button type="button" class="btn" id="btn-sidebar" onclick="toggleSidebar()" title="開啟／收合頁次目錄 (M)">☰ <span class="btn-label-hide">目錄</span></button>
     <div class="brand" onclick="goToSlide(0)" title="返回第三章首頁">
-      <span class="brand-badge">液態與溶液 v3.5</span>
+      <span class="brand-badge">液態與溶液 v3.7</span>
       <span>36px 超大圖形版</span>
     </div>
   </div>
 
   <div class="topbar-center">
     <button type="button" class="btn" id="btn-prev-top" onclick="prevSlide()" title="上一頁 (←)">◀</button>
-    <span class="slide-counter" id="slide-counter">1 / 66</span>
+    <span class="slide-counter" id="slide-counter">1 / 56</span>
     <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:1.5%"></div></div>
     <button type="button" class="btn" id="btn-next-top" onclick="nextSlide()" title="下一頁 (→)">▶</button>
   </div>
@@ -857,7 +1037,7 @@ sup { top: -0.35em; }
 <!-- ==================== 導覽 ==================== -->
 <section class="slide active" data-sid="home" data-title="課程總覽：第三章 液態與溶液" data-group="導覽" data-lesson="home">
   <div class="cover-hero">
-    <span class="brand-badge">選修化學・電子白板 36px 超大圖形版 v3.5</span>
+    <span class="brand-badge">選修化學・電子白板 36px 超大圖形版 v3.7</span>
     <h1>第三章　液態與溶液（電子白板互動版）</h1>
     <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:10px;">
       <button type="button" class="btn btn-accent" onclick="goToLesson('lesson1', 1)">▶ 開始 3-1 水的性質</button>
@@ -867,41 +1047,34 @@ sup { top: -0.35em; }
     </div>
   </div>
 
-  <div class="grid-3">
+  <div class="grid-2">
     <div class="card card-blue roadmap-card" onclick="goToLesson('lesson1', 1)">
       <div>
         <h3>💧 3-1 水的性質</h3>
-        <div style="font-size:0.78rem;">三態・加熱曲線・水/CO₂三相圖・亨利定律</div>
+        <div style="font-size:0.84rem;">三態・加熱曲線・水/CO₂三相圖・亨利定律</div>
       </div>
       <div class="roadmap-meta">3 組互動模擬 →</div>
     </div>
     <div class="card card-teal roadmap-card" onclick="goToLesson('lesson2', 1)">
       <div>
         <h3>💨 3-2 蒸氣壓與拉午耳</h3>
-        <div style="font-size:0.78rem;">沸騰氣泡・托里切利・三杯平衡・正負偏差</div>
+        <div style="font-size:0.84rem;">沸騰氣泡・托里切利・三杯平衡・正負偏差</div>
       </div>
-      <div class="roadmap-meta">7 組互動模擬 →</div>
+      <div class="roadmap-meta">8 組互動模擬 →</div>
     </div>
     <div class="card card-purple roadmap-card" onclick="goToLesson('lesson3', 1)">
       <div>
         <h3>🧪 3-3 依數與實驗 3</h3>
-        <div style="font-size:0.78rem;">ΔTb/ΔTf・過冷外插法・滲透壓・紅血球</div>
+        <div style="font-size:0.84rem;">ΔTb/ΔTf・過冷外插法・滲透壓・紅血球</div>
       </div>
       <div class="roadmap-meta">3 組互動模擬 →</div>
     </div>
     <div class="card card-warn roadmap-card" onclick="goToLesson('lesson4', 1)">
       <div>
         <h3>⚡ 3-4 電解質與膠體</h3>
-        <div style="font-size:0.78rem;">凡特荷夫因子 i・廷得耳雷射・依數計算器</div>
+        <div style="font-size:0.84rem;">凡特荷夫因子 i・廷得耳雷射・依數計算器（含即時算式）</div>
       </div>
       <div class="roadmap-meta">2 組互動模擬 ＋ 計算器 →</div>
-    </div>
-    <div class="card card-red roadmap-card" onclick="goToLesson('lesson5', 1)" style="grid-column: span 2;">
-      <div>
-        <h3>🎯 歷屆指考實戰、素養前哨站 ＆ 講義例題補充</h3>
-        <div style="font-size:0.78rem;">101–109 指考逐頁互動判分・靜脈注射與波以耳素養題・講義補充例題完整詳解</div>
-      </div>
-      <div class="roadmap-meta">12 頁實戰演練 →</div>
     </div>
   </div>
 </section>
@@ -926,8 +1099,9 @@ sup { top: -0.35em; }
       <h3>🖥️ 電子白板大圖設計</h3>
       <ul class="bullet-list">
         <li><strong>嚴格一頁一畫面</strong>：絕不上下捲動，後排同學清楚閱讀。</li>
-        <li><strong>15 組模擬獨立大舞台</strong>：每組模擬皆附 <code>🔍 放大圖形</code> 全屏鈕。</li>
+        <li><strong>16 組模擬獨立大舞台</strong>：每組模擬皆附 <code>🔍 放大圖形</code> 全屏鈕。</li>
         <li><strong>⏸ 定格功能</strong>：隨時暫停粒子動畫，方便老師用白板筆標註。</li>
+        <li><strong>目錄必講／選講標記</strong>：按 <code>M</code> 開啟目錄可篩選核心必講或延伸選講頁。</li>
         <li><strong>分頁筆跡保存</strong>：每頁白板書寫獨立記憶，翻頁不覆蓋。</li>
         <li>點左上 <code>🏠 總目錄</code> 可隨時切換回第二章電化學等其他章節。</li>
       </ul>
@@ -1063,23 +1237,28 @@ sup { top: -0.35em; }
 
 <section class="slide" data-sid="l1-sim-heating" data-title="🎬 互動：加熱曲線與晶格斷鍵" data-lesson="lesson1" data-group="第 1 節｜3-1 水的性質">
   <div class="slide-header">
-    <h2><span class="section-pill">3-1.1 互動</span> 加熱曲線與晶格斷鍵（真實比熱比例）</h2>
+    <h2><span class="section-pill">3-1.1 互動</span> 加熱曲線與晶格斷鍵（示意／真實熱量比例切換）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.3–4</span></div>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
       <button type="button" class="btn btn-primary" id="btn-heat-play" onclick="toggleHeatingPlay()">▶ 自動加熱</button>
       <button type="button" class="btn" onclick="resetHeating()">↺ 重置</button>
-      <div class="control-group" style="flex:1; min-width:200px;">
-        <label>加熱時間 Q：</label>
-        <input type="range" id="heat-slider" min="0" max="100" step="0.2" value="4" style="flex:1;" oninput="setHeatingProgress(this.value)">
-        <span id="heat-pct" style="min-width:44px;">4%</span>
+      <div class="control-group">
+        <button type="button" class="btn btn-primary" id="btn-heat-schematic" onclick="setHeatingScale('schematic')">📊 示意比例</button>
+        <button type="button" class="btn" id="btn-heat-real" onclick="setHeatingScale('real')">🔥 真實熱量比例 (5.4倍汽化)</button>
+      </div>
+      <div class="control-group" style="flex:1; min-width:170px;">
+        <label>熱量 Q：</label>
+        <input type="range" id="heat-slider" min="0" max="100" step="0.2" value="3" style="flex:1;" oninput="setHeatingProgress(this.value)">
+        <span id="heat-pct" style="min-width:44px;">3%</span>
       </div>
       <div class="control-group">
-        <button type="button" class="btn" onclick="setHeatingProgress(4)">AB 固態</button>
-        <button type="button" class="btn" onclick="setHeatingProgress(15)">BC 熔化</button>
-        <button type="button" class="btn" onclick="setHeatingProgress(36)">CD 液態</button>
-        <button type="button" class="btn" onclick="setHeatingProgress(72)">DE 汽化</button>
-        <button type="button" class="btn" onclick="setHeatingProgress(96)">EF 氣態</button>
+        <button type="button" class="btn" onclick="jumpHeatingSeg('ab')">AB 固</button>
+        <button type="button" class="btn" onclick="jumpHeatingSeg('bc')">BC 熔</button>
+        <button type="button" class="btn" onclick="jumpHeatingSeg('cd')">CD 液</button>
+        <button type="button" class="btn" onclick="jumpHeatingSeg('de')">DE 汽</button>
+        <button type="button" class="btn" onclick="jumpHeatingSeg('ef')">EF 氣</button>
       </div>
     </div>
     <div class="sim-canvas-wrap">
@@ -1088,7 +1267,7 @@ sup { top: -0.35em; }
     <div class="readout-bar">
       <div class="readout-pill">區段：<span id="heat-seg">AB 段（固態升溫）</span></div>
       <div class="readout-pill">狀態：<span id="heat-state">純固態（冰）</span></div>
-      <div class="readout-pill">溫度：<span id="heat-temp">-10.0 °C</span></div>
+      <div class="readout-pill">溫度：<span id="heat-temp">-15.0 °C</span></div>
       <div class="readout-pill">吸熱用途：<span id="heat-energy">增加粒子平均動能 (ΔH = m×S×ΔT)</span></div>
     </div>
   </div>
@@ -1104,37 +1283,41 @@ sup { top: -0.35em; }
   </div>
   <div class="grid-2-wide">
     <div class="svg-frame">
-      <svg viewBox="0 0 640 310">
-        <line x1="64" y1="255" x2="620" y2="255" stroke="var(--text)" stroke-width="2.5"/>
-        <line x1="64" y1="24" x2="64" y2="255" stroke="var(--text)" stroke-width="2.5"/>
-        <text x="12" y="34" font-size="18" fill="var(--text-muted)" font-weight="900">kJ/mol</text>
-        <rect x="370" y="16" width="20" height="20" fill="#f59e0b" rx="4"/><text x="398" y="32" font-size="18" fill="var(--text)" font-weight="900">ΔH°vap (汽化熱)</text>
-        <rect x="370" y="44" width="20" height="20" fill="#2563eb" rx="4"/><text x="398" y="60" font-size="18" fill="var(--text)" font-weight="900">ΔH°fus (熔化熱)</text>
-        <!-- Scale: 1 kJ = 3.2px, baseline y=255 -->
-        <g font-size="16" font-weight="900" text-anchor="middle" fill="var(--text)">
-          <rect x="86" y="226.5" width="26" height="28.5" fill="#f59e0b" rx="3"/><text x="99" y="219">8.9</text>
-          <rect x="116" y="252" width="26" height="3" fill="#2563eb" rx="2"/><text x="129" y="245">0.9</text>
-          <text x="114" y="285" font-size="19">甲烷</text>
+      <svg viewBox="0 0 660 310">
+        <line x1="60" y1="255" x2="646" y2="255" stroke="var(--text)" stroke-width="2.5"/>
+        <line x1="60" y1="24" x2="60" y2="255" stroke="var(--text)" stroke-width="2.5"/>
+        <text x="8" y="34" font-size="17" fill="var(--text-muted)" font-weight="900">kJ/mol</text>
+        <rect x="382" y="16" width="20" height="20" fill="#f59e0b" rx="4"/><text x="410" y="32" font-size="18" fill="var(--text)" font-weight="900">ΔH°vap (汽化熱)</text>
+        <rect x="382" y="44" width="20" height="20" fill="#2563eb" rx="4"/><text x="410" y="60" font-size="18" fill="var(--text)" font-weight="900">ΔH°fus (熔化熱)</text>
+        <!-- Scale: 1 kJ = 3.2px, baseline y=255; 7 substances spaced by 82px -->
+        <g font-size="15" font-weight="900" text-anchor="middle" fill="var(--text)">
+          <rect x="74" y="252" width="24" height="3" fill="#f59e0b" rx="2"/><text x="86" y="245">0.9</text>
+          <rect x="101" y="254" width="24" height="1.5" fill="#2563eb" rx="1"/><text x="114" y="246" font-size="13.5">0.12</text>
+          <text x="100" y="285" font-size="18">氫氣</text>
 
-          <rect x="174" y="162" width="26" height="93" fill="#f59e0b" rx="3"/><text x="187" y="154">29.0</text>
-          <rect x="204" y="232" width="26" height="23" fill="#2563eb" rx="3"/><text x="217" y="224">7.3</text>
-          <text x="202" y="285" font-size="19">乙醚</text>
+          <rect x="156" y="226.5" width="24" height="28.5" fill="#f59e0b" rx="3"/><text x="168" y="219">8.9</text>
+          <rect x="183" y="252" width="24" height="3" fill="#2563eb" rx="2"/><text x="195" y="245">0.9</text>
+          <text x="182" y="285" font-size="18">甲烷</text>
 
-          <rect x="262" y="146" width="26" height="109" fill="#f59e0b" rx="3"/><text x="275" y="138">34.1</text>
-          <rect x="292" y="223" width="26" height="32" fill="#2563eb" rx="3"/><text x="305" y="215">10.0</text>
-          <text x="290" y="285" font-size="19">苯</text>
+          <rect x="238" y="162" width="24" height="93" fill="#f59e0b" rx="3"/><text x="250" y="154">29.0</text>
+          <rect x="265" y="232" width="24" height="23" fill="#2563eb" rx="3"/><text x="277" y="224">7.3</text>
+          <text x="264" y="285" font-size="18">乙醚</text>
 
-          <rect x="350" y="125" width="26" height="130" fill="#f59e0b" rx="3"/><text x="363" y="117">40.5</text>
-          <rect x="380" y="239" width="26" height="16" fill="#2563eb" rx="3"/><text x="393" y="231">5.0</text>
-          <text x="378" y="285" font-size="19">乙醇</text>
+          <rect x="320" y="146" width="24" height="109" fill="#f59e0b" rx="3"/><text x="332" y="138">34.1</text>
+          <rect x="347" y="223" width="24" height="32" fill="#2563eb" rx="3"/><text x="359" y="215">10.0</text>
+          <text x="346" y="285" font-size="18">苯</text>
 
-          <rect x="438" y="125" width="26" height="130" fill="#f59e0b" rx="3"/><text x="451" y="116" fill="var(--danger)">40.7</text>
-          <rect x="468" y="236" width="26" height="19" fill="#2563eb" rx="3"/><text x="481" y="228">6.0</text>
-          <text x="466" y="285" font-size="21" fill="var(--primary)">水</text>
+          <rect x="402" y="125" width="24" height="130" fill="#f59e0b" rx="3"/><text x="414" y="117">40.5</text>
+          <rect x="429" y="239" width="24" height="16" fill="#2563eb" rx="3"/><text x="441" y="231">5.0</text>
+          <text x="428" y="285" font-size="18">乙醇</text>
 
-          <rect x="526" y="66" width="26" height="189" fill="#f59e0b" rx="3"/><text x="539" y="58">59.0</text>
-          <rect x="556" y="180" width="26" height="75" fill="#2563eb" rx="3"/><text x="569" y="172">23.4</text>
-          <text x="554" y="285" font-size="19">汞</text>
+          <rect x="484" y="125" width="24" height="130" fill="#f59e0b" rx="3"/><text x="496" y="116" fill="var(--danger)">40.7</text>
+          <rect x="511" y="236" width="24" height="19" fill="#2563eb" rx="3"/><text x="523" y="228">6.0</text>
+          <text x="510" y="285" font-size="20" fill="var(--primary)">水</text>
+
+          <rect x="566" y="66" width="24" height="189" fill="#f59e0b" rx="3"/><text x="578" y="58">59.0</text>
+          <rect x="593" y="180" width="24" height="75" fill="#2563eb" rx="3"/><text x="605" y="172">23.4</text>
+          <text x="592" y="285" font-size="18">汞</text>
         </g>
       </svg>
     </div>
@@ -1143,7 +1326,7 @@ sup { top: -0.35em; }
       <ul class="bullet-list">
         <li><strong>AB、CD、EF 斜段</strong>：吸熱增粒子<span class="blank">動能</span>（<code>ΔH = m·S·ΔT</code>），斜率 <code>∝ 1/S</code>。</li>
         <li><strong>BC、DE 平段</strong>：吸熱增粒子<span class="blank">位能</span>（<code>ΔH = m·H</code>），溫度不變。</li>
-        <li>同物質必 <code>ΔH°vap ＞ ΔH°fus</code>（汽化需完全打斷分子間引力！）。</li>
+        <li>同物質必 <code>ΔH°vap ＞ ΔH°fus</code>（汽化需完全打斷分子間引力！）；氫氣引力最弱，兩值皆最小。</li>
       </ul>
     </div>
   </div>
@@ -1210,6 +1393,7 @@ sup { top: -0.35em; }
   <div class="slide-header">
     <h2><span class="section-pill">3-1.2</span> 水與二氧化碳相圖三大必考重點</h2>
     <div class="slide-header-right">
+      <span class="page-ref">講義 p.5–6</span>
       <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
     </div>
   </div>
@@ -1218,7 +1402,7 @@ sup { top: -0.35em; }
       <li><strong>三相點 (A)</strong>：固、液、氣三相共存達平衡。<br>
         水：<code>0.01°C, 0.006 atm</code> ｜ CO₂：<code>-56.6°C, 5.11 atm</code>（&gt; 1 atm → 常壓乾冰在 <code>-78.6°C</code> 直接<span class="blank">昇華</span>）。</li>
       <li><strong>臨界點 (C)</strong>：超過臨界溫度 T<sub>c</sub>，無論加壓多大均無法液化。<br>
-        水：<code>374°C, 218 atm</code> ｜ CO₂：<code>31.3°C, 72.9 atm</code>（超臨界 CO₂ 萃取咖啡因無溶劑殘留）。</li>
+        水：<code>374°C, 218 atm</code> ｜ CO₂：<code>31.3°C, 72.9 atm</code>（超臨界 CO₂ 萃取咖啡因無溶劑殘留）。<br><strong>規律：</strong>臨界溫度 T<sub>c</sub> 愈<span class="blank">低</span>，分子間作用力愈弱，氣體愈<span class="blank">不易液化</span>（如 He、H₂、N₂）。</li>
       <li><strong>熔點線斜率</strong>：水（及銻、鉍）凝固體積膨脹，斜率為<span class="blank">負值</span> → 加壓沸點<span class="blank">升高</span>、熔點<span class="blank">降低</span>；CO₂ 則為<span class="blank">正值</span>。</li>
     </ul>
   </div>
@@ -1250,6 +1434,12 @@ sup { top: -0.35em; }
 <section class="slide" data-sid="l1-sim-henry" data-title="🎬 互動：亨利定律與潛水夫病" data-lesson="lesson1" data-group="第 1 節｜3-1 水的性質">
   <div class="slide-header">
     <h2><span class="section-pill">3-1.3 互動</span> 亨利定律與潛水夫病模擬</h2>
+    <div class="slide-header-right">
+      <div class="predict-wrap">
+        <button type="button" class="btn btn-sm" style="border-color:var(--purple); color:var(--purple);" onclick="togglePredictPop(this)">🤔 先預測再操作</button>
+        <div class="predict-pop"><strong>🤔 課堂預測題：</strong>定溫下將氣體分壓由 <code>1 atm</code> 加壓到 <code>4 atm</code>，水中溶解的氣體<strong>「質量」</strong>與<strong>「該壓力下的體積」</strong>分別變為幾倍？<br><span style="color:var(--purple);">👉 請先讓學生表決，再拖曳壓力滑桿驗證！</span></div>
+      </div>
+    </div>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1485,6 +1675,12 @@ sup { top: -0.35em; }
 <section class="slide" data-sid="l2-sim-raoult" data-title="🎬 互動：拉午耳阻擋與三杯平衡" data-lesson="lesson2" data-group="第 2 節｜3-2 蒸氣壓與拉午耳">
   <div class="slide-header">
     <h2><span class="section-pill">3-2.1 互動</span> 溶質阻擋效應 ＆ 密閉三杯平衡</h2>
+    <div class="slide-header-right">
+      <div class="predict-wrap">
+        <button type="button" class="btn btn-sm" style="border-color:var(--purple); color:var(--purple);" onclick="togglePredictPop(this)">🤔 先預測再操作</button>
+        <div class="predict-pop"><strong>🤔 課堂預測題：</strong>密閉罩內放 <code>0.1 m NaCl</code> 與 <code>0.1 m 蔗糖</code> 兩杯水溶液，達平衡時<strong>哪一杯的水量會增加</strong>？<br><span style="color:var(--purple);">👉 提示：比較兩杯的有效粒子濃度與蒸氣壓，再點「密閉三杯達平衡」觀察！</span></div>
+      </div>
+    </div>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -1553,6 +1749,12 @@ sup { top: -0.35em; }
 <section class="slide" data-sid="l2-cmxb-calc" data-title="🎬 互動：X_B 與 C_m 等價驗證器" data-lesson="lesson2" data-group="第 2 節｜3-2 蒸氣壓與拉午耳">
   <div class="slide-header">
     <h2><span class="section-pill">3-2.1 互動</span> 同溶劑「莫耳分率 X<sub>B</sub> 相同 ⇔ 重量莫耳濃度 C<sub>m</sub> 相同」驗證</h2>
+    <div class="slide-header-right">
+      <div class="predict-wrap">
+        <button type="button" class="btn btn-sm" style="border-color:var(--purple); color:var(--purple);" onclick="togglePredictPop(this)">🤔 先預測再操作</button>
+        <div class="predict-pop"><strong>🤔 課堂預測題：</strong>同為 <code>1.0 m</code> 的葡萄糖水溶液與尿素水溶液，兩者的<strong>「莫耳分率 X<sub>B</sub>」</strong>與<strong>「重量百分率 (%)」</strong>是否都相同？<br><span style="color:var(--purple);">👉 先預測，再切換下方按鈕與溶質驗證！</span></div>
+      </div>
+    </div>
   </div>
   <div class="chem-eq" style="font-size:0.96rem;">
     X<sub>B</sub> = C<sub>m</sub> / (C<sub>m</sub> + 1000/M<sub>A</sub>) &nbsp;⟺&nbsp; C<sub>m</sub> = [X<sub>B</sub> / (1 − X<sub>B</sub>)] × (1000 / M<sub>A</sub>)
@@ -2336,10 +2538,46 @@ sup { top: -0.35em; }
   </div>
 </section>
 
+<section class="slide" data-sid="l3-osm-membrane" data-title="3-3.2 半透膜、滲透方向與魚類調節" data-lesson="lesson3" data-group="第 3 節｜3-3 依數與滲透壓">
+  <div class="slide-header">
+    <h2><span class="section-pill">3-3.2</span> 半透膜定義、滲透作用方向 ＆ 魚類滲透調節</h2>
+    <div class="slide-header-right">
+      <span class="page-ref">講義 p.39</span>
+      <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
+    </div>
+  </div>
+
+  <div class="card card-blue" style="margin-bottom:10px;">
+    <h3>🧬 半透膜與滲透作用核心機制</h3>
+    <ul class="bullet-list">
+      <li><strong>半透膜定義</strong>：具有極微小孔隙，僅容許<span class="blank">溶劑（水）</span>分子自由通過，但阻擋溶質粒子的薄膜。</li>
+      <li><strong>滲透作用淨方向</strong>：溶劑分子由<strong>水分子比例較<span class="blank">高</span>（稀溶液／純水）</strong>向<strong>水分子比例較<span class="blank">低</span>（濃溶液）</strong>淨移動，直到達動態平衡。</li>
+    </ul>
+  </div>
+
+  <div class="grid-2">
+    <div class="card card-teal">
+      <h3>🧫 天然 vs. 人工半透膜實例</h3>
+      <ul class="bullet-list" style="font-size:0.84rem;">
+        <li><strong>天然半透膜</strong>：細胞膜、動物膀胱膜、腸衣、蛋殼內膜。</li>
+        <li><strong>人工半透膜</strong>：賽璐玢（玻璃紙）、醋酸纖維膜、火棉膜（RO 逆滲透膜）。</li>
+      </ul>
+    </div>
+    <div class="card card-purple">
+      <h3>🐟 生活實例：淡水魚 vs. 海水魚</h3>
+      <ul class="bullet-list" style="font-size:0.84rem;">
+        <li><strong>淡水魚</strong>：體液濃度＞淡水（高張）→ 水不斷滲入體內 → <strong>幾乎不喝水、排出大量稀尿</strong>。</li>
+        <li><strong>海水魚</strong>：體液濃度＜海水（低張）→ 體內不斷失水 → <strong>大量喝海水、鰓主動排鹽、排少量濃尿</strong>。</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l3-osm-core" data-title="3-3.2 滲透壓公式與生命科學應用" data-lesson="lesson3" data-group="第 3 節｜3-3 依數與滲透壓">
   <div class="slide-header">
     <h2><span class="section-pill">3-3.2</span> 滲透壓公式、高分子量測與生命科學應用</h2>
     <div class="slide-header-right">
+      <span class="page-ref">講義 p.40</span>
       <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
     </div>
   </div>
@@ -2353,7 +2591,7 @@ sup { top: -0.35em; }
   </div>
   <details class="tps-box">
     <summary>💡 點擊展開思辨：100 公尺高的紅杉木，能只靠「根部滲透壓」把水推上樹頂嗎？</summary>
-    <div class="tps-ans"><strong>不夠！</strong>100 m 水柱需約 <code>10 atm</code>，一般植物根壓僅 2–5 atm（可推 20–50 m）。高大喬木主要靠葉片蒸散作用產生的<strong>「蒸散拉力（內聚力-張力理論）」</strong>抽水！</div>
+    <div class="tps-ans"><strong>不夠！</strong>100 m 水柱需約 <code>10 atm</code>，根部細胞滲透壓約數 atm（91 指考估算最高約 50 m），實際根壓僅約 1–2 atm。高大喬木主要靠葉片蒸散作用產生的<strong>「蒸散拉力（內聚力-張力理論）」</strong>抽水！</div>
   </details>
 </section>
 
@@ -2426,6 +2664,62 @@ sup { top: -0.35em; }
   </div>
 </section>
 
+<section class="slide" data-sid="l4-vh-theory" data-title="3-4 電解質分類與凡特荷夫因子 i 推導" data-lesson="lesson4" data-group="第 4 節｜3-4 電解質與膠體">
+  <div class="slide-header">
+    <h2><span class="section-pill">3-4</span> 電解質分類、凡特荷夫因子 (i) 定義與公式推導</h2>
+    <div class="slide-header-right">
+      <span class="page-ref">講義 p.45–46</span>
+      <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
+    </div>
+  </div>
+
+  <div class="chem-eq" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; font-size:0.96rem;">
+    <span class="math-expr">
+      <span class="mvar">i</span> =
+      <span class="mfrac"><span class="mnum">溶液中實際粒子數</span><span class="mden">溶解前溶質化學式單位數</span></span>
+      =
+      <span class="mfrac"><span class="mnum">實測依數性質</span><span class="mden">非電解質理論值</span></span>
+    </span>
+    <span class="math-expr">
+      視分子量：
+      <span class="mvar">M<sub>視</sub></span> =
+      <span class="mfrac"><span class="mnum"><span class="mvar">M<sub>真</sub></span></span><span class="mden"><span class="mvar">i</span></span></span>
+    </span>
+  </div>
+
+  <div class="grid-2" style="margin:8px 0;">
+    <div class="card card-blue">
+      <h3>⚡ 解離推導（強／弱電解質，i &gt; 1）</h3>
+      <div style="font-size:0.78rem; margin-bottom:6px;">
+        設 <code>1 mol</code> <code>A<sub>a</sub>B<sub>b</sub></code> 溶於水，解離度為 <code>α</code>，完全解離產生 <code>n = a + b</code> 個離子：
+      </div>
+      <div class="math-expr" style="font-size:0.86rem; background:var(--surface); padding:7px 12px; border-radius:9px; border:1.5px solid var(--primary-border);">
+        總莫耳數 = (1 − <span class="mvar">α</span>) + <span class="mvar">nα</span> ⇒ <span class="mvar">i</span> = <span class="blank">1 + (n − 1)α</span>
+      </div>
+      <div style="font-size:0.74rem; color:var(--text-muted); margin-top:6px;">
+        • 非電解質（糖、尿素）：<code>α = 0 ⇒ i = 1</code><br>
+        • 強電解質（NaCl <code>n=2</code>, CaCl₂ <code>n=3</code>）：理論 <code>i = n</code>；弱酸 <code>1 &lt; i &lt; 2</code>
+      </div>
+    </div>
+
+    <div class="card card-purple">
+      <h3>🔗 偶合推導（如苯中醋酸二聚，i &lt; 1）</h3>
+      <div style="font-size:0.78rem; margin-bottom:6px;">
+        <code>2 CH<sub>3</sub>COOH ⇌ (CH<sub>3</sub>COOH)<sub>2</sub></code>，設初 <code>1 mol</code>、偶合率 <code>α</code>：
+      </div>
+      <div class="math-expr" style="font-size:0.86rem; background:var(--surface); padding:7px 12px; border-radius:9px; border:1.5px solid var(--purple-border);">
+        總莫耳數 = (1 − <span class="mvar">α</span>) +
+        <span class="mfrac"><span class="mnum"><span class="mvar">α</span></span><span class="mden">2</span></span>
+        ⇒ <span class="mvar">i</span> = <span class="blank">1 − α / 2</span>
+      </div>
+      <div style="font-size:0.74rem; color:var(--text-muted); margin-top:6px;">
+        • 兩分子以氫鍵結合為一二聚體 → 粒子數減少（<code>0.5 ≤ i &lt; 1</code>）<br>
+        • 依數性質縮小，測得視分子量 <code>M<sub>視</sub> = M<sub>真</sub> / i</code> 最高接近 <code>2 倍</code>！
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l4-vh-table" data-title="3-4 強電解質實測 i 值表與公式" data-lesson="lesson4" data-group="第 4 節｜3-4 電解質與膠體">
   <div class="slide-header">
     <h2><span class="section-pill">3-4</span> 強電解質實測 i 值表 ＆ 電解質四大依數公式</h2>
@@ -2469,7 +2763,7 @@ sup { top: -0.35em; }
     </div>
   </div>
   <details class="tps-box">
-    <summary>💡 點擊展開思辨：等莫耳醋酸分別溶於「水」與「苯」，為何視分子量一個接近 58、一個接近 120？</summary>
+    <summary>💡 點擊展開思辨：等莫耳醋酸分別溶於「水」與「苯」，為何視分子量一個略小於 60、一個接近 120？</summary>
     <div class="tps-ans">醋酸 (M=60) 在水中微弱解離 (<code>i = 1+α &gt; 1</code>) → 粒子變多、視分子量略小於 60；在苯中兩兩以氫鍵偶合成二聚體 (<code>i = 1−α/2 ≈ 0.5</code>) → 粒子減半、視分子量翻倍接近 <strong>120</strong>！</div>
   </details>
 </section>
@@ -2502,7 +2796,7 @@ sup { top: -0.35em; }
 
 <section class="slide" data-sid="l4-calc" data-title="🧮 工具：溶液依數性質萬用計算器" data-lesson="lesson4" data-group="第 4 節｜3-4 電解質與膠體">
   <div class="slide-header">
-    <h2><span class="section-pill">課堂工具</span> 溶液濃度換算 ＆ 四大依數性質即時計算器（水溶劑）</h2>
+    <h2><span class="section-pill">課堂工具</span> 溶液濃度換算 ＆ 四大依數性質即時計算器（含計算算式）</h2>
   </div>
   <div class="sim-box">
     <div class="sim-controls">
@@ -2517,316 +2811,152 @@ sup { top: -0.35em; }
         </select>
       </div>
       <div class="control-group">
-        <label>溶質重 (g)：</label>
-        <input type="number" id="calc-wb" value="18" min="0.1" step="1" style="width:92px;" oninput="runColligativeCalc()">
+        <label>溶質重 W<sub>B</sub> (g)：</label>
+        <input type="number" id="calc-wb" value="18" min="0.1" step="1" style="width:88px;" oninput="runColligativeCalc()">
       </div>
       <div class="control-group">
-        <label>純水重 (g)：</label>
-        <input type="number" id="calc-wa" value="500" min="10" step="50" style="width:96px;" oninput="runColligativeCalc()">
+        <label>純水重 W<sub>A</sub> (g)：</label>
+        <input type="number" id="calc-wa" value="500" min="10" step="50" style="width:94px;" oninput="runColligativeCalc()">
       </div>
       <div class="control-group">
-        <label>溫度 (°C)：</label>
-        <input type="number" id="calc-t" value="25" min="0" max="100" step="1" style="width:82px;" oninput="runColligativeCalc()">
+        <label>溫度 t (°C)：</label>
+        <input type="number" id="calc-t" value="25" min="0" max="100" step="1" style="width:80px;" oninput="runColligativeCalc()">
       </div>
     </div>
+
+    <!-- 前置基本量換算列 -->
+    <div class="calc-prereq" id="calc-prereq">
+      <span class="cp-item">溶質 <span class="cp-val" id="cp-nb">n<sub>B</sub> = 18 / 180 = 0.100 mol</span></span>
+      <span class="cp-item">純水 <span class="cp-val" id="cp-na">n<sub>A</sub> = 500 / 18 = 27.78 mol</span></span>
+      <span class="cp-item">溶劑 <span class="cp-val" id="cp-wakg">0.500 kg</span></span>
+      <span class="cp-item">體積 <span class="cp-val" id="cp-vol">V ≈ 0.518 L</span></span>
+      <span class="cp-item">溫標 <span class="cp-val" id="cp-tk">T = 298.15 K</span></span>
+      <span class="cp-item">因子 <span class="cp-val" id="cp-i">i = 1</span></span>
+    </div>
+
     <div class="calc-grid" id="calc-output">
-      <div class="calc-metric"><span class="lbl">重量百分率 (%)</span><span class="val" id="c-wt">3.47%</span></div>
-      <div class="calc-metric"><span class="lbl">重量莫耳濃度 C<sub>m</sub></span><span class="val" id="c-cm">0.200 m</span></div>
-      <div class="calc-metric"><span class="lbl">溶質莫耳分率 X<sub>B</sub></span><span class="val" id="c-xb">0.00359</span></div>
-      <div class="calc-metric hot"><span class="lbl">正常沸點 T<sub>b</sub></span><span class="val" id="c-tb">100.10 °C</span></div>
-      <div class="calc-metric cold"><span class="lbl">凝固點 T<sub>f</sub></span><span class="val" id="c-tf">-0.37 °C</span></div>
-      <div class="calc-metric"><span class="lbl">滲透壓 π（近似 d=1）</span><span class="val" id="c-pi">4.89 atm</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ==================== 第 5 節｜歷屆指考、素養與講義例題補充 ==================== -->
-<section class="slide slide-cover" data-sid="l5-cover" data-title="實戰封面：指考、素養與補充例題" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <span class="cover-tag">第 5 節｜歷屆指考實戰、素養前哨站 ＆ 講義補充</span>
-  <h1>大考實戰演練與全章例題精修</h1>
-  <div class="cover-goals">
-    <div class="cover-goal-card"><strong>1. 101–109 歷屆指考 (5題)</strong><span>每題獨立大字頁，先選答再核對，即時顯露完整解析</span></div>
-    <div class="cover-goal-card"><strong>2. 素養前哨站 (2題)</strong><span>37°C 靜脈注射等張計算 ＆ 氮氣水蒸氣波以耳壓縮表</span></div>
-    <div class="cover-goal-card"><strong>3. 3-2 與 3-3.2 補充</strong><span>相對濕度除水、密閉三杯、U 型管滲透壓與液面判斷</span></div>
-    <div class="cover-goal-card"><strong>4. 3-4 電解質與偶合</strong><span>KI 滲透壓求 α、三氯乙酸二聚體、四燒杯平衡大題</span></div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-q1" data-title="歷屆指考 1：101 指考（滲透壓測分子量）" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">指考 1/5</span> 101 指考：高分子樹脂滲透壓求分子量</h2>
-    <div class="slide-header-right"><span class="page-ref quiz-score-badge">得分：0 / 5</span></div>
-  </div>
-  <div class="quiz-card" data-multi="false">
-    <div class="quiz-q"><span class="quiz-tag">101 指考</span>25℃ 某非離子樹脂水中溶解度 0.1%（重量百分率），飽和溶液測得沸點 100.0°C、凝固點 0.0°C、滲透壓 <strong>7.6 mmHg</strong>，其平均分子量最接近？</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-opt" data-correct="false">(A) 1500</button>
-      <button type="button" class="quiz-opt" data-correct="true">(B) 2500</button>
-      <button type="button" class="quiz-opt" data-correct="false">(C) 3500</button>
-      <button type="button" class="quiz-opt" data-correct="false">(D) 4500</button>
-      <button type="button" class="quiz-opt" data-correct="false">(E) 5500</button>
-    </div>
-    <div class="quiz-actions">
-      <button type="button" class="btn btn-sm btn-primary quiz-check">✓ 核對答案</button>
-      <button type="button" class="btn btn-sm quiz-reset">↺ 重選</button>
-    </div>
-    <div class="quiz-explain"><strong>解析：</strong>設溶液 100 g ≈ 0.1 L、溶質 0.1 g。<code>π = CMRT ⇒ 7.6/760 = (0.1/M / 0.1) × 0.082 × 298 ⇒ 0.01 = 24.44 / M ⇒ M ≈ 2444</code>，最接近 <strong>(B) 2500</strong>。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-q2" data-title="歷屆指考 2：104 指考（等滲透壓質量比）" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">指考 2/5</span> 104 指考：等滲透壓所需溶質質量排序</h2>
-    <div class="slide-header-right"><span class="page-ref quiz-score-badge">得分：0 / 5</span></div>
-  </div>
-  <div class="quiz-card" data-multi="false">
-    <div class="quiz-q"><span class="quiz-tag">104 指考</span>25°C 下以 (甲)葡萄糖、(乙)溴化鎂、(丙)氯化鈉、(丁)醋酸 製備相同滲透壓且等體積溶液，所需「溶質質量」由大至小排序為何？</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-opt" data-correct="false">(A) 甲＞乙＞丙＞丁</button>
-      <button type="button" class="quiz-opt" data-correct="false">(B) 乙＞甲＞丁＞丙</button>
-      <button type="button" class="quiz-opt" data-correct="false">(C) 甲＞丁＞丙＞乙</button>
-      <button type="button" class="quiz-opt" data-correct="false">(D) 乙＞甲＞丙＞丁</button>
-      <button type="button" class="quiz-opt" data-correct="true">(E) 甲＞乙＞丁＞丙</button>
-    </div>
-    <div class="quiz-actions">
-      <button type="button" class="btn btn-sm btn-primary quiz-check">✓ 核對答案</button>
-      <button type="button" class="btn btn-sm quiz-reset">↺ 重選</button>
-    </div>
-    <div class="quiz-explain"><strong>解析：</strong><code>πV = i(w/M)RT ⇒ w ∝ M/i</code>。甲 180/1=180；乙 MgBr₂ 184/3≈61.3；丁 醋酸 60/(1+α)≈59；丙 NaCl 58.5/2=29.25 → <strong>甲＞乙＞丁＞丙，選 (E)</strong>。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-q3" data-title="歷屆指考 3：106 指考（理想溶液氣液組成）" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">指考 3/5</span> 106 指考：理想溶液由氣相推液相莫耳分率</h2>
-    <div class="slide-header-right"><span class="page-ref quiz-score-badge">得分：0 / 5</span></div>
-  </div>
-  <div class="quiz-card" data-multi="false">
-    <div class="quiz-q"><span class="quiz-tag">106 指考</span>30°C 理想溶液兩揮發液體 P°甲 = 30 mmHg、P°乙 = 60 mmHg。若蒸氣中甲莫耳分率為 <strong>0.25</strong>，則「乙在溶液中」的莫耳分率為何？</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-opt" data-correct="false">(A) 0.75</button>
-      <button type="button" class="quiz-opt" data-correct="true">(B) 0.60</button>
-      <button type="button" class="quiz-opt" data-correct="false">(C) 0.50</button>
-      <button type="button" class="quiz-opt" data-correct="false">(D) 0.40</button>
-      <button type="button" class="quiz-opt" data-correct="false">(E) 0.25</button>
-    </div>
-    <div class="quiz-actions">
-      <button type="button" class="btn btn-sm btn-primary quiz-check">✓ 核對答案</button>
-      <button type="button" class="btn btn-sm quiz-reset">↺ 重選</button>
-    </div>
-    <div class="quiz-explain"><strong>解析：</strong><code>P甲/P乙 = Y甲/Y乙 = 0.25/0.75 = 1/3</code>。設溶液中乙莫耳分率 x → <code>[30(1−x)] / (60x) = 1/3 ⇒ (1−x)/(2x) = 1/3 ⇒ x = 0.60</code>，選 <strong>(B)</strong>。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-q4" data-title="歷屆指考 4：106 指考（37°C KI 滲透壓）" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">指考 4/5</span> 106 指考：37°C 0.2 M KI 水溶液滲透壓</h2>
-    <div class="slide-header-right"><span class="page-ref quiz-score-badge">得分：0 / 5</span></div>
-  </div>
-  <div class="quiz-card" data-multi="false">
-    <div class="quiz-q"><span class="quiz-tag">106 指考</span>在 <strong>37°C</strong> 時，某溶液的滲透壓約相當於 <strong>0.2 M KI</strong> 水溶液的滲透壓，則此溶液滲透壓 (atm) 最接近何者？</div>
-    <div class="quiz-options">
-      <button type="button" class="quiz-opt" data-correct="false">(A) 5.1</button>
-      <button type="button" class="quiz-opt" data-correct="false">(B) 7.7</button>
-      <button type="button" class="quiz-opt" data-correct="true">(C) 10.2</button>
-      <button type="button" class="quiz-opt" data-correct="false">(D) 12.8</button>
-      <button type="button" class="quiz-opt" data-correct="false">(E) 15.4</button>
-    </div>
-    <div class="quiz-actions">
-      <button type="button" class="btn btn-sm btn-primary quiz-check">✓ 核對答案</button>
-      <button type="button" class="btn btn-sm quiz-reset">↺ 重選</button>
-    </div>
-    <div class="quiz-explain"><strong>解析：</strong>KI 為強電解質 <code>i = 2</code>。<code>π = i·CM·R·T = 2 × 0.2 × 0.082 × (273 + 37) = 0.4 × 25.42 ≈ 10.17 atm</code>，選 <strong>(C)</strong>。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-q5" data-title="歷屆指考 5：109 指考（水相圖放熱判斷）" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">指考 5/5</span> 109 指考：水相圖相態轉移 ΔH ＜ 0 判斷</h2>
-    <div class="slide-header-right"><span class="page-ref quiz-score-badge">得分：0 / 5</span></div>
-  </div>
-  <div class="grid-1-2wide">
-    <div class="svg-frame">
-      <svg viewBox="0 0 360 250">
-        <line x1="62" y1="18" x2="62" y2="205" stroke="var(--text)" stroke-width="2.5"/>
-        <line x1="62" y1="205" x2="345" y2="205" stroke="var(--text)" stroke-width="2.5"/>
-        <line x1="62" y1="132" x2="335" y2="132" stroke="var(--text-muted)" stroke-width="1.8" stroke-dasharray="6 4"/>
-        <text x="12" y="138" font-size="18" fill="var(--text)" font-weight="900">1.0</text>
-        <text x="4" y="34" font-size="20" fill="var(--text)" font-weight="900">P(atm)</text>
-        <text x="248" y="242" font-size="20" fill="var(--text)" font-weight="900">溫度 (°C)</text>
-        <path d="M 74 198 Q 108 192 138 172" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
-        <line x1="138" y1="172" x2="108" y2="28" stroke="var(--danger)" stroke-width="4"/>
-        <path d="M 138 172 Q 214 164 256 132 T 325 38" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
-        <text x="72" y="102" font-size="20" font-weight="900" fill="var(--text)">固相</text>
-        <text x="164" y="88" font-size="20" font-weight="900" fill="var(--text)">液相</text>
-        <text x="248" y="186" font-size="20" font-weight="900" fill="var(--text)">氣相</text>
-        <text x="114" y="228" font-size="18" fill="var(--danger)" font-weight="900">0°C</text>
-        <text x="234" y="228" font-size="18" fill="var(--primary)" font-weight="900">100°C</text>
-      </svg>
-    </div>
-    <div class="quiz-card" data-multi="false">
-      <div class="quiz-q" style="font-size:0.82rem;"><span class="quiz-tag">109 指考</span>如圖為水之相圖，下列哪項相態轉移 <strong>ΔH ＜ 0（放熱）</strong>？</div>
-      <div class="quiz-options" style="gap:5px;">
-        <button type="button" class="quiz-opt" style="font-size:0.74rem; padding:6px 11px;" data-correct="false">(A) 0°C 下，由 0.5 atm 降壓至 0.3 atm</button>
-        <button type="button" class="quiz-opt" style="font-size:0.74rem; padding:6px 11px;" data-correct="false">(B) 100°C 下，由 0.5 atm 降壓至 0.3 atm</button>
-        <button type="button" class="quiz-opt" style="font-size:0.74rem; padding:6px 11px;" data-correct="true">(C) 0°C 下，由 1.5 atm 降壓至 0.5 atm</button>
-        <button type="button" class="quiz-opt" style="font-size:0.74rem; padding:6px 11px;" data-correct="false">(D) 100°C 下，由 1.5 atm 降壓至 0.5 atm</button>
-        <button type="button" class="quiz-opt" style="font-size:0.74rem; padding:6px 11px;" data-correct="false">(E) 100°C 下，由 100 atm 降壓至 99 atm</button>
+      <!-- 1. 重量百分率 -->
+      <div class="calc-metric">
+        <div class="calc-head">
+          <span class="lbl">① 重量百分率 (P%)</span>
+          <span class="val" id="c-wt">3.47%</span>
+        </div>
+        <div class="calc-eq-f">
+          <span class="calc-eq-tag">公式</span>
+          <span class="math-expr">
+            <span class="mvar">P</span>% =
+            <span class="mfrac"><span class="mnum"><span class="mvar">W<sub>B</sub></span></span><span class="mden"><span class="mvar">W<sub>B</sub></span> + <span class="mvar">W<sub>A</sub></span></span></span>
+            × 100%
+          </span>
+        </div>
+        <div class="calc-eq-s">
+          <span class="calc-eq-tag">代入</span>
+          <span class="math-expr" id="eq-wt"></span>
+        </div>
       </div>
-      <div class="quiz-actions" style="margin-top:7px;">
-        <button type="button" class="btn btn-sm btn-primary quiz-check">✓ 核對答案</button>
-        <button type="button" class="btn btn-sm quiz-reset">↺ 重選</button>
+
+      <!-- 2. 重量莫耳濃度 -->
+      <div class="calc-metric">
+        <div class="calc-head">
+          <span class="lbl">② 重量莫耳濃度 (C<sub>m</sub>)</span>
+          <span class="val" id="c-cm">0.200 m</span>
+        </div>
+        <div class="calc-eq-f">
+          <span class="calc-eq-tag">公式</span>
+          <span class="math-expr">
+            <span class="mvar">C<sub>m</sub></span> =
+            <span class="mfrac"><span class="mnum"><span class="mvar">n<sub>B</sub></span></span><span class="mden"><span class="mvar">W<sub>A</sub></span>(kg)</span></span>
+          </span>
+        </div>
+        <div class="calc-eq-s">
+          <span class="calc-eq-tag">代入</span>
+          <span class="math-expr" id="eq-cm"></span>
+        </div>
       </div>
-      <div class="quiz-explain" style="font-size:0.74rem;"><strong>解析：</strong>水熔點線負斜率！(C) 0°C、1.5 atm 為液態，降壓至 0.5 atm 跨越熔點線變固態（凝固放熱 ΔH＜0）→ <strong>選 (C)</strong>！(A) 固→氣吸熱；(D) 液→氣吸熱；(B)(E) 無相變。</div>
-    </div>
-  </div>
-</section>
 
-<section class="slide" data-sid="l5-lit1" data-title="素養題 1：靜脈注射與生理食鹽水" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">素養題 1</span> 靜脈注射與生理食鹽水滲透壓</h2>
-    <div class="slide-header-right">
-      <span class="page-ref">講義 p.63</span>
-      <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
-    </div>
-  </div>
-  <div class="example-card">
-    <div style="font-size:0.88rem;">正常體溫 37℃ 時，人體血液滲透壓為 <strong>7.7 atm</strong>，靜脈注射液須與血液等張：</div>
-    <ol style="padding-left:34px; font-size:0.88rem; display:flex; flex-direction:column; gap:8px;">
-      <li>靜脈注射葡萄糖水溶液，濃度最好為多少 M？ <span class="blank">0.3 M</span></li>
-      <li>若為 5% 葡萄糖水溶液（d = 1 g/cm³），注射後紅血球會膨脹或皺縮？ <span class="blank">膨脹</span></li>
-      <li>生理食鹽水每 mL 含 9 mg NaCl，推算其表觀解離度最接近？ <span class="blank">97%</span></li>
-    </ol>
-    <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示完整計算</button></div>
-    <div class="solution-box">
-      <strong>(1)</strong> <code>7.7 = CM × 0.082 × 310</code> → <strong>CM ≈ 0.30 M</strong>。<br>
-      <strong>(2)</strong> 5% 葡萄糖 → <code>CM = (5/180)/0.1 = 0.278 M</code> → <code>π = 7.1 atm ＜ 7.7 atm</code>（低張）→ 水進入紅血球，故<strong>膨脹</strong>。<br>
-      <strong>(3)</strong> <code>CM = 0.1538 M</code>；<code>7.7 = (1 + α) × 0.1538 × 0.082 × 310</code> → <strong>α ≈ 97%</strong>。
-    </div>
-  </div>
-</section>
+      <!-- 3. 溶質莫耳分率 -->
+      <div class="calc-metric">
+        <div class="calc-head">
+          <span class="lbl">③ 溶質莫耳分率 (X<sub>B</sub>)</span>
+          <span class="val" id="c-xb">0.00359</span>
+        </div>
+        <div class="calc-eq-f">
+          <span class="calc-eq-tag">公式</span>
+          <span class="math-expr">
+            <span class="mvar">X<sub>B</sub></span> =
+            <span class="mfrac"><span class="mnum"><span class="mvar">n<sub>B</sub></span></span><span class="mden"><span class="mvar">n<sub>A</sub></span> + <span class="mvar">n<sub>B</sub></span></span></span>
+          </span>
+        </div>
+        <div class="calc-eq-s">
+          <span class="calc-eq-tag">代入</span>
+          <span class="math-expr" id="eq-xb"></span>
+        </div>
+      </div>
 
-<section class="slide" data-sid="l5-lit2" data-title="素養題 2：氮氣與水蒸氣壓縮實驗" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">素養題 2</span> 氮氣與水蒸氣混合壓縮實驗推理</h2>
-    <div class="slide-header-right">
-      <span class="page-ref">講義 p.64</span>
-      <button type="button" class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button>
-    </div>
-  </div>
-  <table class="chem-table" style="margin-bottom:8px;">
-    <thead><tr><th>實驗</th><th>體積 V (L)</th><th>總壓 P<sub>t</sub> (mmHg)</th><th>P<sub>N₂</sub> (X)</th><th>P<sub>H₂O</sub> (Y)</th></tr></thead>
-    <tbody>
-      <tr><td>I</td><td>8.0</td><td>110</td><td><span class="blank">100</span></td><td><span class="blank">10</span></td></tr>
-      <tr><td>II</td><td>4.0</td><td>220</td><td><span class="blank">200</span></td><td><span class="blank">20</span></td></tr>
-      <tr><td>III</td><td>2.0</td><td>424</td><td><span class="blank">400</span></td><td><span class="blank">24</span></td></tr>
-      <tr><td>IV</td><td>1.0</td><td>824</td><td><span class="blank">800</span></td><td><span class="blank">24</span></td></tr>
-      <tr><td>V</td><td>0.5</td><td>1624</td><td><span class="blank">1600</span></td><td><span class="blank">24</span></td></tr>
-    </tbody>
-  </table>
-  <div class="example-card" style="padding:10px 14px;">
-    <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示完整推理</button></div>
-    <div class="solution-box">
-      <strong>(1) 遵守波以耳定律</strong>：實驗 I、II（<code>8×110 = 4×220 = 880</code>，水蒸氣未飽和）；III–V 有液態水凝結不遵守。<br>
-      <strong>(2) 聯立 III、IV</strong>：<code>X₃ + Y = 424</code>、<code>2X₃ + Y = 824</code> → <strong>X₃ = 400</strong>，飽和蒸氣壓 <strong>Y = 24 mmHg</strong>；回推 I 得 <strong>100 / 10 mmHg</strong>。
-    </div>
-  </div>
-</section>
+      <!-- 4. 正常沸點 -->
+      <div class="calc-metric hot">
+        <div class="calc-head">
+          <span class="lbl">④ 正常沸點 (T<sub>b</sub>)</span>
+          <span class="val" id="c-tb">100.10 °C</span>
+        </div>
+        <div class="calc-eq-f">
+          <span class="calc-eq-tag">公式</span>
+          <span class="math-expr">
+            <span class="mvar">T<sub>b</sub></span> = 100 + <span class="mvar">K<sub>b</sub></span> · <span class="mvar">C<sub>m</sub></span> · <span class="mvar">i</span>
+          </span>
+        </div>
+        <div class="calc-eq-s">
+          <span class="calc-eq-tag">代入</span>
+          <span class="math-expr" id="eq-tb"></span>
+        </div>
+      </div>
 
-<section class="slide" data-sid="l5-sup1" data-title="講義補充：3-2 例 5 相對濕度" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義補充</span> 3-2 例 5：相對濕度置換空氣除水計算</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.19</span></div>
-  </div>
-  <div class="example-card">
-    <div style="font-size:0.92rem;">
-      294 L、21℃ 室內要維持 <strong>40%</strong> 相對濕度；今以 <strong>80%</strong> 的外界空氣於同溫下置換，每升置換空氣應除去多少克水？（21℃ 飽和蒸氣壓 <strong>19 mmHg</strong>）
-    </div>
-    <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      外界水氣分壓 = <code>0.8 × 19 = 15.2 mmHg</code>，室內目標 = <code>0.4 × 19 = 7.6 mmHg</code>。<br>
-      每升須除去相當於 <code>7.6 mmHg</code> 的水蒸氣：<br>
-      <code>n = (7.6 / 760) × 1 / (0.082 × 294) ≈ 4.15 × 10⁻⁴ mol</code><br>
-      除水質量 = <code>4.15 × 10⁻⁴ × 18 ≈ </code><strong style="color:var(--danger);">7.5 × 10⁻³ g</strong>。
-    </div>
-  </div>
-</section>
+      <!-- 5. 凝固點 -->
+      <div class="calc-metric cold">
+        <div class="calc-head">
+          <span class="lbl">⑤ 凝固點 (T<sub>f</sub>)</span>
+          <span class="val" id="c-tf">-0.37 °C</span>
+        </div>
+        <div class="calc-eq-f">
+          <span class="calc-eq-tag">公式</span>
+          <span class="math-expr">
+            <span class="mvar">T<sub>f</sub></span> = 0 − <span class="mvar">K<sub>f</sub></span> · <span class="mvar">C<sub>m</sub></span> · <span class="mvar">i</span>
+          </span>
+        </div>
+        <div class="calc-eq-s">
+          <span class="calc-eq-tag">代入</span>
+          <span class="math-expr" id="eq-tf"></span>
+        </div>
+      </div>
 
-<section class="slide" data-sid="l5-sup2" data-title="講義補充：3-2.1 例 2、例 3 多杯平衡" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義補充</span> 3-2.1 例 2、例 3：密閉多杯平衡</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.22</span></div>
-  </div>
-  <div class="grid-2">
-    <div class="example-card">
-      <div><span class="example-badge">例 2</span><strong>三瓶食鹽水體積分配</strong></div>
-      <div style="font-size:0.82rem;">甲 10 mL 0.1 M NaCl、乙 10 mL 0.2 M NaCl、丙 20 mL 0.1 M NaCl，平衡後乙瓶體積？<br>(A) 18　(B) 10　(C) 13　(D) 16 mL</div>
-      <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-      <div class="solution-box">
-        粒子 mmol：甲 2、乙 4、丙 4（共 10），總體積 40 mL → 平衡粒子濃度 <code>0.25 M</code> → 乙 = <code>4 / 0.25 = </code><strong style="color:var(--danger);">16 mL (D)</strong>。
+      <!-- 6. 滲透壓 -->
+      <div class="calc-metric">
+        <div class="calc-head">
+          <span class="lbl">⑥ 滲透壓 (π，近似 d=1)</span>
+          <span class="val" id="c-pi">4.89 atm</span>
+        </div>
+        <div class="calc-eq-f">
+          <span class="calc-eq-tag">公式</span>
+          <span class="math-expr">
+            <span class="mvar">π</span> = <span class="mvar">i</span> ·
+            <span class="mfrac"><span class="mnum"><span class="mvar">n<sub>B</sub></span></span><span class="mden"><span class="mvar">V</span>(L)</span></span>
+            · <span class="mvar">R</span> · <span class="mvar">T</span>
+          </span>
+        </div>
+        <div class="calc-eq-s">
+          <span class="calc-eq-tag">代入</span>
+          <span class="math-expr" id="eq-pi"></span>
+        </div>
       </div>
     </div>
-    <div class="example-card">
-      <div><span class="example-badge">例 3</span><strong>尿素與蔗糖兩杯轉移</strong></div>
-      <div style="font-size:0.82rem;">A：水 1000 g＋尿素 15 g；B：水 500 g＋蔗糖 57 g，平衡時哪杯水移向哪杯？移幾克？</div>
-      <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-      <div class="solution-box">
-        尿素 <code>0.25 mol</code>、蔗糖 <code>0.167 mol</code>，比 <code>3 : 2</code>。總水 1500 g → A 900 g、B 600 g → <strong style="color:var(--danger);">100 g 水由 A 移到 B</strong>。
-      </div>
+
+    <div id="calc-foot-note" style="font-size:0.66rem; color:var(--text-muted); padding:2px 6px;">
+      💡 註：水 <code>K<sub>b</sub>=0.52</code>、<code>K<sub>f</sub>=1.86</code>、<code>R=0.082</code>；表列 <code>X<sub>B</sub></code> 依講義定義不乘 <code>i</code>，算電解質 <code>ΔP</code> 時須改用有效粒子莫耳分率 <code>i·n<sub>B</sub> / (n<sub>A</sub> + i·n<sub>B</sub>)</code>。
     </div>
   </div>
 </section>
 
-<section class="slide" data-sid="l5-sup3" data-title="講義補充：3-3.2 例 1、範例 6 滲透壓" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義補充</span> 3-3.2 例 1、範例 6：滲透壓與液面判斷</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.41</span></div>
-  </div>
-  <div class="grid-2">
-    <div class="example-card">
-      <div><span class="example-badge">例 1</span><strong>U 型管純水等高</strong></div>
-      <div style="font-size:0.8rem;">截面積 1.00 cm² U 型管，一邊 10.0 mL 純水（27℃），另邊注入多少 mL <code>1.0×10⁻⁴ M NaCl</code> 使純水保持原高？（1 atm=1000 cmH₂O）</div>
-      <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-      <div class="solution-box">
-        <code>π = 2×10⁻⁴×0.082×300 ≈ 4.9×10⁻³ atm ≈ 4.9 cmH₂O</code> → <code>10.0 + 4.9 = </code><strong style="color:var(--danger);">14.9 mL (C)</strong>。
-      </div>
-    </div>
-    <div class="example-card">
-      <div><span class="example-badge">範例 6</span><strong>甲區液面升高（多選）</strong></div>
-      <div style="font-size:0.76rem;">
-        (A) 甲1%蔗糖／乙1%葡萄糖<br>
-        (B) 甲1%NaCl／乙1%NaI<br>
-        (C) 甲0.5M NaCl／乙0.5M 尿素<br>
-        (D) 甲1.0M NaCl／乙1.0M Na₂SO₄<br>
-        (E) 甲純水／乙0.1M NaCl
-      </div>
-      <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-      <div class="solution-box" style="font-size:0.76rem;">
-        甲粒子濃度較高者液面升：(B) 2/58.5 ＞ 2/150 ✓；(C) 1.0 ＞ 0.5 ✓。答 <strong style="color:var(--danger);">(B)(C)</strong>。
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="slide" data-sid="l5-sup4" data-title="講義補充：3-4 例 1、例 2、例 4 電解質與偶合" data-lesson="lesson5" data-group="第 5 節｜實戰測驗與補充">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義補充</span> 3-4 例 1、例 2、例 4：電解質解離與偶合</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.48–49</span></div>
-  </div>
-  <div class="example-card">
-    <ul class="bullet-list" style="font-size:0.8rem;">
-      <li><strong>例 1</strong>：25℃ 時 0.010 M KI 滲透壓 0.465 atm，求 i 與解離度 α？</li>
-      <li><strong>例 2</strong>：三氯乙酸 (M=163.5) 1.63 g 溶於 100 g 苯，凝固點 5.15℃（苯 5.50℃，Kf=5.12），形成二聚物，求聚合百分率？</li>
-      <li><strong>例 4</strong>：甲 水380g；乙 葡萄糖18g+水300g；丙 強電解質AB 14.9g+水300g；丁 弱電解質XY 0.1mol+水300g。平衡後乙水200g、丁水280g。求 (1) 乙、丙蒸氣壓比與 Cm 比 (2) AB 式量 (3) XY 解離度。</li>
-    </ul>
-    <div><button type="button" class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box" style="font-size:0.78rem;">
-      <strong>例 1</strong>：<code>i = 0.465/(0.010×0.082×298) ≈ 1.90</code> → <strong>α ≈ 90%</strong>。<br>
-      <strong>例 2</strong>：<code>Cm ≈ 0.10 m</code>，<code>0.35 = 5.12×0.10×i ⇒ i ≈ 0.68 = 1−α/2</code> → <strong>α ≈ 63%</strong>。<br>
-      <strong>例 4</strong>：甲蒸乾，總水 1280 g → 丙水 800 g；平衡粒子 Cm = 0.1/0.2 = 0.5 m。(1) 蒸氣壓 <strong>1:1</strong>；丙 Cm = 0.25 m，乙:丙 = <strong>2:1</strong>。(2) AB = 0.2 mol → 式量 <strong>74.5</strong>。(3) 丁粒子 0.14 = 0.1(1+α) → <strong>α = 40%</strong>。
-    </div>
-  </div>
-</section>
 
     <div class="slide-footer-nav">
       <button type="button" class="btn" id="btn-prev-foot" onclick="prevSlide()">◀ 上一頁</button>
@@ -2867,6 +2997,10 @@ const CONST_DATA = [
   { cat: "溶劑 K 值", name: "環己烷 (C₆H₁₂)", val: "Kf = 20.1 °C/m", note: "凝固點 6.5°C（大 Kf 測分子量誤差小）" },
   { cat: "溶劑 K 值", name: "樟腦 (Camphor)", val: "Kf = 39.7 °C/m", note: "凝固點 179°C（極大 Kf）" },
   { cat: "溶劑 K 值", name: "醋酸 (CH₃COOH)", val: "Kb=3.07 ｜ Kf=3.90 °C/m", note: "凝固點 16.6°C" },
+  { cat: "溶劑 K 值", name: "丙酮 (CH₃COCH₃)", val: "Kb=1.71 ｜ Kf=2.40 °C/m", note: "沸點 56.2°C、凝固點 -94.7°C" },
+  { cat: "溶劑 K 值", name: "四氯化碳 (CCl₄)", val: "Kb=5.03 ｜ Kf=29.8 °C/m", note: "沸點 76.5°C、凝固點 -23.0°C（大 Kf 溶劑）" },
+  { cat: "溶劑 K 值", name: "萘 (C₁₀H₈)", val: "Kf = 6.9 °C/m", note: "凝固點 80.2°C" },
+  { cat: "溶劑 K 值", name: "酚 (C₆H₅OH)", val: "Kb=3.56 ｜ Kf=7.40 °C/m", note: "沸點 181.8°C、凝固點 40.9°C" },
   { cat: "25°C 蒸氣壓", name: "水 (H₂O)", val: "24 torr (23.8 mmHg)", note: "正常沸點 100.0°C｜強氫鍵" },
   { cat: "25°C 蒸氣壓", name: "乙醇 (C₂H₅OH)", val: "65 torr", note: "正常沸點 78.4°C｜氫鍵" },
   { cat: "25°C 蒸氣壓", name: "乙醚 (C₂H₅OC₂H₅)", val: "545 torr", note: "正常沸點 34.6°C｜最易揮發" },
@@ -2903,19 +3037,54 @@ function fitPage() {
   wrap.style.transform = "none";
   wrap.style.width = "100%";
   s.style.overflowY = "hidden";
-  const H = s.clientHeight, h = wrap.offsetHeight;
-  if (H > 0 && h > H + 2) {
-    const sc = Math.max(0.50, (H - 4) / h);
+  const H = s.clientHeight;
+  if (H <= 0) return;
+
+  let sc = 1;
+  for (let iter = 0; iter < 8; iter++) {
+    const h = Math.max(wrap.offsetHeight, wrap.scrollHeight);
+    if (h * sc <= H - 2) break;
+    const nextSc = Math.max(0.35, Math.min(1, sc * ((H - 4) / (h * sc))));
+    const diff = Math.abs(nextSc - sc);
+    sc = nextSc;
     wrap.style.width = (100 / sc) + "%";
     wrap.style.transform = `scale(${sc})`;
+    if (diff < 0.004) break;
   }
+}
+
+const OPTIONAL_SIDS = new Set([
+  "home-guide",
+  "l2-cmxb-calc", "l2-cmxb-ex", "l2-sim-raoult-ex1",
+  "l3-ex-summary",
+  "l4-calc"
+]);
+let sidebarFilterMode = "all";
+
+function setSidebarFilter(mode) {
+  sidebarFilterMode = mode;
+  buildSidebar();
 }
 
 function buildSidebar() {
   const nav = document.getElementById("sidebar-nav");
   nav.innerHTML = "";
+
+  const filterBar = document.createElement("div");
+  filterBar.className = "sidebar-filter";
+  filterBar.innerHTML = `
+    <button type="button" class="btn ${sidebarFilterMode === 'all' ? 'active' : ''}" onclick="setSidebarFilter('all')">全部 (${slides.length})</button>
+    <button type="button" class="btn ${sidebarFilterMode === 'core' ? 'active' : ''}" onclick="setSidebarFilter('core')">必講</button>
+    <button type="button" class="btn ${sidebarFilterMode === 'opt' ? 'active' : ''}" onclick="setSidebarFilter('opt')">選講</button>
+  `;
+  nav.appendChild(filterBar);
+
   let lastGroup = "";
   slides.forEach((s, idx) => {
+    const isOpt = OPTIONAL_SIDS.has(s.dataset.sid || "");
+    if (sidebarFilterMode === "core" && isOpt) return;
+    if (sidebarFilterMode === "opt" && !isOpt) return;
+
     const grp = s.dataset.group || "";
     if (grp !== lastGroup) {
       const h = document.createElement("div");
@@ -2925,12 +3094,30 @@ function buildSidebar() {
       lastGroup = grp;
     }
     const btn = document.createElement("button");
-    btn.className = "nav-item";
-    btn.innerHTML = `<span class="nav-num">${idx + 1}</span><span>${s.dataset.title || ("第 " + (idx + 1) + " 頁")}</span>`;
+    btn.className = "nav-item" + (idx === currentSlide ? " active" : "");
+    btn.dataset.slideIdx = String(idx);
+    const tierBadge = s.dataset.lesson === "home" || s.classList.contains("slide-cover")
+      ? ""
+      : `<span class="nav-tier ${isOpt ? 'opt' : 'core'}">${isOpt ? '選講' : '必講'}</span>`;
+    btn.innerHTML = `<span class="nav-num">${idx + 1}</span><span style="flex:1;min-width:0;">${s.dataset.title || ("第 " + (idx + 1) + " 頁")}</span>${tierBadge}`;
     btn.onclick = () => { goToSlide(idx); toggleSidebar(true); };
     nav.appendChild(btn);
   });
 }
+
+function togglePredictPop(btn) {
+  const pop = btn.parentElement?.querySelector(".predict-pop");
+  if (!pop) return;
+  const willOpen = !pop.classList.contains("open");
+  document.querySelectorAll(".predict-pop.open").forEach((p) => p.classList.remove("open"));
+  if (willOpen) pop.classList.add("open");
+}
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".predict-wrap")) {
+    document.querySelectorAll(".predict-pop.open").forEach((p) => p.classList.remove("open"));
+  }
+});
 
 function getLessonSlideIndices(lessonId) {
   const arr = [];
@@ -2952,8 +3139,9 @@ function goToSlide(idx, updateHash = true) {
   closeExpandedSim();
   currentSlide = idx;
   slides.forEach((s, i) => s.classList.toggle("active", i === idx));
-  document.querySelectorAll(".nav-item").forEach((n, i) => {
-    const active = i === idx;
+  document.querySelectorAll(".predict-pop.open").forEach((p) => p.classList.remove("open"));
+  document.querySelectorAll(".nav-item").forEach((n) => {
+    const active = Number(n.dataset.slideIdx) === idx;
     n.classList.toggle("active", active);
     if (active) n.scrollIntoView({ block: "nearest" });
   });
@@ -3174,7 +3362,7 @@ function initConstDrawer() {
   drawer.innerHTML = `
     <div class="drawer-head"><strong>📊 液態與溶液常數速查表 (K)</strong><button type="button" class="btn btn-sm" id="close-drawer">✕ 關閉</button></div>
     <div class="drawer-body">
-      <input type="text" class="drawer-search" id="const-search" placeholder="搜尋 水, 苯, Kf, 蒸氣壓, CO2, MgSO4, 血液...">
+      <input type="text" class="drawer-search" id="const-search" placeholder="搜尋 水, 苯, 丙酮, 四氯化碳, 萘, 酚, Kf, 蒸氣壓, CO2, MgSO4...">
       <table class="chem-table" style="font-size:16px;"><thead><tr><th style="width:20%;">分類</th><th style="width:28%;">物質</th><th>常用數值與考點</th></tr></thead><tbody id="const-tbody"></tbody></table>
     </div>`;
   document.body.append(backdrop, drawer);
@@ -3239,24 +3427,65 @@ function runColligativeCalc() {
   const [M, i] = sel.value.split(',').map(Number);
   const wb = Math.max(0.01, parseFloat(document.getElementById('calc-wb').value) || 0);
   const wa = Math.max(1, parseFloat(document.getElementById('calc-wa').value) || 100);
-  const tC = parseFloat(document.getElementById('calc-t').value) || 25;
+  const tC = parseFloat(document.getElementById('calc-t').value) || 0;
+
+  const fmt = (v, d = 2) => Number(v.toFixed(d)).toString();
+  const frac = (num, den) => `<span class="mfrac"><span class="mnum">${num}</span><span class="mden">${den}</span></span>`;
 
   const wt = (wb / (wb + wa)) * 100;
   const nb = wb / M;
   const na = wa / 18.0;
-  const cm = nb / (wa / 1000);
+  const waKg = wa / 1000;
+  const cm = nb / waKg;
   const xb = nb / (na + nb);
-  const tb = 100 + 0.52 * cm * i;
-  const tf = 0 - 1.86 * cm * i;
+  const dtb = 0.52 * cm * i;
+  const tb = 100 + dtb;
+  const dtf = 1.86 * cm * i;
+  const tf = 0 - dtf;
   const volL = (wb + wa) / 1000;
-  const pi = i * (nb / volL) * 0.082 * (tC + 273.15);
+  const tK = tC + 273.15;
+  const pi = i * (nb / volL) * 0.082 * tK;
+
+  const nbStr = nb.toFixed(3);
+  const naStr = na.toFixed(2);
+  const waKgStr = waKg.toFixed(3);
+  const cmStr = cm.toFixed(3);
+  const volStr = volL.toFixed(3);
+  const tKStr = fmt(tK, 2);
+  const wbStr = fmt(wb, 2);
+  const waStr = fmt(wa, 1);
 
   document.getElementById('c-wt').textContent = wt.toFixed(2) + '%';
-  document.getElementById('c-cm').textContent = cm.toFixed(3) + ' m';
+  document.getElementById('c-cm').textContent = cmStr + ' m';
   document.getElementById('c-xb').textContent = xb.toFixed(5);
   document.getElementById('c-tb').textContent = tb.toFixed(2) + ' °C';
   document.getElementById('c-tf').textContent = tf.toFixed(2) + ' °C';
   document.getElementById('c-pi').textContent = pi.toFixed(2) + ' atm';
+
+  const setHtml = (id, s) => { const el = document.getElementById(id); if (el) el.innerHTML = s; };
+  setHtml('cp-nb', `n<sub>B</sub> = ${wbStr} / ${M} = ${nbStr} mol`);
+  setHtml('cp-na', `n<sub>A</sub> = ${waStr} / 18 = ${naStr} mol`);
+  setHtml('cp-wakg', `${waKgStr} kg`);
+  setHtml('cp-vol', `V ≈ ${volStr} L`);
+  setHtml('cp-tk', `T = ${tKStr} K`);
+  setHtml('cp-i', `i = ${i}`);
+
+  setHtml('eq-wt', `${frac(wbStr, `${wbStr} + ${waStr}`)} × 100% = ${wt.toFixed(2)}%`);
+  setHtml('eq-cm', `${frac(nbStr, waKgStr)} = ${cmStr} m`);
+  setHtml('eq-xb', `${frac(nbStr, `${naStr} + ${nbStr}`)} = ${xb.toFixed(5)}`);
+  setHtml('eq-tb', `100 + 0.52 × ${cmStr} × ${i} = ${tb.toFixed(2)} °C`);
+  setHtml('eq-tf', `0 − 1.86 × ${cmStr} × ${i} = ${tf.toFixed(2)} °C`);
+  setHtml('eq-pi', `${i} × ${frac(nbStr, volStr)} × 0.082 × ${tKStr} = ${pi.toFixed(2)} atm`);
+
+  const noteEl = document.getElementById('calc-foot-note');
+  if (noteEl) {
+    if (i > 1) {
+      const xbEff = (i * nb) / (na + i * nb);
+      noteEl.innerHTML = `💡 註：水 <code>K<sub>b</sub>=0.52</code>、<code>K<sub>f</sub>=1.86</code>、<code>R=0.082</code>；表列 <code>X<sub>B</sub></code> 依講義定義不乘 <code>i</code>，此電解質算 <code>ΔP</code> 用有效粒子莫耳分率 = <code>(${i}×${nbStr}) / (${naStr}+${i}×${nbStr}) = ${xbEff.toFixed(5)}</code>。`;
+    } else {
+      noteEl.innerHTML = `💡 註：水 <code>K<sub>b</sub>=0.52</code>、<code>K<sub>f</sub>=1.86</code>、<code>R=0.082</code>；表列 <code>X<sub>B</sub></code> 依講義定義不乘 <code>i</code>，算電解質 <code>ΔP</code> 時須改用有效粒子莫耳分率 <code>i·n<sub>B</sub> / (n<sub>A</sub> + i·n<sub>B</sub>)</code>。`;
+    }
+  }
 }
 
 // ===== HiDPI 畫布工具與主動式模擬迴圈（支援「定格」與任意頁序！） =====
@@ -3568,10 +3797,11 @@ window.addEventListener("DOMContentLoaded", initApp);
 
 
 // =========================================================================
-// SIM 1: Slide 2 - Water Heating Curve (TRUE Specific Heat Slopes!)
+// SIM 1: Slide 2 - Water Heating Curve (Schematic / True Calorie Scale Toggle!)
 // =========================================================================
-let heatingProgress = 4;
+let heatingProgress = 3;
 let heatingPlaying = false;
+let heatingScale = 'schematic'; // 'schematic' | 'real'
 const heatParticles = Array.from({ length: 24 }, (_, i) => {
   const ang = (i * 1.7) + 0.4;
   return {
@@ -3580,6 +3810,48 @@ const heatParticles = Array.from({ length: 24 }, (_, i) => {
     vx: Math.cos(ang) * 75, vy: Math.sin(ang) * 75
   };
 });
+
+function getHeatingBounds(mode = heatingScale) {
+  if (mode === 'real') {
+    // 1 g H2O from -30°C to 140°C:
+    // AB: 15 cal (2.0%), BC: 80 cal (10.6%), CD: 100 cal (13.3%), DE: 540 cal (71.6%), EF: 19.2 cal (2.5%)
+    return { b: 2.0, c: 12.6, d: 25.9, e: 97.5 };
+  }
+  return { b: 6.0, c: 20.0, d: 56.0, e: 92.0 };
+}
+
+function setHeatingScale(mode) {
+  if (heatingScale === mode) return;
+  const oldB = getHeatingBounds(heatingScale);
+  const newB = getHeatingBounds(mode);
+  const p = heatingProgress;
+  let np = p;
+  if (p < oldB.b) np = (p / oldB.b) * newB.b;
+  else if (p < oldB.c) np = newB.b + ((p - oldB.b) / (oldB.c - oldB.b)) * (newB.c - newB.b);
+  else if (p < oldB.d) np = newB.c + ((p - oldB.c) / (oldB.d - oldB.c)) * (newB.d - newB.c);
+  else if (p < oldB.e) np = newB.d + ((p - oldB.d) / (oldB.e - oldB.d)) * (newB.e - newB.d);
+  else np = newB.e + ((p - oldB.e) / (100 - oldB.e)) * (100 - newB.e);
+
+  heatingScale = mode;
+  heatingProgress = Math.max(0, Math.min(100, np));
+  const sl = document.getElementById('heat-slider');
+  if (sl) sl.value = heatingProgress.toFixed(1);
+  document.getElementById('btn-heat-schematic')?.classList.toggle('btn-primary', mode === 'schematic');
+  document.getElementById('btn-heat-real')?.classList.toggle('btn-primary', mode === 'real');
+  drawHeatingCanvas(0.016);
+}
+
+function jumpHeatingSeg(seg) {
+  const bd = getHeatingBounds();
+  const map = {
+    ab: bd.b * 0.5,
+    bc: (bd.b + bd.c) * 0.5,
+    cd: (bd.c + bd.d) * 0.5,
+    de: (bd.d + bd.e) * 0.5,
+    ef: (bd.e + 100) * 0.5
+  };
+  setHeatingProgress(map[seg] !== undefined ? map[seg] : 3);
+}
 
 function toggleHeatingPlay() {
   heatingPlaying = !heatingPlaying;
@@ -3602,11 +3874,12 @@ function setHeatingProgress(val) {
 }
 
 function getHeatingMetrics(p) {
-  if (p < 6) return { seg: 'AB 段（固態升溫）', state: '純固態（冰）', temp: -30 + (p / 6) * 30, energy: '增加粒子動能 (ΔH=m·S固·ΔT，斜率較陡)', ke: 0.14 + (p / 6) * 0.14, pe: 0.12, phase: 's' };
-  if (p < 20) return { seg: 'BC 段（熔化過程）', state: '固液共存（冰＋水）', temp: 0, energy: '破壞晶格氫鍵，增加位能 (ΔH=m·Hfus)', ke: 0.28, pe: 0.12 + ((p - 6) / 14) * 0.22, phase: 'sl' };
-  if (p < 56) return { seg: 'CD 段（液態升溫）', state: '純液態（水）', temp: ((p - 20) / 36) * 100, energy: '增加粒子動能 (S液最大 → 斜率最平緩！)', ke: 0.28 + ((p - 20) / 36) * 0.44, pe: 0.34, phase: 'l' };
-  if (p < 92) return { seg: 'DE 段（汽化沸騰）', state: '液氣共存（水＋水蒸氣）', temp: 100, energy: '完全克服分子間引力，位能激增 (ΔHvap ≫ ΔHfus)', ke: 0.72, pe: 0.34 + ((p - 56) / 36) * 0.62, phase: 'lg' };
-  return { seg: 'EF 段（氣態升溫）', state: '純氣態（水蒸氣）', temp: 100 + ((p - 92) / 8) * 40, energy: '增加氣體動能 (S氣較小 → 斜率變陡)', ke: 0.72 + ((p - 92) / 8) * 0.28, pe: 0.96, phase: 'g' };
+  const bd = getHeatingBounds();
+  if (p < bd.b) return { seg: 'AB 段（固態升溫）', state: '純固態（冰）', temp: -30 + (p / bd.b) * 30, energy: '增加粒子動能 (S冰≈0.50，斜率較陡)', ke: 0.14 + (p / bd.b) * 0.14, pe: 0.12, phase: 's' };
+  if (p < bd.c) return { seg: 'BC 段（熔化過程）', state: '固液共存（冰＋水）', temp: 0, energy: '破壞晶格氫鍵，位能↑ (Hfus = 80 cal/g)', ke: 0.28, pe: 0.12 + ((p - bd.b) / (bd.c - bd.b)) * 0.22, phase: 'sl' };
+  if (p < bd.d) return { seg: 'CD 段（液態升溫）', state: '純液態（水）', temp: ((p - bd.c) / (bd.d - bd.c)) * 100, energy: '增加粒子動能 (S水=1.00 最大 → 斜率最平緩)', ke: 0.28 + ((p - bd.c) / (bd.d - bd.c)) * 0.44, pe: 0.34, phase: 'l' };
+  if (p < bd.e) return { seg: 'DE 段（汽化沸騰）', state: '液氣共存（水＋水蒸氣）', temp: 100, energy: '完全克服引力，位能劇增 (Hvap = 540 cal/g = 5.4×CD！)', ke: 0.72, pe: 0.34 + ((p - bd.d) / (bd.e - bd.d)) * 0.62, phase: 'lg' };
+  return { seg: 'EF 段（氣態升溫）', state: '純氣態（水蒸氣）', temp: 100 + ((p - bd.e) / (100 - bd.e)) * 40, energy: '增加氣體動能 (S氣≈0.48 → 斜率變陡)', ke: 0.72 + ((p - bd.e) / (100 - bd.e)) * 0.28, pe: 0.96, phase: 'g' };
 }
 
 function drawHeatingCanvas(dt = 0.016) {
@@ -3616,6 +3889,7 @@ function drawHeatingCanvas(dt = 0.016) {
   const tc = getThemeColors();
   ctx.fillStyle = tc.bg; ctx.fillRect(0, 0, w, h);
 
+  const bd = getHeatingBounds();
   const m = getHeatingMetrics(heatingProgress);
   document.getElementById('heat-pct').textContent = Math.round(heatingProgress) + '%';
   document.getElementById('heat-seg').textContent = m.seg;
@@ -3640,8 +3914,8 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.fillStyle = tc.muted; ctx.font = 'bold 17px "Noto Sans TC"';
   ctx.fillText('穩定熱源 (Q ∝ t)', bx + bw / 2 + 20, by + bh + 24);
 
-  const liqFrac = heatingProgress < 6 ? 0 : heatingProgress < 20 ? (heatingProgress - 6) / 14 : 1;
-  const gasFrac = heatingProgress < 56 ? 0 : heatingProgress < 92 ? (heatingProgress - 56) / 36 : 1;
+  const liqFrac = heatingProgress < bd.b ? 0 : heatingProgress < bd.c ? (heatingProgress - bd.b) / (bd.c - bd.b) : 1;
+  const gasFrac = heatingProgress < bd.d ? 0 : heatingProgress < bd.e ? (heatingProgress - bd.d) / (bd.e - bd.d) : 1;
 
   // Draw lattice H-bond lines for solid particles
   ctx.strokeStyle = tc.blue + '66'; ctx.lineWidth = 1.5; ctx.setLineDash([3, 3]);
@@ -3708,10 +3982,19 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.strokeStyle = tc.axis; ctx.lineWidth = 2;
   ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx, gy + gh); ctx.lineTo(gx + gw, gy + gh); ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 22px "Noto Sans TC"';
+  ctx.fillStyle = tc.text; ctx.font = 'bold 21px "Noto Sans TC"';
   ctx.fillText('溫度 (°C)', gx - 42, gy - 16);
+  ctx.fillStyle = heatingScale === 'real' ? tc.red : tc.teal;
+  ctx.font = 'bold 16.5px "Noto Sans TC"';
+  ctx.fillText(
+    heatingScale === 'real'
+      ? '🔥 真實熱量比例：1 g 水共 754 cal（汽化平台 = 5.4× 液態升溫）'
+      : '📊 示意比例：斜率反映比熱，平台長度為示意（可切真實比例）',
+    gx + 60, gy - 16
+  );
+  ctx.fillStyle = tc.text; ctx.font = 'bold 21px "Noto Sans TC"';
   ctx.textAlign = 'right';
-  ctx.fillText('加熱時間 (熱量 Q)', gx + gw, gy + gh + 44);
+  ctx.fillText(heatingScale === 'real' ? '累計吸熱量 Q (0 → 754 cal/g)' : '加熱時間 (熱量 Q，示意刻度)', gx + gw, gy + gh + 44);
   ctx.textAlign = 'left';
 
   const mapX = (p) => gx + (p / 100) * (gw - 18);
@@ -3728,9 +4011,9 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.textAlign = 'left';
 
   const pts = [
-    { p: 0, t: -30, lbl: 'A' }, { p: 6, t: 0, lbl: 'B' },
-    { p: 20, t: 0, lbl: 'C' }, { p: 56, t: 100, lbl: 'D' },
-    { p: 92, t: 100, lbl: 'E' }, { p: 100, t: 140, lbl: 'F' }
+    { p: 0, t: -30, lbl: 'A' }, { p: bd.b, t: 0, lbl: 'B' },
+    { p: bd.c, t: 0, lbl: 'C' }, { p: bd.d, t: 100, lbl: 'D' },
+    { p: bd.e, t: 100, lbl: 'E' }, { p: 100, t: 140, lbl: 'F' }
   ];
   ctx.strokeStyle = tc.blue; ctx.lineWidth = 3.5;
   ctx.beginPath();
@@ -3747,12 +4030,26 @@ function drawHeatingCanvas(dt = 0.016) {
   ctx.lineTo(mapX(heatingProgress), mapY(m.temp));
   ctx.stroke();
 
-  ctx.fillStyle = tc.text; ctx.font = 'bold 20px "Noto Sans TC"';
-  pts.forEach(pt => ctx.fillText(pt.lbl, mapX(pt.p) - 6, mapY(pt.t) - 12));
-  ctx.fillStyle = tc.teal; ctx.font = 'bold 16.5px "Noto Sans TC"';
-  ctx.fillText('CD 最平緩 (S液最大)', mapX(22), mapY(42));
-  ctx.fillStyle = tc.red;
-  ctx.fillText('DE ≫ BC (ΔHvap ≫ ΔHfus)', mapX(53), mapY(100) + 24);
+  ctx.fillStyle = tc.text; ctx.font = 'bold 19px "Noto Sans TC"';
+  pts.forEach(pt => {
+    const ox = pt.lbl === 'F' ? -14 : (pt.lbl === 'E' && heatingScale === 'real' ? -14 : -6);
+    const oy = pt.lbl === 'A' ? 20 : -11;
+    ctx.fillText(pt.lbl, mapX(pt.p) + ox, mapY(pt.t) + oy);
+  });
+
+  if (heatingScale === 'real') {
+    ctx.fillStyle = tc.blue; ctx.font = 'bold 15.5px "Noto Sans TC"';
+    ctx.fillText('BC 80 cal (0.8×CD)', mapX(bd.b) + 2, mapY(0) + 22);
+    ctx.fillStyle = tc.teal;
+    ctx.fillText('CD 100 cal', mapX(bd.c) + 18, mapY(46));
+    ctx.fillStyle = tc.red; ctx.font = 'bold 18px "Noto Sans TC"';
+    ctx.fillText('DE = 540 cal/g（汽化熱 5.4× CD、6.75× BC！）', mapX(bd.d) + 8, mapY(100) + 28);
+  } else {
+    ctx.fillStyle = tc.teal; ctx.font = 'bold 16.5px "Noto Sans TC"';
+    ctx.fillText('CD 最平緩 (S液最大)', mapX(22), mapY(42));
+    ctx.fillStyle = tc.red;
+    ctx.fillText('DE ≫ BC（實際 540 vs 80 cal/g）', mapX(46), mapY(100) + 24);
+  }
 
   const cx = mapX(heatingProgress), cy = mapY(m.temp);
   ctx.fillStyle = tc.red; ctx.beginPath(); ctx.arc(cx, cy, 8, 0, Math.PI * 2); ctx.fill();
