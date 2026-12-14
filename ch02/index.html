@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>選修化學｜第二章 電化學（電子白板 36px 超大圖形版 v11.1）</title>
+<title>選修化學｜第二章 電化學（電子白板 36px 超大圖形版 v11.6）</title>
 <style>
 /* =====================================================================
    v6.0 電子白板特大清晰版 — 專為教室 1/3 黑板寬度觸控大屏設計
@@ -425,6 +425,12 @@ table.chem-table tr:nth-child(even) td { background: rgba(148, 163, 184, 0.09); 
   background: var(--svg-bg); border-radius: 12px; border: 2px solid var(--border); padding: 4px;
 }
 .sim-box svg { width: 100%; height: auto; max-height: calc(100vh - 156px); display: block; margin: 0 auto; }
+#ref-controls .sim-btn { padding: 5px 10px; font-size: 0.72rem; }
+#dual-controls .sim-btn { padding: 5px 10px; font-size: 0.74rem; }
+#dual-controls .ref-sep { width: 2px; height: 24px; background: var(--border); margin: 0 2px; }
+#ref-controls .ref-sep { width: 2px; height: 24px; background: var(--border); margin: 0 2px; }
+.ref-node { cursor: pointer; }
+.ref-node:hover .ref-dot-ring { stroke: #f59e0b; stroke-width: 4; }
 input[type="range"] { accent-color: var(--primary); cursor: pointer; height: 24px; }
 
 /* 模擬器放大全屏彈窗 */
@@ -511,6 +517,14 @@ body.dark-mode .quiz-verdict.v-unanswered { background: #1e293b; color: #f8fafc;
   font-size: 0.96rem; font-weight: 700; line-height: 1.5; color: var(--text);
 }
 .solution-box.open { display: block; }
+.sol-steps { display: flex; flex-direction: column; gap: 5px; font-size: 0.84rem; line-height: 1.42; }
+.sol-steps .sol-ans { margin-top: 2px; padding-top: 5px; border-top: 2px dashed var(--border); font-size: 0.92rem; font-weight: 900; }
+/* 手寫風格電位符號（° 疊於 cell / ox / red 正上方） */
+.esym { display: inline-block; white-space: nowrap; }
+.esym-sc { display: inline-grid; grid-template-rows: 0.56em 0.56em; vertical-align: -0.22em; margin: 0 0.04em; line-height: 1; text-align: left; }
+.esym-sup { font-size: 0.68em; font-weight: 900; align-self: end; line-height: 0.78; }
+.esym-sub { font-size: 0.56em; font-weight: 800; align-self: start; line-height: 1; }
+.quiz-explain .sol-steps { font-size: 0.82rem; gap: 4px; }
 
 /* ===== 向量電子白板與抽屜 ===== */
 #draw-canvas {
@@ -701,7 +715,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   <div class="topbar-left">
     <button type="button" class="btn" id="btn-sidebar" onclick="toggleSidebar()" title="開啟／收合頁次目錄 (M)">☰ <span class="btn-label-hide">目錄</span></button>
     <div class="brand" onclick="goToSlide(0)" title="返回課程首頁">
-      <span class="brand-badge">電化學 v11.1</span>
+      <span class="brand-badge">電化學 v11.6</span>
       <span>36px 超大圖形版</span>
     </div>
   </div>
@@ -731,10 +745,9 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </aside>
 
   <main class="stage">
-<!-- ==================== Slide 0: 課程總覽（30px 最大字體直達入口） ==================== -->
 <section class="slide active" data-sid="home" data-title="課程總覽：第二章 電化學" data-group="導覽" data-lesson="home">
   <div class="cover-hero">
-    <span class="brand-badge">選修化學・電子白板 36px 超大圖形版 v11.1</span>
+    <span class="brand-badge">選修化學・電子白板 36px 超大圖形版 v11.6</span>
     <h1>第二章　電化學（五節互動授課版）</h1>
     <div style="margin-top:10px; display:flex; flex-wrap:wrap; gap:8px;">
       <button class="btn btn-accent" onclick="goToLesson('lesson1', 1)">▶ 開始第 1 節</button>
@@ -786,7 +799,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- ==================== 第 1 節：2-1 電化電池 ==================== -->
 <section class="slide slide-cover" data-sid="l1-cover" data-title="2-1 封面：電化電池原理" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <span class="cover-tag">第 1 節（共 5 節）｜講義 2-1</span>
   <h1>電化電池的誕生與運作原理</h1>
@@ -827,7 +839,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 拆頁 1A：歷史主張 vs 現代解釋 -->
 <section class="slide" data-sid="l1-history" data-title="科學史：當時主張 vs 現代解釋" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">2-1 暖身</span> 從蛙腿抽搐到伏打堆：歷史 vs. 現代解釋</h2>
@@ -856,7 +867,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 拆頁 1B：電化電池 vs 電解池（高中僅適用 ΔH，拆為兩頁！） -->
 <section class="slide" data-sid="l1-two-cells" data-title="電化電池 vs. 電解池原理" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">2-1 一</span> 兩大裝置：電化電池 vs. 電解池</h2>
@@ -920,7 +930,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </table>
 </section>
 
-<!-- 鋅銅電池特大互動圖形頁 -->
 <section class="slide" data-sid="l1-zncu" data-title="互動：鋅銅電池微觀模擬" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">互動實驗室</span> 鋅銅電池微觀機制（點擊切換情境）</h2>
@@ -1029,7 +1038,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 拆頁：電極分類 + 鹽橋功用（30px 滿版兩頁） -->
 <section class="slide" data-sid="l1-electrodes" data-title="電極分類：活性 vs. 惰性" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">2-1 三</span> 電極依材料分類</h2>
@@ -1058,7 +1066,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 拆頁：電池表示法 -->
 <section class="slide" data-sid="l1-notation" data-title="電池表示法與快速檢驗" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">2-1 四</span> 電池表示法（左陽右陰・中鹽橋）</h2>
@@ -1086,7 +1093,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 例 1 獨立一頁 -->
 <section class="slide" data-sid="l1-ex1" data-title="課堂演練：例 1 銅銀電池" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">課堂演練</span> 例 1：銅銀電池（多選）</h2>
@@ -1095,21 +1101,27 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   <div class="quiz-card" data-multi="true">
     <div class="quiz-q"><span class="quiz-tag">多選｜例 1</span>銅片浸入 AgNO₃ 會析出銀。今以 Cu|Cu(NO₃)₂ ∥ AgNO₃|Ag 組成電池，哪些正確？</div>
     <div class="quiz-options">
-      <button class="quiz-opt" data-correct="true">(A) 淨反應：Cu + 2Ag⁺ → Cu²⁺ + 2Ag</button>
-      <button class="quiz-opt" data-correct="true">(B) 銅片為陽極，發生氧化</button>
-      <button class="quiz-opt" data-correct="false">(C) 銅片端溶液藍色變淡</button>
-      <button class="quiz-opt" data-correct="true">(D) 鹽橋中 NO₃⁻ 游向銅極</button>
-      <button class="quiz-opt" data-correct="false">(E) 電子由銀極流向銅極</button>
+      <button class="quiz-opt" data-correct="true">(A) 淨反應：Cu(s) + 2Ag⁺(aq) → Cu²⁺(aq) + 2Ag(s)</button>
+      <button class="quiz-opt" data-correct="true">(B) 電池放電時，銅片為陽極，發生氧化反應</button>
+      <button class="quiz-opt" data-correct="false">(C) 反應完成後，銅片端溶液藍色變淡</button>
+      <button class="quiz-opt" data-correct="true">(D) 鹽橋中 NO₃⁻ 游向銅極的方向</button>
+      <button class="quiz-opt" data-correct="false">(E) 電池放電時，電子由銀極經外電路流向銅極</button>
     </div>
     <div class="quiz-actions">
       <button class="sim-btn active quiz-check">✔ 檢查答案</button>
       <button class="sim-btn quiz-reset">↺ 重設</button>
     </div>
-    <div class="quiz-explain"><strong>✅ (A)(B)(D)</strong>｜活性 Cu &gt; Ag ⇒ Cu 陽極氧化產生 Cu²⁺（藍色<strong>變深</strong>），NO₃⁻ 移向銅極，電子由 Cu → Ag。</div>
+    <div class="quiz-explain">
+      <div class="sol-steps">
+        <div><strong>① 判斷電極：</strong>銅片浸入 AgNO₃ 會析出 Ag ⇒ 離子化傾向 <strong>Cu ＞ Ag</strong>，故 Cu 為<strong>陽極(−)</strong>、Ag 為<strong>陰極(+)</strong>。</div>
+        <div><strong>② 半反應與淨反應：</strong>陽極 <code>Cu → Cu²⁺ + 2e⁻</code>；陰極 <code>2Ag⁺ + 2e⁻ → 2Ag</code> ⇒ 淨反應 <code>Cu + 2Ag⁺ → Cu²⁺ + 2Ag</code> ⇒ <strong>(A)(B) ✓</strong>。</div>
+        <div><strong>③ 選項檢驗：</strong>(C) ✗ 陽極不斷產生 Cu²⁺，藍色<strong>變深</strong>；(D) ✓ 陰離子 NO₃⁻ 游向陽極（銅極）維持電中性；(E) ✗ 電子由陽極（銅極）流向陰極（銀極）。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(A)(B)(D)</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 伏打堆拆兩頁：圖形頁 + 分析頁 -->
 <section class="slide" data-sid="l1-vp-chart" data-title="素養題：伏打堆散佈圖" data-lesson="lesson1" data-group="第 1 節｜2-1 電化電池">
   <div class="slide-header">
     <h2><span class="section-pill">素養前哨站</span> 自製硬幣伏打堆：兩次實驗散佈圖</h2>
@@ -1137,13 +1149,18 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <h2><span class="section-pill">素養分析 1</span> 伏打堆：實驗值 vs. 理論估算</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.63–64</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
-  <div class="card card-blue" style="margin-bottom:12px;">
-    <h3>1. 實驗平均值（第 1 次）</h3>
-    <p style="font-size:1.2rem;">每組硬幣單元平均 ＝ <span class="blank">0.40 V</span></p>
+  <div class="card card-blue" style="margin-bottom:10px;">
+    <h3>1. 實驗平均值（第 1 次兩兩數據相減求平均）</h3>
+    <p style="font-size:0.8rem;">各單元差值：0.39, 0.41, 0.21, 0.59, 0.30, 0.60, 0.20, 0.50, 0.50, 0.32 V</p>
+    <p style="font-size:0.96rem;margin-top:4px;">平均 ＝ 4.02 ÷ 10 ＝ <span class="blank">0.40 V</span></p>
   </div>
   <div class="card card-teal">
-    <h3>2. 理論估算模型</h3>
-    <p style="font-size:0.9rem;">鹼性配平：E°<sub>red</sub>(Al(OH)₃/Al) = −2.31 V 與 H₂O/H₂ (−0.83 V) 得 <strong>+1.48 V</strong>；講義以 E°<sub>red</sub>(Al³⁺/Al) = −1.66 V 估算得 <span class="blank">+0.83 V</span>。</p>
+    <h3>2. 講義理論估算過程（Al 與 H₂O 反應）</h3>
+    <div class="sol-steps">
+      <div>① 陽極氧化：<code>Al(s) → Al³⁺ + 3e⁻</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Al|Al³⁺) = +1.66 V（×2）</div>
+      <div>② 陰極還原：<code>2H₂O + 2e⁻ → H₂(g) + 2OH⁻</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H₂O|H₂) = −0.83 V（×3）</div>
+      <div>③ 全反應：<code>2Al + 6H₂O → 3H₂ + 2Al(OH)₃</code> ⇒ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Al|H₂O) = 1.66 + (−0.83) = <span class="blank">+0.83 V</span></div>
+    </div>
   </div>
 </section>
 
@@ -1161,29 +1178,27 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- ==================== 第 2 節：2-2 標準還原電位 ==================== -->
 <section class="slide slide-cover" data-sid="l2-cover" data-title="2-2 封面：標準還原電位" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
-  <span class="cover-tag">第 2 節（共 5 節）｜講義 2-2</span>
+  <span class="cover-tag">第 2 節（共 5 節）｜講義 2-2 (p.6–14)</span>
   <h1>標準還原電位、電壓預測與自發性</h1>
   <div class="cover-goals">
-    <div class="cover-goal-card"><strong>01｜標準氫電極 (SHE)</strong><span>25℃、1 atm、1.0 M，定義 E° = 0.00 V</span></div>
-    <div class="cover-goal-card"><strong>02｜強度性質與數線</strong><span>不乘係數；換參考電極距離不變</span></div>
-    <div class="cover-goal-card"><strong>03｜自發性與黑斯定律</strong><span>區分 ΔE°=0 (K=1) 與實際平衡 ΔE=0</span></div>
-    <div class="cover-goal-card"><strong>04｜講義核心例題</strong><span>例 3 ～ 例 10 與 72 聯考秒錶反應</span></div>
+    <div class="cover-goal-card"><strong>01｜標準氫電極 (SHE)</strong><span>25℃、1 atm、1.0 M，定義 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H⁺|H₂) = 0.00 V</span></div>
+    <div class="cover-goal-card"><strong>02｜電位特性與離子化傾向</strong><span>不乘係數；金屬活性順序與氧化還原偶</span></div>
+    <div class="cover-goal-card"><strong>03｜自發性與黑斯定律</strong><span>區分 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = 0 (K=1) 與實際平衡 ΔE<sub>cell</sub> = 0</span></div>
+    <div class="cover-goal-card"><strong>04｜講義核心例題</strong><span>依序演練 例 3 ～ 例 9（含秒錶反應與換原點）</span></div>
   </div>
 </section>
 
-<!-- 拆頁：SHE 定義頁 + SHE 特大構造圖頁 -->
 <section class="slide" data-sid="l2-she-def" data-title="IUPAC 規定與標準狀態" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">2-2 一</span> IUPAC 還原電位與標準狀態</h2>
+    <h2><span class="section-pill">2-2 一</span> IUPAC 電位表示法與標準狀態</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.6</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
-  <div class="chem-eq net" style="text-align:center;font-size:1.08rem;line-height:1.45;">
-    E°<sub>電池</sub> ＝ E°<sub>ox</sub>(陽極氧化電位) ＋ E°<sub>red</sub>(陰極還原電位)<br>
-    　　　 ＝ E°<sub>red</sub>(陰極) － E°<sub>red</sub>(陽極)
+  <div class="chem-eq net" style="text-align:center;font-size:1.0rem;line-height:1.6;">
+    <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Cu²⁺) ＝ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Zn|Zn²⁺) ＋ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu)<br>
+    　　　　　　　　 ＝ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) － <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn)
   </div>
-  <div class="grid-2" style="margin-top:10px;">
+  <div class="grid-2" style="margin-top:8px;">
     <div class="card card-blue">
       <h3>📏 標準狀態（高中慣例）</h3>
       <ul class="bullet-list">
@@ -1194,8 +1209,8 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     </div>
     <div class="card card-teal">
       <h3>⭐ 標準氫電極 (SHE)</h3>
-      <p>白金電極鍍<strong>鉑黑</strong>（催化），規定：</p>
-      <div class="chem-eq">2H⁺(1M) + 2e⁻ ⇌ H₂(1atm)<br>E° ＝ <span class="blank">0.00 V</span></div>
+      <p style="font-size:0.86rem;">白金電極鍍<strong>鉑黑</strong>（催化），規定：</p>
+      <div class="chem-eq" style="font-size:0.96rem;">2H⁺(1M) + 2e⁻ ⇌ H₂(1atm)<br><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H⁺|H₂) ＝ <span class="blank">0.00 V</span></div>
     </div>
   </div>
 </section>
@@ -1252,7 +1267,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
 
         <rect x="462" y="150" width="286" height="196" rx="14" fill="#0f172a"/>
         <text x="605" y="190" text-anchor="middle" font-size="25" font-weight="900" fill="#fde68a" id="she-s-role">參考基準：動態平衡</text>
-        <text x="605" y="246" text-anchor="middle" font-size="36" font-weight="900" fill="#4ade80" font-family="Consolas" id="she-s-eval">E° = 0.00 V</text>
+        <text x="605" y="246" text-anchor="middle" font-size="28" font-weight="900" fill="#4ade80" font-family="Consolas" id="she-s-eval">E° = 0.00 V</text>
         <text x="605" y="290" text-anchor="middle" font-size="22" font-weight="900" fill="#e2e8f0">25℃・1 atm・1.0 M</text>
         <text x="605" y="328" text-anchor="middle" font-size="21" font-weight="900" fill="#7dd3fc" id="she-s-note">正逆速率相等</text>
 
@@ -1263,7 +1278,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- SHE 實測 Cu 與 Zn -->
 <section class="slide" data-sid="l2-she-lab" data-title="互動：SHE 實測 Cu 與 Zn" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
     <h2><span class="section-pill">互動實驗室</span> SHE 實測 Cu 與 Zn：電子流決定正負號！</h2>
@@ -1310,32 +1324,9 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
           <path d="M 274 232 L 274 122 L 466 122 L 466 232" fill="none" stroke="#64748b" stroke-width="28" stroke-linecap="round"/>
           <path d="M 274 232 L 274 122 L 466 122 L 466 232" fill="none" stroke="#fef08a" stroke-width="20" stroke-linecap="round"/>
           <text x="370" y="130" text-anchor="middle" font-size="20" font-weight="900" fill="#78350f">鹽橋</text>
-          <text id="she-ion-l" x="314" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#b91c1c">← 陰離子</text>
-          <text id="she-ion-r" x="426" y="100" text-anchor="middle" font-size="20" font-weight="900" fill="#0369a1">陽離子 →</text>
         </svg>
       </div>
       <div id="she-panel" style="display:flex;flex-direction:column;gap:10px;"></div>
-    </div>
-  </div>
-</section>
-
-<!-- 電位特性與核心知識拆成兩頁 -->
-<section class="slide" data-sid="l2-props" data-title="電池電位兩大特性" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
-  <div class="slide-header">
-    <h2><span class="section-pill">2-2 一.3</span> 電池電位的兩大特性</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.8</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
-  </div>
-  <div class="grid-2">
-    <div class="card card-red">
-      <h3>🔄 特性 1：同值異號</h3>
-      <div class="chem-eq cathode">Cu²⁺ + 2e⁻ → Cu<br>E°<sub>red</sub> = +0.34 V</div>
-      <div class="chem-eq anode">Cu → Cu²⁺ + 2e⁻<br>E°<sub>ox</sub> = <span class="blank">−0.34 V</span></div>
-    </div>
-    <div class="card card-blue">
-      <h3>⚖️ 特性 2：不乘係數！</h3>
-      <p style="font-size:0.9rem;">1 V = 1 J / C（能量與電量同乘 n 倍，比值不變！）</p>
-      <div class="chem-eq">Cu²⁺ + 2e⁻ → Cu　+0.34 V</div>
-      <div class="chem-eq">2Cu²⁺ + 4e⁻ → 2Cu　<span class="blank">+0.34 V</span></div>
     </div>
   </div>
 </section>
@@ -1361,11 +1352,30 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     </tbody>
   </table>
   <div class="card card-teal" style="margin-top:14px;">
-    <strong>🎯 口訣：</strong>E°<sub>red</sub> 愈高 ⇒ 愈易得電子 ⇒ <strong>氧化劑愈強</strong>（最強：F₂ +2.87V；最強還原劑：Li −3.05V）
+    <strong>🎯 口訣：</strong><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span> 愈高 ⇒ 愈易得電子 ⇒ <strong>氧化劑愈強</strong>（最強：F₂ +2.87V；最強還原劑：Li −3.05V）
   </div>
 </section>
 
-<!-- 任意金屬電池組裝器 -->
+<section class="slide" data-sid="l2-props" data-title="電池電位兩大特性" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+  <div class="slide-header">
+    <h2><span class="section-pill">2-2 一.3</span> 電池電位的兩大特性</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.8</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+  </div>
+  <div class="grid-2">
+    <div class="card card-red">
+      <h3>🔄 特性 1：同值異號</h3>
+      <div class="chem-eq cathode" style="font-size:1.02rem;">Cu²⁺ + 2e⁻ → Cu<br><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = +0.34 V</div>
+      <div class="chem-eq anode" style="font-size:1.02rem;">Cu → Cu²⁺ + 2e⁻<br><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cu|Cu²⁺) = <span class="blank">−0.34 V</span></div>
+    </div>
+    <div class="card card-blue">
+      <h3>⚖️ 特性 2：不乘係數！</h3>
+      <p style="font-size:0.86rem;">1 V = 1 J / C（能量與電量同乘 n 倍，比值不變！）</p>
+      <div class="chem-eq" style="font-size:0.96rem;">Cu²⁺ + 2e⁻ → Cu　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = +0.34 V</div>
+      <div class="chem-eq" style="font-size:0.96rem;">2Cu²⁺ + 4e⁻ → 2Cu　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = <span class="blank">+0.34 V</span></div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l2-builder" data-title="互動：任意半電池組裝器" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
     <h2><span class="section-pill">互動實驗室</span> 任意半電池配對與標準電壓計算器</h2>
@@ -1432,73 +1442,104 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 參考電極數線平移器 -->
-<section class="slide" data-sid="l2-refshift" data-title="互動：參考電極原點平移器" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+<section class="slide" data-sid="l2-ex3" data-title="講義例題：2-2 例 3" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">互動實驗室</span> 更換參考電極：數線平移、電壓不變！</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.13–14 (例 9)</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+    <h2><span class="section-pill">講義例題</span> 2-2 例 3：預測 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺)</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.8</span></div>
   </div>
-  <div class="sim-box">
-    <div class="sim-controls">
-      <button class="sim-btn active ref-btn" data-ref="0">H₂ = 0 V</button>
-      <button class="sim-btn ref-btn" data-ref="-0.76">改 Zn = 0 V</button>
-      <button class="sim-btn ref-btn" data-ref="0.34">改 Cu = 0 V</button>
-      <button class="sim-btn ref-btn" data-ref="0.80">改 Ag = 0 V</button>
-    </div>
-    <div class="svg-frame">
-      <svg id="ref-axis-svg" viewBox="0 0 920 265"></svg>
-    </div>
-    <div class="sim-readout">
-      <span>平移：<strong id="ref-shift-txt" style="color:#fde68a;">+0.00 V</strong></span>
-      <span>Zn−Cu：<span class="readout-val pos">1.10 V</span></span>
-      <span>Cu−Ag：<span class="readout-val pos">0.46 V</span></span>
-      <span>Zn−Ag：<span class="readout-val pos">1.56 V</span></span>
+  <div class="example-card">
+    <div><span class="example-badge">例 3</span><strong>已知鋅與銀半電池之標準還原電位，試預測標準 Zn–Ag⁺ 電池之電壓 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺)</strong></div>
+    <p style="font-size:0.86rem;"><code>Zn²⁺(aq) + 2e⁻ → Zn(s)</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = −0.76 V　｜　<code>Ag⁺(aq) + e⁻ → Ag(s)</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = +0.80 V</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 判斷陰陽極：</strong><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = +0.80 V ＞ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = −0.76 V ⇒ Ag⁺ 當<strong>陰極（還原）</strong>，Zn 當<strong>陽極（氧化）</strong>。</div>
+        <div><strong>② 寫出半反應（電位為強度性質，係數 ×2 絕不乘電位）：</strong></div>
+        <div>　• 陽極：<code>Zn(s) → Zn²⁺(aq) + 2e⁻</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Zn|Zn²⁺) = +0.76 V</div>
+        <div>　• 陰極：<code>2Ag⁺(aq) + 2e⁻ → 2Ag(s)</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = +0.80 V</div>
+        <div><strong>③ 計算電池電壓：</strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = 0.80 − (−0.76) = <strong style="color:var(--danger);font-size:1.08rem;">+1.56 V</strong></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-sid="l2-ex9" data-title="講義例題：2-2 例題 9 換原點" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+<section class="slide" data-sid="l2-ex4" data-title="講義例題：2-2 例 4" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-2 例題 9：改定參考電極秒殺</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.14</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+    <h2><span class="section-pill">講義例題</span> 2-2 例 4：反推半電池標準還原電位</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.8</span></div>
   </div>
-  <div class="card card-warn">
-    <h3>📏 換參考電極，兩極距離（電壓）絕對不變！</h3>
-    <ul class="bullet-list">
-      <li>已知：ΔE°(Zn−Ag⁺) = <strong>1.56 V</strong>、ΔE°(Zn−Cu²⁺) = <strong>1.10 V</strong></li>
-      <li>改定 Cu = 0.00 V 時，Ag⁺/Ag 標準還原電位 ＝ 1.56 − 1.10 ＝ <span class="blank">+0.46 V (選 B)</span></li>
-    </ul>
+  <div class="example-card">
+    <div><span class="example-badge">例 4</span><strong>已知兩組電池標準電壓，試求 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) 與 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu)</strong></div>
+    <p style="font-size:0.88rem;">(1) 電池 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|H⁺) = 0.76 V，求 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = ? V<br>(2) 電池 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Cu²⁺) = 1.10 V，求 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = ? V</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>(1) 求 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn)：</strong>Zn 為陽極、H⁺ 為陰極，且規定 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H⁺|H₂) = 0.00 V</div>
+        <div>　<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|H⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H⁺|H₂) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) ⇒ 0.76 = 0.00 − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) ⇒ <strong style="color:var(--danger);"><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = −0.76 V</strong></div>
+        <div><strong>(2) 求 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu)：</strong>Zn 為陽極、Cu²⁺ 為陰極</div>
+        <div>　<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Cu²⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) ⇒ 1.10 = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) − (−0.76) ⇒ <strong style="color:var(--danger);"><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = +0.34 V</strong></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<!-- 拆頁：金屬活性序 + 自發性判別 + 黑斯定律（以 ΔH / 能量 nFE 說明） -->
-<section class="slide" data-sid="l2-activity" data-title="氧化還原偶與金屬活性序" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+<section class="slide" data-sid="l2-activity" data-title="常見金屬離子化傾向" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">2-2 二</span> 氧化還原偶強弱與金屬活性序</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.9–10</span></div>
+    <h2><span class="section-pill">2-2 二</span> 常見金屬離子化傾向（活性大小）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.9</span></div>
   </div>
   <div class="card card-blue">
-    <h3>⚔️ 反應趨勢：強氧化劑 ＋ 強還原劑 → 弱還原劑 ＋ 弱氧化劑</h3>
-    <div class="chem-eq net" style="font-size:0.96rem;line-height:1.55;">
-      金屬活性（還原力）：<br>
-      Li &gt; K &gt; Ca &gt; Na &gt; Mg &gt; Al &gt; Zn &gt; Fe &gt; Ni &gt; Sn &gt; Pb &gt; <strong>(H₂)</strong> &gt; Cu &gt; Hg &gt; Ag &gt; Pt &gt; Au
+    <h3>⚡ 常見金屬失去電子的難易（在酸性溶液中）</h3>
+    <div class="chem-eq net" style="font-size:0.86rem;line-height:1.5;letter-spacing:0.1px;">
+      Li &gt; Rb &gt; K &gt; Cs &gt; Ba &gt; Sr &gt; Ca &gt; Na &gt; Mg &gt; Al &gt; Mn &gt; Zn &gt; Cr &gt; Fe &gt; Co &gt; Ni &gt; Sn &gt; Pb &gt; <strong style="color:var(--danger);">(H₂)</strong> &gt; Cu &gt; Hg &gt; Ag &gt; Pt &gt; Au
     </div>
-    <p style="font-size:0.88rem;margin-top:8px;">排在 <strong>(H₂)</strong> 左邊的金屬（E°<sub>red</sub> &lt; 0）可與稀酸反應產生 H₂！</p>
+    <ul class="bullet-list" style="margin-top:8px;gap:6px;">
+      <li style="font-size:0.88rem;"><strong>(1) 愈前方</strong>：金屬元素<strong>離子化傾向愈大</strong>，還原性（還原力）較強。</li>
+      <li style="font-size:0.88rem;"><strong>(2) 愈後方</strong>：金屬元素<strong>離子化傾向愈小</strong>，金屬離子爭取電子傾向愈大，<strong>氧化力愈強</strong>。</li>
+      <li style="font-size:0.88rem;"><strong>(3) 電池電極</strong>：離子化傾向大者為<strong>陽極（負極）</strong>，離子化傾向小者為<strong>陰極（正極）</strong>。</li>
+    </ul>
+    <div style="margin-top:8px;">
+      <button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button>
+      <span style="font-size:0.72rem;color:var(--text-muted);margin-left:6px;">（點開對照講義 p.9《補充資料》常見金屬還原力、與水及與酸反應）</span>
+    </div>
+    <div class="solution-box" style="margin-top:8px;padding:8px 10px;">
+      <table class="chem-table" style="font-size:0.7rem;">
+        <thead>
+          <tr><th style="width:14%;">活性順序</th><th>K・Ca・Na</th><th>Mg</th><th>Al・Zn・Fe</th><th>Sn・Pb・(H₂)</th><th>Cu・Hg・Ag</th><th>Pt・Au</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>還原力</strong></td><td>易氧化</td><td colspan="2">常溫時可氧化</td><td colspan="2">加熱可氧化</td><td>不反應</td></tr>
+          <tr><td><strong>與水反應</strong></td><td>冷水</td><td>熱水</td><td>水蒸氣</td><td colspan="3">不反應</td></tr>
+          <tr><td><strong>與酸反應</strong></td><td colspan="4">與稀酸 (HCl、H₂SO₄ 等) → H₂<br>與稀 HNO₃ → NH₄⁺（活潑金屬）</td><td>濃 H₂SO₄ → SO₂<br>濃 HNO₃ → NO₂<br>稀 HNO₃ → NO</td><td>與王水 → NO</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
-<section class="slide" data-sid="l2-spont" data-title="電池電位與自發性判別" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+<section class="slide" data-sid="l2-ex5" data-title="講義例題：2-2 例 5 還原劑排序" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">2-2 二</span> 電位與自發性判別（必考觀念）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.10–11</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+    <h2><span class="section-pill">講義例題</span> 2-2 例 5：假想還原劑強弱排序</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.10</span></div>
   </div>
-  <div class="card card-warn">
-    <h3>🚦 判別法則</h3>
-    <ul class="bullet-list">
-      <li><strong>ΔE° &gt; 0</strong>：標準狀態可自發向右（平衡常數 K &gt; 1）</li>
-      <li><strong>ΔE° = 0</strong>：標準狀態 <span class="blank">無淨趨勢（K = 1）</span>（實際平衡是 <strong>ΔE = 0、Q = K</strong>！）</li>
-      <li>⚠️ <strong>重要提醒</strong>：ΔE° 大小與「反應速率」<span class="blank">完全無關</span>！</li>
+  <div class="example-card">
+    <div><span class="example-badge">例 5</span><strong>判斷 A、B、C⁺、D⁻ 四種假想還原劑之強弱順序</strong></div>
+    <p style="font-size:0.8rem;">氧化半反應：<code>A→A⁺+e⁻</code>、<code>B→B³⁺+3e⁻</code>、<code>C⁺→C³⁺+2e⁻</code>、<code>2D⁻→D₂+2e⁻</code></p>
+    <ul class="bullet-list" style="font-size:0.86rem;gap:4px;">
+      <li>(1) A 與 B、C、D 等元素之任何化合物均可安定共存</li>
+      <li>(2) D₂ 與 C³⁺ 共存甚為安定，但與 C⁺ 作用而轉為 D⁻</li>
+      <li>(3) B 僅能與 A⁺ 作用而生成 B³⁺</li>
     </ul>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>原理：</strong>自發反應方向為「強還原劑 ＋ 強氧化劑 → 弱氧化劑 ＋ 弱還原劑」。</div>
+        <div><strong>① 由 (1)：</strong>A 不與 B³⁺、C³⁺、D₂ 反應 ⇒ A 無法還原任何物種 ⇒ 還原力 <strong>A 最弱</strong>（<code>B, C⁺, D⁻ ＞ A</code>）。</div>
+        <div><strong>② 由 (2)：</strong><code>D₂ + C⁺ → 2D⁻ + C³⁺</code> 可自發進行 ⇒ 還原力 <strong>C⁺ ＞ D⁻</strong>。</div>
+        <div><strong>③ 由 (3)：</strong>B 僅能還原 A⁺（不能還原 D₂、C³⁺）⇒ 還原力 <strong>D⁻ ＞ B ＞ A</strong>。</div>
+        <div class="sol-ans">✅ 綜合①～③，還原劑強弱：<span style="color:var(--danger);">C⁺ ＞ D⁻ ＞ B ＞ A</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1521,19 +1562,38 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 72 聯考秒錶反應拆三頁（30px 一題一頁最清晰） -->
+<section class="slide" data-sid="l2-spont" data-title="電池電位與自發性判別" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+  <div class="slide-header">
+    <h2><span class="section-pill">2-2 二</span> 電位與自發性判別（必考觀念）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.11</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+  </div>
+  <div class="card card-warn">
+    <h3>🚦 判別法則</h3>
+    <ul class="bullet-list">
+      <li><strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> &gt; 0</strong>：標準狀態可自發向右（平衡常數 K &gt; 1）</li>
+      <li><strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = 0</strong>：標準狀態 <span class="blank">無淨趨勢（K = 1）</span>（實際平衡是 <strong>ΔE<sub>cell</sub> = 0、Q = K</strong>！）</li>
+      <li>⚠️ <strong>重要提醒</strong>：<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> 大小與「反應速率」<span class="blank">完全無關</span>！</li>
+    </ul>
+  </div>
+</section>
+
 <section class="slide" data-sid="l2-ex6-1" data-title="經典例 6：秒錶反應 (1)" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
     <h2><span class="section-pill">72 聯考</span> 例 6：秒錶反應 (1) IO₃⁻ 先產生 I⁻</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.12</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
-  <div class="card card-blue" style="margin-bottom:10px;font-size:0.84rem;">
-    <strong>E°<sub>red</sub>：</strong>① IO₃⁻→½I₂ (<strong>+1.20V</strong>)｜② IO₃⁻→I⁻ (<strong>+1.09V</strong>)｜③ I₂→2I⁻ (<strong>+0.53V</strong>)｜④ SO₄²⁻→HSO₃⁻ (<strong>+0.11V</strong>)
+  <div class="card card-blue" style="margin-bottom:8px;font-size:0.78rem;">
+    <strong><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>：</strong>① (IO₃⁻|I₂) <strong>+1.20V</strong>｜② (IO₃⁻|I⁻) <strong>+1.09V</strong>｜③ (I₂|I⁻) <strong>+0.53V</strong>｜④ (SO₄²⁻|HSO₃⁻) <strong>+0.11V</strong>
   </div>
   <div class="card">
-    <h3>(1) IO₃⁻ 先與 HSO₃⁻ 反應產生 I⁻</h3>
-    <div class="chem-eq">IO₃⁻ + 3HSO₃⁻ → I⁻ + 3SO₄²⁻ + 3H⁺</div>
-    <p>ΔE° = 1.09 − 0.11 = <span class="blank">+0.98 V（自發）</span></p>
+    <h3>(1) 寫出 IO₃⁻ 與 HSO₃⁻ 產生 I⁻ 的反應式，並求 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> 說明為何自然發生</h3>
+    <div class="sol-steps">
+      <div><strong>① 配平兩半反應（電子數 LCM = 6，係數加倍不乘電位）：</strong></div>
+      <div>　• 還原（②×1）：<code>IO₃⁻ + 6H⁺ + 6e⁻ → I⁻ + 3H₂O</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(IO₃⁻|I⁻) = +1.09 V</div>
+      <div>　• 氧化（④逆×3）：<code>3HSO₃⁻ + 3H₂O → 3SO₄²⁻ + 9H⁺ + 6e⁻</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(HSO₃⁻|SO₄²⁻) = −0.11 V</div>
+      <div><strong>② 相加消去 6e⁻、3H₂O、6H⁺：</strong><code>IO₃⁻ + 3HSO₃⁻ → I⁻ + 3SO₄²⁻ + 3H⁺</code></div>
+      <div><strong>③ 計算 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>：</strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(IO₃⁻|I⁻) + <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(HSO₃⁻|SO₄²⁻) = 1.09 + (−0.11) = <span class="blank">+0.98 V &gt; 0（自然發生）</span></div>
+    </div>
   </div>
 </section>
 
@@ -1543,9 +1603,14 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="slide-header-right"><span class="page-ref">講義 p.12</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-teal">
-    <h3>(2) 當 HSO₃⁻ 耗盡後，IO₃⁻ 與 I⁻ 產 I₂ 遇澱粉變藍！</h3>
-    <div class="chem-eq">IO₃⁻ + 5I⁻ + 6H⁺ → 3I₂ + 3H₂O</div>
-    <p style="margin-top:8px;">ΔE° = 1.20 − 0.53 = <span class="blank">+0.67 V（自發）</span></p>
+    <h3>(2) 當 HSO₃⁻ 耗盡後，過量 IO₃⁻ 與 I⁻ 產生 I₂（遇澱粉變藍）之反應式與 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span></h3>
+    <div class="sol-steps">
+      <div><strong>① 配平兩半反應（電子數 LCM(5, 2) = 10，電位不乘係數）：</strong></div>
+      <div>　• 還原（①×2）：<code>2IO₃⁻ + 12H⁺ + 10e⁻ → I₂ + 6H₂O</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(IO₃⁻|I₂) = +1.20 V</div>
+      <div>　• 氧化（③逆×5）：<code>10I⁻ → 5I₂ + 10e⁻</code>　<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(I⁻|I₂) = −0.53 V</div>
+      <div><strong>② 相加並兩邊同除以 2：</strong><code>IO₃⁻ + 5I⁻ + 6H⁺ → 3I₂ + 3H₂O</code></div>
+      <div><strong>③ 計算 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>：</strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(IO₃⁻|I₂) + <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(I⁻|I₂) = 1.20 + (−0.53) = <span class="blank">+0.67 V &gt; 0（自發變藍）</span></div>
+    </div>
   </div>
 </section>
 
@@ -1554,66 +1619,17 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <h2><span class="section-pill">72 聯考</span> 例 6：秒錶反應 (3)(4) 延遲變藍與還原力</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.12</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
-  <div class="card card-teal" style="margin-bottom:10px;">
-    <h3>(3) 只要還有 HSO₃⁻，I₂ 會立刻被還原回無色 I⁻！</h3>
-    <div class="chem-eq" style="font-size:0.98rem;">I₂ + HSO₃⁻ + H₂O → 2I⁻ + SO₄²⁻ + 3H⁺</div>
-    <p>ΔE° = 0.53 − 0.11 = <span class="blank">+0.42 V &gt; 0（自發）</span></p>
+  <div class="card card-teal" style="margin-bottom:8px;">
+    <h3>(3) I₂ 能否氧化 HSO₃⁻？寫出反應式並以 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> 說明</h3>
+    <div class="sol-steps">
+      <div>• 還原（③）：<code>I₂ + 2e⁻ → 2I⁻</code> (<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(I₂|I⁻) = +0.53 V)；氧化（④逆）：<code>HSO₃⁻ + H₂O → SO₄²⁻ + 3H⁺ + 2e⁻</code> (<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(HSO₃⁻|SO₄²⁻) = −0.11 V)</div>
+      <div>• 淨反應：<code>I₂ + HSO₃⁻ + H₂O → 2I⁻ + SO₄²⁻ + 3H⁺</code></div>
+      <div>• <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = 0.53 + (−0.11) = <span class="blank">+0.42 V &gt; 0（能自發氧化）</span> ⇒ 只要尚有 HSO₃⁻，I₂ 會立刻被還原回無色 I⁻！</div>
+    </div>
   </div>
   <div class="card card-warn">
-    <h3>(4) 酸性中還原力：HSO₃⁻ (−0.11V) ＞ I⁻ (−0.53V)！</h3>
-  </div>
-</section>
-
-<!-- 2-2 例題：一題一頁（30px 特大滿版！） -->
-<section class="slide" data-sid="l2-ex3" data-title="講義例題：2-2 例 3" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-2 例 3：預測 Zn–Ag⁺ 電池電壓</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.8</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 3</span><strong>預測標準 Zn–Ag⁺ 電池電壓</strong></div>
-    <p>已知 E°<sub>red</sub>：Zn²⁺ = −0.76 V、Ag⁺ = +0.80 V</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      Ag⁺ 還原電位為強度性質，<strong>絕不乘 2</strong>！<br>
-      ΔE° = 0.80 − (−0.76) = <strong style="color:var(--danger);font-size:1.15rem;">+1.56 V</strong>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l2-ex4" data-title="講義例題：2-2 例 4" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-2 例 4：反推半電池標準還原電位</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.8</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 4</span><strong>已知兩組電池電壓，求 E°<sub>red</sub>(Zn²⁺) 與 E°<sub>red</sub>(Cu²⁺)</strong></div>
-    <p>(1) ΔE°(Zn–H⁺) = 0.76 V　　(2) ΔE°(Zn–Cu²⁺) = 1.10 V</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      (1) 0.00 − E°(Zn²⁺) = 0.76 ⇒ <strong style="color:var(--danger);">−0.76 V</strong><br>
-      (2) E°(Cu²⁺) − (−0.76) = 1.10 ⇒ <strong style="color:var(--danger);">+0.34 V</strong>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l2-ex5" data-title="講義例題：2-2 例 5 還原劑排序" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-2 例 5：假想還原劑強弱排序</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.10</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 5</span><strong>四電對（A/A⁺、B/B³⁺、C⁺/C³⁺、D⁻/D₂），比還原劑強弱</strong></div>
-    <ul class="bullet-list" style="font-size:0.9rem;">
-      <li>(1) A 與 B、C、D 任何化合物均可安定共存</li>
-      <li>(2) D₂ 與 C³⁺ 安定，但與 C⁺ 作用轉為 D⁻</li>
-      <li>(3) B 僅能與 A⁺ 作用生成 B³⁺</li>
-    </ul>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      • 由 (1)：A 最弱；由 (2)：C⁺ ＞ D⁻；由 (3)：D⁻ ＞ B ＞ A<br>
-      ⇒ 結論：<strong style="color:var(--danger);font-size:1.15rem;">C⁺ ＞ D⁻ ＞ B ＞ A</strong>
-    </div>
+    <h3>(4) 酸性溶液中，為何 HSO₃⁻ 還原力較 I⁻ 強？</h3>
+    <p style="font-size:0.86rem;">比較氧化電位：<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(HSO₃⁻|SO₄²⁻) = −0.11 V <strong>＞</strong> <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(I⁻|I₂) = −0.53 V（且 (3) 式自發向右），故還原力 <strong>HSO₃⁻ ＞ I⁻</strong>。</p>
   </div>
 </section>
 
@@ -1623,58 +1639,94 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="slide-header-right"><span class="page-ref">講義 p.12</span></div>
   </div>
   <div class="example-card">
-    <div><span class="example-badge">例 7</span><strong>E°<sub>ox</sub>：Cr (+0.74V)、Ag (−0.80V)（多選）</strong></div>
-    <p style="font-size:0.9rem;line-height:1.48;">(A) Ag⁺ 濃度增加　(B) e⁻ 由銀流向鉻　(C) 銀極發生還原<br>(D) 鉻極為陰極　　(E) 鹽橋陰離子向鉻極移動</p>
+    <div><span class="example-badge">例 7</span><strong>已知 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cr|Cr³⁺) = +0.74 V、<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Ag|Ag⁺) = −0.80 V，以 1M 硝酸鉻、1M 硝酸銀組標準電池（多選）</strong></div>
+    <p style="font-size:0.86rem;line-height:1.48;">(A) Ag⁺ 濃度逐漸增加　(B) 電子由銀棒流向鉻棒　(C) 在銀棒發生還原反應<br>(D) 鉻棒為此電池之陰極　(E) 鹽橋之陰離子向鉻棒流動</p>
     <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
     <div class="solution-box">
-      <strong>答案：<span style="color:var(--danger);">(C)(E)</span></strong>｜Cr 陽極(−)氧化、Ag 陰極(+)還原；鹽橋陰離子移向陽極 Cr！
+      <div class="sol-steps">
+        <div><strong>① 比較氧化電位定電極：</strong><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cr|Cr³⁺) = +0.74 V ＞ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Ag|Ag⁺) = −0.80 V ⇒ <strong>Cr 為陽極(−) 氧化</strong>、<strong>Ag 為陰極(+) 還原</strong>。</div>
+        <div><strong>② 電池淨反應：</strong><code>Cr(s) + 3Ag⁺(aq) → Cr³⁺(aq) + 3Ag(s)</code>（<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Cr|Ag⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cr|Cr³⁺) + <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = 0.74 + 0.80 = +1.54 V）。</div>
+        <div><strong>③ 逐項檢驗：</strong>(A) ✗ Ag⁺ 被消耗濃度減少；(B) ✗ 電子由陽極(Cr)流向陰極(Ag)；(C) ✓ 銀棒陰極還原；(D) ✗ 鉻棒為陽極；(E) ✓ 陽極產生 Cr³⁺，鹽橋陰離子移向鉻棒維持電中性。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(C)(E)</span></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="slide" data-sid="l2-ex8" data-title="講義例題：2-2 例 8 數線法" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-2 例 8：數線法求 ΔE°(Al–Cu²⁺)</h2>
+    <h2><span class="section-pill">講義例題</span> 2-2 例 8：數線法求 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Al|Cu²⁺)</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.12</span></div>
   </div>
   <div class="example-card">
-    <div><span class="example-badge">例 8</span><strong>已知三組標準電池電壓，求 ΔE°(Al–Cu²⁺)</strong></div>
-    <p>Al–Ni²⁺ = 1.41 V ｜ Ni–Ag⁺ = 1.05 V ｜ Cu–Ag⁺ = 0.46 V</p>
+    <div><span class="example-badge">例 8</span><strong>已知三組標準電池電壓，求 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Al|Cu²⁺)</strong></div>
+    <p style="font-size:0.86rem;"><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Al|Ni²⁺) = 1.41 V ｜ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Ni|Ag⁺) = 1.05 V ｜ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Cu|Ag⁺) = 0.46 V<br>(A) 2.00 V　(B) 1.82 V　(C) 1.46 V　(D) 1.25 V　(E) 0.80 V</p>
     <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
     <div class="solution-box">
-      畫數線：<code>Al──1.41──Ni──1.05──Ag</code>（Cu 在 Ag 左 0.46）<br>
-      ⇒ 1.41 + 1.05 − 0.46 = <strong style="color:var(--danger);font-size:1.15rem;">(A) 2.00 V</strong>
+      <div class="sol-steps">
+        <div><strong>① 列電位差關係式：</strong>(1) <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ni²⁺|Ni) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Al³⁺|Al) = 1.41；(2) <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ni²⁺|Ni) = 1.05；(3) <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = 0.46</div>
+        <div><strong>② 畫還原電位數線：</strong><code>Al³⁺ ──(1.41 V)── Ni²⁺ ──(0.59 V)── Cu²⁺ ──(0.46 V)── Ag⁺</code></div>
+        <div><strong>③ 代數消去 (1) + (2) − (3)：</strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Al|Cu²⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Al³⁺|Al) = 1.41 + 1.05 − 0.46 = 2.00 V</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(A) 2.00 V</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="slide" data-sid="l2-ex10" data-title="講義例題：2-2 例 10 銅銀電池" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+<section class="slide" data-sid="l2-refshift" data-title="互動：參考電極原點平移器" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
   <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-2 例 10：電極粗細與加水效應</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.15</span></div>
+    <h2><span class="section-pill">互動實驗室</span> 更換參考電極：數線平移、電壓不變！</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.13–14 (例 9)</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+  </div>
+  <div class="sim-box">
+    <div class="sim-controls" id="ref-controls">
+      <button class="sim-btn active ref-btn" data-ref="0">H⁺ = 0 V</button>
+      <button class="sim-btn ref-btn" data-ref="-0.76">改 Zn²⁺ = 0 V</button>
+      <button class="sim-btn ref-btn" data-ref="0.34">改 Cu²⁺ = 0 V</button>
+      <button class="sim-btn ref-btn" data-ref="0.80">改 Ag⁺ = 0 V</button>
+      <span class="ref-sep"></span>
+      <button class="sim-btn danger" id="ref-ox-toggle">🔄 氧化電位對照：關</button>
+      <span class="ref-sep"></span>
+      <button class="sim-btn active ref-dir-btn" data-dir="horiz">→ 水平</button>
+      <button class="sim-btn ref-dir-btn" data-dir="up">↑ 向上</button>
+      <button class="sim-btn ref-dir-btn" data-dir="down">↓ 向下</button>
+    </div>
+    <div class="svg-frame">
+      <svg id="ref-axis-svg" viewBox="0 0 920 332"></svg>
+    </div>
+    <div class="sim-readout">
+      <span>還原平移：<strong id="ref-shift-txt" style="color:#fde68a;">+0.00 V</strong></span>
+      <span><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Cu²⁺)：<span class="readout-val pos">1.10 V</span></span>
+      <span><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Cu|Ag⁺)：<span class="readout-val pos">0.46 V</span></span>
+      <span><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺)：<span class="readout-val pos">1.56 V</span></span>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sid="l2-ex9" data-title="講義例題：2-2 例題 9 換原點" data-lesson="lesson2" data-group="第 2 節｜2-2 標準還原電位">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-2 例題 9：改定參考電極</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.13</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="example-card">
-    <div><span class="example-badge">例 10</span><strong>Cu → Cu²⁺ (E₁°=−0.34V)、Ag → Ag⁺ (E₂°=−0.80V)（多選）</strong></div>
-    <p style="font-size:0.92rem;line-height:1.55;">(A) 電壓為 E₁° + E₂°　　(B) 改用較粗銀棒，電壓升高<br>(C) 電壓與銀棒粗細無關　(D) 銅杯加水，電壓降低　(E) 銀杯加水，電壓降低</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      <strong>答案：<span style="color:var(--danger);">(C)(E)</span></strong><br>
-      • (A) ✗ 兩者皆氧化電位，應相減 E₁°−E₂° = +0.46 V。<br>
-      • (C) ✓ 電位與電極粗細無關。<br>
-      • (D) ✗ 銅杯加水 [Cu²⁺]↓ ⇒ 平衡右移 ⇒ 電壓<strong>升高</strong>；(E) ✓ 銀杯加水 [Ag⁺]↓ ⇒ 電壓<strong>降低</strong>！
+    <div><span class="example-badge">例題 9</span><strong>已知 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺) = 1.56 V、<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Cu²⁺) = 1.10 V，若改定 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cu|Cu²⁺) = 0.00 V，則 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°'</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) 為何？</strong></div>
+    <p style="font-size:0.86rem;">(A) 0.8 V　　(B) 0.46 V　　(C) 0.34 V　　(D) 1.10 V</p>
+    <div class="sol-steps" style="background:var(--warn-light);padding:10px 14px;border-radius:10px;border:2px solid var(--warn-border);">
+      <div><strong>① 列兩組電池電位差：</strong><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = 1.56 V …(1)；<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = 1.10 V …(2)</div>
+      <div><strong>② (1) − (2) 消去 Zn（兩極距離不變）：</strong><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Cu|Ag⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = 1.56 − 1.10 = 0.46 V</div>
+      <div><strong>③ 代入新參考原點：</strong>改定 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°'</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = 0.00 V ⇒ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°'</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = 0.00 + 0.46 = <span class="blank">+0.46 V (選 B)</span></div>
     </div>
   </div>
 </section>
 
-<!-- ==================== 第 3 節：2-3 能斯特與雙電池 ==================== -->
 <section class="slide slide-cover" data-sid="l3-cover" data-title="2-3 封面：能斯特與雙電池" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
-  <span class="cover-tag">第 3 節（共 5 節）｜講義 2-2後半 & 2-3</span>
+  <span class="cover-tag">第 3 節（共 5 節）｜講義 2-2 後半 & 2-3 (p.13, 15–19)</span>
   <h1>非標準狀態、能斯特方程式與雙電池</h1>
   <div class="cover-goals">
-    <div class="cover-goal-card"><strong>01｜濃度擾動與平衡</strong><span>區分反應平衡 ΔE=0 與拔除鹽橋開路</span></div>
-    <div class="cover-goal-card"><strong>02｜25℃ 能斯特與 E–logQ</strong><span>即時滑桿＋直線圖掌握斜率 −0.0592/n</span></div>
+    <div class="cover-goal-card"><strong>01｜濃度擾動與例 10</strong><span>勒沙特列加水效應、平衡 ΔE<sub>cell</sub> = 0 與開路</span></div>
+    <div class="cover-goal-card"><strong>02｜25℃ 能斯特與例 11</strong><span>ΔE<sub>cell</sub> 計算、K<sub>c</sub> 推求與 E–logQ 直線圖</span></div>
     <div class="cover-goal-card"><strong>03｜濃差電池反轉</strong><span>稀側氧化(陽極−)、濃側還原(陰極+)</span></div>
-    <div class="cover-goal-card"><strong>04｜雙電池順接／逆接</strong><span>逆接時弱電池轉為電解池・6 組合速解</span></div>
+    <div class="cover-goal-card"><strong>04｜雙電池順接／逆接</strong><span>逆接時弱電池轉為電解池・6 組合與 p.19 例題</span></div>
   </div>
 </section>
 
@@ -1683,14 +1735,35 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <h2><span class="section-pill">2-2 三.2</span> 離子濃度如何改變電池電位？</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.13</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
-  <div class="chem-eq net" style="text-align:center;">Zn(s) + 2Ag⁺(aq) ⇌ Zn²⁺(aq) + 2Ag(s)　(ΔE° = +1.56 V)</div>
+  <div class="chem-eq net" style="text-align:center;">Zn(s) + 2Ag⁺(aq) ⇌ Zn²⁺(aq) + 2Ag(s)　(<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺) = +1.56 V)</div>
   <div class="card card-blue" style="margin-top:12px;">
     <ul class="bullet-list">
-      <li>反應物離子 [Ag⁺] ↑ ⇒ 傾向向右 ⇒ ΔE <span class="blank">升高</span></li>
-      <li>生成物離子 [Zn²⁺] ↑ ⇒ 傾向向左 ⇒ ΔE <span class="blank">降低</span></li>
-      <li>固體電極粗細改變 ⇒ Q 不變 ⇒ ΔE <span class="blank">不變</span></li>
+      <li>反應物離子 [Ag⁺] ↑ ⇒ 傾向向右 ⇒ ΔE<sub>cell</sub> <span class="blank">升高</span></li>
+      <li>生成物離子 [Zn²⁺] ↑ ⇒ 傾向向左 ⇒ ΔE<sub>cell</sub> <span class="blank">降低</span></li>
+      <li>固體電極粗細改變 ⇒ Q 不變 ⇒ ΔE<sub>cell</sub> <span class="blank">不變</span></li>
       <li>⚠️ <strong>溫度效應（看 ΔH）</strong>：放熱電池 (ΔH &lt; 0) 升溫平衡左移 ⇒ 降壓；吸熱電池 (ΔH &gt; 0) 升溫右移 ⇒ 升壓！</li>
     </ul>
+  </div>
+</section>
+
+<section class="slide" data-sid="l2-ex10" data-title="講義例題：2-2 例 10 銅銀電池" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-2 例 10：電極粗細與加水效應</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.15</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 10</span><strong>已知 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cu|Cu²⁺) = E₁° = −0.34 V、<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Ag|Ag⁺) = E₂° = −0.80 V（多選）</strong></div>
+    <p style="font-size:0.86rem;line-height:1.48;">(A) 全反應 <code>Cu+2Ag⁺→Cu²⁺+2Ag</code>，電壓為 E₁° + E₂°　(B) 銀極改粗大銀棒，電壓增高<br>(C) 電壓與銀電極粗細無關　(D) 銅半電池加水，電壓降低　(E) 銀半電池加水，電壓降低</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 定電極與全反應：</strong><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cu|Cu²⁺) (−0.34V) ＞ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Ag|Ag⁺) (−0.80V) ⇒ Cu 為陽極、Ag 為陰極，全反應 <code>Cu + 2Ag⁺ ⇌ Cu²⁺ + 2Ag</code>。</div>
+        <div><strong>② 檢驗 (A)：</strong>✗ 銀半反應須逆寫為還原（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = −E₂° = +0.80 V），故 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Cu|Ag⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Cu|Cu²⁺) + <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) = E₁° − E₂° = +0.46 V。</div>
+        <div><strong>③ 檢驗 (B)(C)：</strong>(B) ✗、(C) ✓ 電極電位屬強度性質，與固體電極之粗細、表面積無關。</div>
+        <div><strong>④ 檢驗 (D)(E)：</strong>依勒沙特列原理，(D) ✗ 銅杯加水 <code>[Cu²⁺]↓</code> ⇒ 平衡右移 ⇒ ΔE<sub>cell</sub> <strong>升高</strong>；(E) ✓ 銀杯加水 <code>[Ag⁺]↓</code> ⇒ 平衡左移 ⇒ ΔE<sub>cell</sub> <strong>降低</strong>。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(C)(E)</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1699,15 +1772,15 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <h2><span class="section-pill">定量公式 1</span> 25℃ 能斯特方程式 (Nernst Equation)</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.13, 16</span></div>
   </div>
-  <div class="chem-eq" style="text-align:center;font-size:1.3rem;color:var(--purple);">
-    E ＝ E° － (0.0592 / n) log Q　（25℃）
+  <div class="chem-eq" style="text-align:center;font-size:1.25rem;color:var(--purple);">
+    ΔE<sub>cell</sub> ＝ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> － (0.0592 / n) log Q　（25℃）
   </div>
   <div class="card card-purple" style="margin-top:12px;">
     <h3>📌 符號意義與趨勢</h3>
     <ul class="bullet-list">
       <li><strong>n</strong>：配平後轉移電子莫耳數</li>
       <li><strong>Q</strong>：[生成物]<sup>p</sup> / [反應物]<sup>r</sup>（不含純固、液體）</li>
-      <li>Q &lt; 1 ⇒ <strong>E &gt; E°</strong>；Q &gt; 1 ⇒ <strong>E &lt; E°</strong></li>
+      <li>Q &lt; 1 ⇒ <strong>ΔE<sub>cell</sub> &gt; <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span></strong>；Q &gt; 1 ⇒ <strong>ΔE<sub>cell</sub> &lt; <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span></strong></li>
     </ul>
   </div>
 </section>
@@ -1718,27 +1791,30 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="slide-header-right"><span class="page-ref">講義 p.16</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-teal">
-    <h3>⚖️ 當電池放電至平衡：E ＝ 0 且 Q ＝ K<sub>c</sub></h3>
-    <div class="chem-eq net" style="text-align:center;font-size:1.35rem;">
-      0 ＝ E° － (0.0592 / n) log K<sub>c</sub><br>
-      ⇒ log K<sub>c</sub> ＝ <span class="blank">(n × E°) / 0.0592</span>
+    <h3>⚖️ 當電池放電至平衡：ΔE<sub>cell</sub> ＝ 0 且 Q ＝ K<sub>c</sub></h3>
+    <div class="chem-eq net" style="text-align:center;font-size:1.28rem;">
+      0 ＝ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> － (0.0592 / n) log K<sub>c</sub><br>
+      ⇒ log K<sub>c</sub> ＝ <span class="blank">(n × <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>) / 0.0592</span>
     </div>
-    <p style="margin-top:10px;">只要量出標準電壓 E°，就能反推極大的氧化還原平衡常數 K<sub>c</sub>！</p>
+    <p style="margin-top:10px;">只要量出標準電壓 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>，就能反推極大的氧化還原平衡常數 K<sub>c</sub>！</p>
   </div>
 </section>
 
 <section class="slide" data-sid="l3-ex11a" data-title="範例實算：例 11 (1) 求非標準電壓" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
-    <h2><span class="section-pill">講義例 11 上</span> 25℃ 鋅銀電池：求即時電壓 E</h2>
+    <h2><span class="section-pill">講義例 11 上</span> 25℃ 鋅銀電池：求即時電壓 ΔE<sub>cell</sub></h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.15</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
-  <div class="chem-eq net" style="text-align:center;">Zn + 2Ag⁺ ⇌ Zn²⁺ + 2Ag　（n = 2，E° = +1.56 V）</div>
-  <div class="card card-blue" style="margin-top:12px;">
-    <h3>已知 [Ag⁺] = 0.1 M、[Zn²⁺] = 1.0 M</h3>
-    <ul class="bullet-list">
-      <li>反應商 Q = 1.0 / (0.1)² = <span class="blank">100 (= 10²)</span></li>
-      <li>電壓 E = 1.56 − (0.0592 / 2) × 2 = <span class="blank">1.50 V</span></li>
-    </ul>
+  <div class="card card-blue">
+    <h3>題目：25℃ 時，[Ag⁺] = 0.1 M、[Zn²⁺] = 1.0 M，求 ΔE<sub>cell</sub>(Zn|Ag⁺) = ?</h3>
+    <div class="sol-steps" style="margin-top:6px;">
+      <div><strong>① 寫全反應與標準電壓：</strong><code>Zn(s) + 2Ag⁺(aq) ⇌ Zn²⁺(aq) + 2Ag(s)</code>，轉移電子數 <code>n = 2</code></div>
+      <div>　<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺) = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Ag⁺|Ag) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = 0.80 − (−0.76) = +1.56 V</div>
+      <div><strong>② 寫濃度商 Q（不含純固體，係數 2 要平方）：</strong></div>
+      <div>　<code>Q = [Zn²⁺] / [Ag⁺]² = 1.0 / (0.1)² =</code> <span class="blank">100 (= 10²)</span></div>
+      <div><strong>③ 代入 25℃ 能斯特方程式：</strong></div>
+      <div>　ΔE<sub>cell</sub>(Zn|Ag⁺) = <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺) − (0.0592 / 2) log(10²) = 1.56 − 0.0592 ≈ <span class="blank">1.50 V</span></div>
+    </div>
   </div>
 </section>
 
@@ -1748,15 +1824,16 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="slide-header-right"><span class="page-ref">講義 p.15</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-teal">
-    <h3>代入 log K<sub>c</sub> = (n × E°) / 0.0592</h3>
-    <ul class="bullet-list">
-      <li>log K<sub>c</sub> = (2 × 1.56) / 0.0592 ≈ <strong>52.7</strong></li>
-      <li>平衡常數 K<sub>c</sub> = <span class="blank">10⁵²·⁷ ≈ 5.0 × 10⁵²</span>（幾乎完全向右反應！）</li>
-    </ul>
+    <h3>題目：25℃ 時，求 <code>Zn + 2Ag⁺ ⇌ Zn²⁺ + 2Ag</code> 之平衡常數 K<sub>c</sub> = ?</h3>
+    <div class="sol-steps" style="margin-top:6px;">
+      <div><strong>① 平衡條件：</strong>電池反應達平衡時，ΔE<sub>cell</sub> = 0 且 <code>Q = K<sub>c</sub></code>。</div>
+      <div><strong>② 代入 25℃ 能斯特方程式：</strong>0 = <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> − (0.0592 / n) log K<sub>c</sub> ⇒ log K<sub>c</sub> = (n × <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>) / 0.0592</div>
+      <div><strong>③ 代入 n = 2、<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ag⁺) = 1.56 V：</strong><code>log K<sub>c</sub> = (2 × 1.56) / 0.0592 = 3.12 / 0.0592 ≈ 52.7</code></div>
+      <div><strong>④ 還原指數：</strong><code>K<sub>c</sub> = 10⁵²·⁷ = 10⁰·⁷ × 10⁵² ≈</code> <span class="blank">5.0 × 10⁵²</span>（幾乎完全向右反應）</div>
+    </div>
   </div>
 </section>
 
-<!-- 能斯特 + E-logQ 動態直線圖 -->
 <section class="slide" data-sid="l3-nernst-sim" data-title="互動：能斯特 E–logQ 與濃差電池" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
     <h2><span class="section-pill">互動實驗室</span> 25℃ 能斯特 E–logQ 動態圖 ＆ 濃差電池</h2>
@@ -1782,7 +1859,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
         <div class="sim-readout">
           <span>Q=<strong id="nernst-q" style="color:#fde68a;">1.00</strong></span>
           <span>logQ=<strong id="nernst-logq">0.00</strong></span>
-          <span>E=<span class="readout-val pos" id="nernst-de">+1.100 V</span></span>
+          <span>ΔE<sub>cell</sub>=<span class="readout-val pos" id="nernst-de">+1.100 V</span></span>
         </div>
         <div class="card card-warn" id="nernst-desc" style="padding:8px 12px;font-size:0.86rem;"></div>
       </div>
@@ -1793,7 +1870,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 雙電池觀念 -->
 <section class="slide" data-sid="l3-dual-theory" data-title="雙電池順向 vs. 逆向串聯" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
     <h2><span class="section-pill">2-3 補充</span> 雙電池串聯：順接相加、逆接相減！</h2>
@@ -1802,7 +1878,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   <div class="grid-2">
     <div class="card card-teal">
       <h3>➕ 1. 順向串聯（異極相接）</h3>
-      <div class="chem-eq net">ΔE° ＝ ΔE°₁ ＋ ΔE°₂</div>
+      <div class="chem-eq net"><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> ＝ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span> ＋ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span></div>
       <ul class="bullet-list">
         <li>(−) 電池Ⅰ (+) ── (−) 電池Ⅱ (+)</li>
         <li>兩電池<strong>皆為電化電池</strong>，陰陽極不變</li>
@@ -1810,7 +1886,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     </div>
     <div class="card card-red">
       <h3>➖ 2. 逆向串聯（同極相接）</h3>
-      <div class="chem-eq anode">ΔE° ＝ ΔE°₁(大) － ΔE°₂(小)</div>
+      <div class="chem-eq anode"><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> ＝ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span>(大) － <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span>(小)</div>
       <ul class="bullet-list">
         <li>(−) 電池Ⅰ (+) ── (+) 電池Ⅱ (−)</li>
         <li>弱電池被迫變 <span class="blank">電解池</span>，陰陽極 <span class="blank">互換</span>！</li>
@@ -1819,88 +1895,133 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 雙電池特大模擬器 -->
-<section class="slide" data-sid="l3-dual-sim" data-title="互動：雙電池順接與逆接" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
+<section class="slide" data-sid="l3-dual-sim" data-title="互動：單電池測量與雙電池串聯" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
-    <h2><span class="section-pill">互動實驗室</span> 雙電池動態切換（Zn−Ag⁺ 1.56V ＋ Ni−Cu²⁺ 0.59V）</h2>
+    <h2><span class="section-pill">互動實驗室</span> 單電池測量 ＆ 雙電池動態切換（Zn−Ag⁺ 1.56V、Ni−Cu²⁺ 0.59V）</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.17–18</span></div>
   </div>
   <div class="sim-box">
-    <div class="sim-controls">
-      <button class="sim-btn active" id="dual-series">➕ 順向串聯（Ag 接 Ni → 2.15V）</button>
-      <button class="sim-btn danger" id="dual-oppose">➖ 逆向串聯（Ag 接 Cu → 0.97V）</button>
+    <div class="sim-controls" id="dual-controls">
+      <button class="sim-btn active" id="dual-both-single">🔋 連接前（分測Ⅰ＆Ⅱ）</button>
+      <button class="sim-btn" id="dual-single1">📏 單測Ⅰ (1.56V)</button>
+      <button class="sim-btn" id="dual-single2">📏 單測Ⅱ (0.59V)</button>
+      <span class="ref-sep"></span>
+      <button class="sim-btn success" id="dual-series">➕ 順向串聯 (2.15V)</button>
+      <button class="sim-btn danger" id="dual-oppose">➖ 逆向串聯 (0.97V)</button>
     </div>
     <div class="svg-frame">
       <svg id="dual-svg" viewBox="0 0 940 315">
-        <path d="M 50 102 L 50 40 L 410 40" fill="none" stroke="#1e293b" stroke-width="5.5"/>
-        <path d="M 530 40 L 890 40 L 890 102" fill="none" stroke="#1e293b" stroke-width="5.5"/>
-        <path d="M 50 98 L 50 40 L 408 40" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
-        <path d="M 532 40 L 890 40 L 890 98" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
-        <path d="M 392 102 L 392 72 L 548 72 L 548 102" fill="none" stroke="#1e293b" stroke-width="5.5"/>
-        <path d="M 548 98 L 548 72 L 392 72 L 392 98" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
-
-        <rect x="408" y="12" width="124" height="56" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
-        <text id="d-volt" x="470" y="49" text-anchor="middle" fill="#4ade80" font-size="27" font-weight="900" font-family="Consolas">2.15 V</text>
-        <text x="230" y="28" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">e⁻ 順時針 →</text>
-        <text x="470" y="102" text-anchor="middle" fill="#b91c1c" font-size="21" font-weight="900">← e⁻</text>
-
-        <rect x="14" y="112" width="414" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="8 4"/>
-        <text id="d-box1-lbl" x="221" y="288" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="900">電池Ⅰ：電化電池 (1.56V 主導)</text>
-
-        <rect id="d-box2" x="512" y="112" width="414" height="190" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="3.5" stroke-dasharray="8 4"/>
-        <text id="d-box2-lbl" x="719" y="288" text-anchor="middle" fill="#0f766e" font-size="22" font-weight="900">電池Ⅱ：電化電池 (+0.59V)</text>
-
-        <!-- 燒杯 A：Zn 陽極氧化（電極在左 x=32..68，→ Zn²⁺ 向右溶出） -->
-        <rect x="24" y="138" width="170" height="118" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="3.5"/>
-        <rect x="32" y="100" width="36" height="100" rx="4" fill="#64748b"/>
-        <text x="50" y="160" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Zn</text>
-        <g class="anim-ion-out-rs">
-          <text x="108" y="206" text-anchor="middle" class="ion-txt" font-size="20">→ Zn²⁺</text>
+        <!-- 雙電池串聯外電路（順接／逆接） -->
+        <g id="d-wire-dual" style="display:none;">
+          <path d="M 50 102 L 50 40 L 410 40" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 530 40 L 890 40 L 890 102" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 50 98 L 50 40 L 408 40" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <path d="M 532 40 L 890 40 L 890 98" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <path d="M 392 102 L 392 72 L 548 72 L 548 102" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 548 98 L 548 72 L 392 72 L 392 98" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <rect x="408" y="12" width="124" height="56" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+          <text id="d-volt" x="470" y="49" text-anchor="middle" fill="#4ade80" font-size="27" font-weight="900" font-family="Consolas">2.15 V</text>
+          <text x="230" y="28" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">e⁻ 順時針 →</text>
+          <text x="470" y="102" text-anchor="middle" fill="#b91c1c" font-size="21" font-weight="900">← e⁻</text>
         </g>
-        <text x="109" y="244" text-anchor="middle" fill="#b91c1c" font-size="21" font-weight="900">陽極(−)</text>
 
-        <!-- 燒杯 B：Ag 陰極還原（左側 Ag⁺ → 向右變成右側電極 x=374..410） -->
-        <rect x="248" y="138" width="170" height="118" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="3.5"/>
-        <rect x="374" y="100" width="36" height="100" rx="4" fill="#94a3b8"/>
-        <text x="392" y="160" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="900">Ag</text>
-        <g class="anim-ion-in-ls">
-          <text x="332" y="206" text-anchor="middle" class="ion-txt" font-size="20">Ag⁺ →</text>
+        <!-- 單電池Ⅰ 獨立測量電路（Zn ⇄ Ag，1.56 V） -->
+        <g id="d-wire-s1">
+          <path d="M 50 102 L 50 40 L 163 40" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 279 40 L 392 40 L 392 102" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 50 98 L 50 40 L 161 40" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <path d="M 281 40 L 392 40 L 392 98" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <rect x="163" y="12" width="116" height="56" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+          <text x="221" y="49" text-anchor="middle" fill="#4ade80" font-size="27" font-weight="900" font-family="Consolas">1.56 V</text>
+          <text x="106" y="28" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">e⁻ →</text>
+          <text x="336" y="28" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">e⁻ →</text>
         </g>
-        <text x="333" y="244" text-anchor="middle" fill="#0369a1" font-size="21" font-weight="900">陰極(+)</text>
-        <path d="M 180 198 L 180 126 L 262 126 L 262 198" fill="none" stroke="#64748b" stroke-width="24" stroke-linecap="round"/>
-        <path d="M 180 198 L 180 126 L 262 126 L 262 198" fill="none" stroke="#fef08a" stroke-width="17" stroke-linecap="round"/>
-        <text x="221" y="133" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900">鹽橋</text>
 
-        <!-- 燒杯 C：陽極氧化（電極在左 x=530..566，→ 陽離子向右溶出） -->
-        <rect id="d-c-liq" x="522" y="138" width="170" height="118" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="3.5"/>
-        <rect id="d-c-plate" x="530" y="100" width="36" height="100" rx="4" fill="#f59e0b"/>
-        <text id="d-c-sym" x="548" y="160" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Ni</text>
-        <g class="anim-ion-out-rs">
-          <text id="d-ion-c-txt" x="606" y="206" text-anchor="middle" class="ion-txt" font-size="20">→ Ni²⁺</text>
+        <!-- 單電池Ⅱ 獨立測量電路（Ni ⇄ Cu，0.59 V） -->
+        <g id="d-wire-s2">
+          <path d="M 548 102 L 548 40 L 661 40" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 777 40 L 890 40 L 890 102" fill="none" stroke="#1e293b" stroke-width="5.5"/>
+          <path d="M 548 98 L 548 40 L 659 40" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <path d="M 779 40 L 890 40 L 890 98" fill="none" stroke="#ef4444" stroke-width="5" class="anim-flow"/>
+          <rect x="661" y="12" width="116" height="56" rx="14" fill="#0f172a" stroke="#38bdf8" stroke-width="4"/>
+          <text x="719" y="49" text-anchor="middle" fill="#4ade80" font-size="27" font-weight="900" font-family="Consolas">0.59 V</text>
+          <text x="604" y="28" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">e⁻ →</text>
+          <text x="834" y="28" text-anchor="middle" fill="#b91c1c" font-size="22" font-weight="900">e⁻ →</text>
         </g>
-        <text id="d-c-role" x="607" y="244" text-anchor="middle" fill="#b91c1c" font-size="21" font-weight="900">陽極(−)</text>
 
-        <!-- 燒杯 D：陰極還原（左側陽離子 → 向右變成右側電極 x=872..908） -->
-        <rect id="d-d-liq" x="746" y="138" width="170" height="118" rx="8" fill="#bae6fd" stroke="#334155" stroke-width="3.5"/>
-        <rect id="d-d-plate" x="872" y="100" width="36" height="100" rx="4" fill="#b45309"/>
-        <text id="d-d-sym" x="890" y="160" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Cu</text>
-        <g class="anim-ion-in-ls">
-          <text id="d-ion-d-txt" x="830" y="206" text-anchor="middle" class="ion-txt" font-size="20">Cu²⁺ →</text>
+        <!-- 未串聯標記（單測或分測模式顯示） -->
+        <text id="d-mid-status" x="470" y="54" text-anchor="middle" fill="#64748b" font-size="20" font-weight="900">未串聯</text>
+
+        <!-- 電池Ⅰ 群組 -->
+        <g id="d-cell1-group">
+          <rect id="d-box1" x="14" y="112" width="414" height="190" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="8 4"/>
+          <text id="d-box1-lbl" x="221" y="288" text-anchor="middle" fill="#1d4ed8" font-size="22" font-weight="900">電池Ⅰ：單獨測量 (+1.56V)</text>
+
+          <!-- 燒杯 A：Zn 陽極氧化 -->
+          <rect x="24" y="138" width="170" height="118" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="3.5"/>
+          <rect x="32" y="100" width="36" height="100" rx="4" fill="#64748b"/>
+          <text x="50" y="160" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Zn</text>
+          <text id="d-a-role" x="109" y="244" text-anchor="middle" fill="#b91c1c" font-size="21" font-weight="900">陽極(−)</text>
+
+          <!-- 燒杯 B：Ag 陰極還原 -->
+          <rect x="248" y="138" width="170" height="118" rx="8" fill="#e0f2fe" stroke="#334155" stroke-width="3.5"/>
+          <rect x="374" y="100" width="36" height="100" rx="4" fill="#94a3b8"/>
+          <text x="392" y="160" text-anchor="middle" fill="#0f172a" font-size="22" font-weight="900">Ag</text>
+          <text id="d-b-role" x="333" y="244" text-anchor="middle" fill="#0369a1" font-size="21" font-weight="900">陰極(+)</text>
+
+          <g id="d-ions-c1">
+            <g class="anim-ion-out-rs">
+              <text x="108" y="206" text-anchor="middle" class="ion-txt" font-size="20">→ Zn²⁺</text>
+            </g>
+            <g class="anim-ion-in-ls">
+              <text x="332" y="206" text-anchor="middle" class="ion-txt" font-size="20">Ag⁺ →</text>
+            </g>
+          </g>
+
+          <path d="M 180 198 L 180 126 L 262 126 L 262 198" fill="none" stroke="#64748b" stroke-width="24" stroke-linecap="round"/>
+          <path d="M 180 198 L 180 126 L 262 126 L 262 198" fill="none" stroke="#fef08a" stroke-width="17" stroke-linecap="round"/>
+          <text x="221" y="133" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900">鹽橋</text>
         </g>
-        <text id="d-d-role" x="831" y="244" text-anchor="middle" fill="#0369a1" font-size="21" font-weight="900">陰極(+)</text>
-        <path d="M 678 198 L 678 126 L 760 126 L 760 198" fill="none" stroke="#64748b" stroke-width="24" stroke-linecap="round"/>
-        <path d="M 678 198 L 678 126 L 760 126 L 760 198" fill="none" stroke="#fef08a" stroke-width="17" stroke-linecap="round"/>
-        <text x="719" y="133" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900">鹽橋</text>
+
+        <!-- 電池Ⅱ 群組 -->
+        <g id="d-cell2-group">
+          <rect id="d-box2" x="512" y="112" width="414" height="190" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="3.5" stroke-dasharray="8 4"/>
+          <text id="d-box2-lbl" x="719" y="288" text-anchor="middle" fill="#0f766e" font-size="22" font-weight="900">電池Ⅱ：單獨測量 (+0.59V)</text>
+
+          <!-- 燒杯 C：Ni（逆接時換 Cu） -->
+          <rect id="d-c-liq" x="522" y="138" width="170" height="118" rx="8" fill="#dcfce7" stroke="#334155" stroke-width="3.5"/>
+          <rect id="d-c-plate" x="530" y="100" width="36" height="100" rx="4" fill="#f59e0b"/>
+          <text id="d-c-sym" x="548" y="160" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Ni</text>
+          <text id="d-c-role" x="607" y="244" text-anchor="middle" fill="#b91c1c" font-size="21" font-weight="900">陽極(−)</text>
+
+          <!-- 燒杯 D：Cu（逆接時換 Ni） -->
+          <rect id="d-d-liq" x="746" y="138" width="170" height="118" rx="8" fill="#bae6fd" stroke="#334155" stroke-width="3.5"/>
+          <rect id="d-d-plate" x="872" y="100" width="36" height="100" rx="4" fill="#b45309"/>
+          <text id="d-d-sym" x="890" y="160" text-anchor="middle" fill="#fff" font-size="22" font-weight="900">Cu</text>
+          <text id="d-d-role" x="831" y="244" text-anchor="middle" fill="#0369a1" font-size="21" font-weight="900">陰極(+)</text>
+
+          <g id="d-ions-c2">
+            <g class="anim-ion-out-rs">
+              <text id="d-ion-c-txt" x="606" y="206" text-anchor="middle" class="ion-txt" font-size="20">→ Ni²⁺</text>
+            </g>
+            <g class="anim-ion-in-ls">
+              <text id="d-ion-d-txt" x="830" y="206" text-anchor="middle" class="ion-txt" font-size="20">Cu²⁺ →</text>
+            </g>
+          </g>
+
+          <path d="M 678 198 L 678 126 L 760 126 L 760 198" fill="none" stroke="#64748b" stroke-width="24" stroke-linecap="round"/>
+          <path d="M 678 198 L 678 126 L 760 126 L 760 198" fill="none" stroke="#fef08a" stroke-width="17" stroke-linecap="round"/>
+          <text x="719" y="133" text-anchor="middle" fill="#78350f" font-size="17" font-weight="900">鹽橋</text>
+        </g>
       </svg>
     </div>
     <div class="sim-readout">
-      <span id="dual-formula">ΔE° = 1.56 + 0.59 = <strong style="color:#4ade80;">2.15 V</strong></span>
-      <span id="dual-c2-rxn" style="color:#fde68a;">電池Ⅱ：Ni → Ni²⁺ + 2e⁻；Cu²⁺ + 2e⁻ → Cu</span>
+      <span id="dual-formula">連接前：<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span>(Zn|Ag⁺) = <strong style="color:#4ade80;">1.56 V</strong> ｜ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span>(Ni|Cu²⁺) = <strong style="color:#4ade80;">0.59 V</strong></span>
+      <span id="dual-c2-rxn" style="color:#fde68a;">兩單電池獨立測量：Zn→Ag (+1.56V)、Ni→Cu (+0.59V)</span>
     </div>
   </div>
 </section>
 
-<!-- 拆頁：6 組合速解 vs p.19 例題 -->
 <section class="slide" data-sid="l3-combos" data-title="四半電池 6 組合與 3 種電壓" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
     <h2><span class="section-pill">2-3 三</span> 四個半電池（A &lt; B &lt; C &lt; D）：6 種組合、3 種電壓</h2>
@@ -1921,34 +2042,39 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
 
 <section class="slide" data-sid="l3-ex19a" data-title="講義例題：p.19 雙電池 (1)(2)" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
-    <h2><span class="section-pill">講義例題 上</span> p.19 雙電池串聯：(1)方向與 (2)反應</h2>
+    <h2><span class="section-pill">講義例題 上</span> p.19 雙電池串聯：(1) 方向與 (2) 實際半反應</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.19</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-warn">
-    <p style="font-size:0.86rem;margin-bottom:8px;">E°<sub>ox</sub>：Mg(+2.37)、Zn(+0.76)、Ni(+0.25)、Cu(−0.34)。B(Zn) 接 C(Cu)：</p>
-    <ul class="bullet-list">
-      <li>電池Ⅰ (Mg−Zn) = <strong>1.61 V</strong>；電池Ⅱ (Ni−Cu) = <strong>0.59 V</strong></li>
-      <li>(1) Zn(陰) 接 Cu(陰) ⇒ <span class="blank">逆向串聯</span>，電子呈 <span class="blank">順時針</span></li>
-      <li>(2) 電池Ⅱ轉電解池 ⇒ C：<span class="blank">Cu→Cu²⁺+2e⁻</span>；D：<span class="blank">Ni²⁺+2e⁻→Ni</span></li>
-    </ul>
+    <p style="font-size:0.78rem;margin-bottom:6px;"><strong>已知 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>：</strong>A(Mg|Mg²⁺) +2.37V｜B(Zn|Zn²⁺) +0.76V｜C(Cu|Cu²⁺) −0.34V｜D(Ni|Ni²⁺) +0.25V；圖中 B(Zn) 接 C(Cu)：</p>
+    <div class="sol-steps">
+      <div><strong>① 先算連接前各電池：</strong></div>
+      <div>　• 電池Ⅰ(A–B)：<code>Mg</code> 陽(−)、<code>Zn</code> 陰(+)，<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span>(Mg|Zn²⁺) = 2.37 − 0.76 = 1.61 V</div>
+      <div>　• 電池Ⅱ(C–D)：<code>Ni</code> 陽(−)、<code>Cu</code> 陰(+)，<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span>(Ni|Cu²⁺) = 0.25 − (−0.34) = 0.59 V</div>
+      <div><strong>② (1) 電子流向：</strong>B(Zn 陰) 接 C(Cu 陰) 屬 <span class="blank">逆向串聯</span>；因 <code>1.61V ＞ 0.59V</code> 由電池Ⅰ主導，電子自 A(Mg) 流出經上方至 D(Ni) ⇒ <span class="blank">順時針</span></div>
+      <div><strong>③ (2) 各極半反應：</strong>A：<code>Mg→Mg²⁺+2e⁻</code>；B：<code>Zn²⁺+2e⁻→Zn</code>；電池Ⅱ被迫變電解池 ⇒ C(陽)：<span class="blank">Cu→Cu²⁺+2e⁻</span>；D(陰)：<span class="blank">Ni²⁺+2e⁻→Ni</span></div>
+    </div>
   </div>
 </section>
 
 <section class="slide" data-sid="l3-ex19b" data-title="講義例題：p.19 雙電池 (3)(4)" data-lesson="lesson3" data-group="第 3 節｜2-3 能斯特與雙電池">
   <div class="slide-header">
-    <h2><span class="section-pill">講義例題 下</span> p.19 雙電池串聯：(3)總壓與 (4)最高壓</h2>
+    <h2><span class="section-pill">講義例題 下</span> p.19 雙電池串聯：(3) 總壓與 (4) 最高壓</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.19</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-blue">
-    <ul class="bullet-list">
-      <li>(3) 此逆向串聯總電壓 ＝ 1.61 − 0.59 ＝ <span class="blank">1.02 V</span></li>
-      <li>(4) 四個半電池可組出之最高電壓：<br>
-        (Mg−Cu) 2.71V 與 (Zn−Ni) 0.51V 順接 ＝ <span class="blank">3.22 V</span></li>
-    </ul>
+    <div class="sol-steps">
+      <div><strong>(3) 雙電池總電壓：</strong></div>
+      <div>　• 逆向串聯為兩電池電壓相減（弱電池轉電解池同值異號）：</div>
+      <div>　• <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span> − <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span> = 1.61 − 0.59 = <span class="blank">1.02 V</span></div>
+      <div style="margin-top:4px;"><strong>(4) 如何連接得最高電壓？電壓多少？名稱為何？</strong></div>
+      <div>　• 依 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span> 排序：<code>Mg²⁺|Mg (−2.37) ＜ Zn²⁺|Zn (−0.76) ＜ Ni²⁺|Ni (−0.25) ＜ Cu²⁺|Cu (+0.34)</code></div>
+      <div>　• 採 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Mg|Cu²⁺) = 2.71V 與 <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(Zn|Ni²⁺) = 0.51V（或 Mg|Ni²⁺ 與 Zn|Cu²⁺）異極相接：</div>
+      <div>　• <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,max</span></span></span> = 2.71 + 0.51 = <span class="blank">3.22 V</span>，此接法稱為 <span class="blank">順向串聯</span>！</div>
+    </div>
   </div>
 </section>
 
-<!-- ==================== 第 4 節：2-4 電解、法拉第與電鍍防鏽 ==================== -->
 <section class="slide slide-cover" data-sid="l4-cover" data-title="2-4 封面：電解、法拉第與電鍍" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <span class="cover-tag">第 4 節（共 5 節）｜講義 2-4</span>
   <h1>電解、工業應用、法拉第定律與電鍍防鏽</h1>
@@ -1960,7 +2086,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 拆頁：陽極法則 + 陰極法則 -->
 <section class="slide" data-sid="l4-anode" data-title="電解陽極(＋) 黃金法則" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">2-4 陽極</span> 陽極(＋，接電源正極)：先看電極，再看陰離子！</h2>
@@ -1993,7 +2118,27 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 電解 U 形管特大模擬器 -->
+<section class="slide" data-sid="l4-ex1a" data-title="講義例題：2-4 範例 1 (MnI₂)" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-4 範例 1：石墨電解 MnI₂(aq)</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.26</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">範例 1</span><strong>以石墨棒為電極電解 MnI₂(aq)，可能產物為何？</strong></div>
+    <p style="font-size:0.82rem;line-height:1.45;"><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>：(Mn²⁺|Mn) −1.18V｜(H₂O|H₂) −0.83V｜(I₂|I⁻) +0.53V｜(O₂|H₂O) +1.23V<br>(A) Mn, I₂　(B) Mn, O₂　(C) H₂, I₂　(D) H₂, O₂　(E) Mn, H₂</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 陰極(−) 還原競爭（比 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span> 高者優先）：</strong></div>
+        <div>　• <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H₂O|H₂) = −0.83 V ＞ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Mn²⁺|Mn) = −1.18 V ⇒ 陰極由水還原產 <strong>H₂</strong>。</div>
+        <div><strong>② 陽極(+) 氧化競爭（逆寫為氧化，比 <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span> 高者優先）：</strong></div>
+        <div>　• <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(I⁻|I₂) = −0.53 V ＞ <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(H₂O|O₂) = −1.23 V ⇒ 陽極由 I⁻ 氧化產 <strong>I₂</strong>。</div>
+        <div class="sol-ans">✅ 兩極主要產物為 H₂ 與 I₂ ⇒ 正解選 <span style="color:var(--danger);">(C)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l4-elec-sim" data-title="互動：水溶液電解實驗室" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">互動實驗室</span> 電解產物即時模擬（含紫甘藍汁陰陽海！）</h2>
@@ -2070,35 +2215,24 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 拆頁：2-4 例題全改為「一題一頁」（30px 滿版清晰！） -->
-<section class="slide" data-sid="l4-ex1a" data-title="講義例題：2-4 範例 1 (MnI₂)" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-4 範例 1：石墨電解 MnI₂(aq)</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.26</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">範例 1</span><strong>石墨棒電解 MnI₂(aq)，陰極與陽極主要產物為？</strong></div>
-    <p style="font-size:0.88rem;line-height:1.48;">E°<sub>red</sub>：Mn²⁺(−1.18)、H₂O(−0.83)、I₂(+0.53)、O₂(+1.23)<br>(A) Mn、I₂　　(B) Mn、O₂　　(C) H₂、I₂　　(D) H₂、O₂</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      陰極：H₂O &gt; Mn²⁺ ⇒ <strong>H₂</strong>；陽極：I⁻ &gt; H₂O ⇒ <strong>I₂</strong> ⇒ 正解選 <strong style="color:var(--danger);">(C)</strong>！
-    </div>
-  </div>
-</section>
-
 <section class="slide" data-sid="l4-ex1b" data-title="講義例題：p.28 視同電解水" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">講義例題</span> p.28 例：Na₂SO₄、NaOH、H₂SO₄ 視同電解水</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.28</span></div>
   </div>
   <div class="example-card">
-    <div><span class="example-badge">p.28 例</span><strong>三種溶液用惰性電極電解，半反應與濃度變化？</strong></div>
+    <div><span class="example-badge">p.28 例</span><strong>以惰性電極電解 (1) Na₂SO₄(aq)、(2) NaOH(aq)、(3) H₂SO₄(aq)，寫出陰陽極半反應與濃度變化</strong></div>
     <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box" style="font-size:0.86rem;">
-      • <strong>Na₂SO₄(中性)</strong>：陽 <code>2H₂O→O₂+4H⁺+4e⁻</code>；陰 <code>2H₂O+2e⁻→H₂+2OH⁻</code><br>
-      • <strong>NaOH(鹼性)</strong>：陽 <code>4OH⁻→O₂+2H₂O+4e⁻</code>；陰 <code>2H₂O+2e⁻→H₂+2OH⁻</code><br>
-      • <strong>H₂SO₄(酸性)</strong>：陽 <code>2H₂O→O₂+4H⁺+4e⁻</code>；陰 <code>2H⁺+2e⁻→H₂</code><br>
-      ⇒ 三者產物均為 <strong>H₂＋O₂</strong>（視同電解水），溶劑水減少 ⇒ 溶質濃度<strong>變大</strong>！
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>(1) Na₂SO₄(aq)（中性）：</strong>Na⁺ 不還原、SO₄²⁻ 不氧化 ⇒ 兩極皆水反應</div>
+        <div>　陽：<code>2H₂O → O₂ + 4H⁺ + 4e⁻</code>；陰：<code>2H₂O + 2e⁻ → H₂ + 2OH⁻</code>（pH 不變）</div>
+        <div><strong>(2) NaOH(aq)（鹼性）：</strong>陽極由 OH⁻ 氧化、陰極由水還原</div>
+        <div>　陽：<code>4OH⁻ → O₂ + 2H₂O + 4e⁻</code>；陰：<code>2H₂O + 2e⁻ → H₂ + 2OH⁻</code>（pH 升高）</div>
+        <div><strong>(3) H₂SO₄(aq)（酸性）：</strong>陽極由水氧化、陰極由 H⁺ 還原</div>
+        <div>　陽：<code>2H₂O → O₂ + 4H⁺ + 4e⁻</code>；陰：<code>2H⁺ + 2e⁻ → H₂</code>（pH 降低）</div>
+        <div class="sol-ans">✅ 三者淨反應皆為 <code>2H₂O → 2H₂↑ + O₂↑</code>，溶質不變、水減少 ⇒ 溶液濃度皆<strong>變大</strong>！</div>
+      </div>
     </div>
   </div>
 </section>
@@ -2109,29 +2243,22 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="slide-header-right"><span class="page-ref">講義 p.29</span></div>
   </div>
   <div class="example-card">
-    <div><span class="example-badge">p.29 例 4</span><strong>下列濃水溶液以惰性電極電解，哪些正確？（多選）</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">(A) AgNO₃ 陽極產 O₂、陰極析 Ag　(B) KF 陽極產 F₂<br>(C) NaCl 陽極產 Cl₂、陰極產 H₂　(D) Na₂SO₄ 陽極產 H₂<br>(E) NaOH 陰極半反應為 2H⁺ + 2e⁻ → H₂</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box"><strong>答案：<span style="color:var(--danger);">(A)(C)</span></strong>｜F⁻ 不氧化、陽極必氧化、NaOH 陰極由水還原！</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l4-ex2b" data-title="講義例題：p.31 鹼氯裝置例 2" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> p.31 例 2：鹼氯工業電解槽判斷</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.31</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">p.31 例 2</span><strong>飽和食鹽水鹼氯槽：左甲極產氣體 A、右乙極產 Cl₂</strong></div>
-    <p>請判斷：(1) 甲極極性與接電源哪一端？　(2) 甲極區酸鹼性？　(3) 氣體 A？</p>
+    <div><span class="example-badge">p.29 例 4</span><strong>下列指定濃水溶液以惰性電極電解，兩極半反應哪些正確？（多選）</strong></div>
+    <p style="font-size:0.82rem;line-height:1.45;">(A) AgNO₃：陽 <code>H₂O→½O₂+2H⁺+2e⁻</code>，陰 <code>Ag⁺+e⁻→Ag</code><br>(B) KF：陽 <code>2F⁻→F₂+2e⁻</code>，陰 <code>2H₂O+2e⁻→H₂+2OH⁻</code><br>(C) NaCl：陽 <code>2Cl⁻→Cl₂+2e⁻</code>，陰 <code>2H₂O+2e⁻→H₂+2OH⁻</code><br>(D) Na₂SO₄：陽 <code>2H⁺+2e⁻→H₂</code>，陰 <code>2H₂O+2e⁻→H₂+2OH⁻</code><br>(E) NaOH：陽 <code>2OH⁻→H₂O+½O₂+2e⁻</code>，陰 <code>2H⁺+2e⁻→H₂</code></p>
     <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
     <div class="solution-box">
-      乙產 Cl₂ 為陽極 ⇒ 甲為<strong>陰極（接電源負極）</strong>、附近產 OH⁻ 呈<strong>鹼性</strong>、氣體 A = <strong>H₂</strong>！
+      <div class="sol-steps">
+        <div>• <strong>(A) ✓</strong>：NO₃⁻ 不氧化 ⇒ 陽極水氧化產 O₂；Ag⁺ 還原電位高於水 ⇒ 陰極析 Ag。</div>
+        <div>• <strong>(B) ✗</strong>：F⁻ 氧化電位極低絕不氧化，陽極應為水氧化產 O₂。</div>
+        <div>• <strong>(C) ✓</strong>：濃 Cl⁻ 優先氧化產 Cl₂；Na⁺ 不還原，陰極水還原產 H₂ 與 OH⁻。</div>
+        <div>• <strong>(D) ✗</strong>：陽極必發生氧化（失電子），應為 <code>2H₂O → O₂ + 4H⁺ + 4e⁻</code>。</div>
+        <div>• <strong>(E) ✗</strong>：NaOH 為鹼性溶液（[H⁺] 極微），陰極應寫 <code>2H₂O + 2e⁻ → H₂ + 2OH⁻</code>。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(A)(C)</span></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- 工業應用拆兩頁＋全新特大 SVG 圖解！ -->
 <section class="slide" data-sid="l4-chloralkali" data-title="工業應用 1：鹼氯工業離子交換膜" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">2-4 四.1</span> 鹼氯工業：陽離子交換膜法</h2>
@@ -2208,7 +2335,25 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 法拉第定律拆兩頁（32px 不捲動） -->
+<section class="slide" data-sid="l4-ex2b" data-title="講義例題：p.31 鹼氯裝置例 2" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> p.31 例 2：鹼氯工業電解槽判斷</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.31</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">p.31 例 2</span><strong>飽和 NaCl(aq) 鹼氯槽：左甲極側排出氣體 A、右乙極側排出氯氣</strong></div>
+    <p style="font-size:0.86rem;">(1) 甲為陰極或陽極？　(2) 甲極附近呈酸性或鹼性？　(3) 氣體 A 化學式？　(4) 甲極接電源正極或負極？</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 由右乙極產氯氣定極性：</strong><code>2Cl⁻ → Cl₂↑ + 2e⁻</code> 為氧化反應 ⇒ 乙為<strong>陽極(+)</strong>，故左甲極為<strong>陰極(−)</strong>。</div>
+        <div><strong>② 寫出甲極（陰極）半反應：</strong>Na⁺ 不還原，由水還原：<code>2H₂O + 2e⁻ → H₂↑ + 2OH⁻</code>。</div>
+        <div><strong>③ 對應四題作答：</strong>(1) <strong>陰極</strong>；(2) 因生成 OH⁻ 呈<strong>鹼性</strong>；(3) 左側排出之氣體 A 為 <strong>H₂</strong>；(4) 電解池陰極接直流電源<strong>負極(−)</strong>。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l4-faraday1" data-title="法拉第電解定律公式" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">2-4 五</span> 法拉第電解定律：核心公式</h2>
@@ -2238,18 +2383,43 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
+<section class="slide" data-sid="l4-ex3" data-title="講義例題：2-4 例 3 稀硫酸" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-4 例 3：電解稀硫酸（多選）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.32</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 3</span><strong>電解稀硫酸：陰極 <code>2H⁺+2e⁻→H₂</code>、陽極 <code>2H₂O→O₂+4H⁺+4e⁻</code>（多選）</strong></div>
+    <p style="font-size:0.84rem;line-height:1.46;">(A) 全反應 <code>2H⁺+2H₂O→2H₂+O₂+2e⁻</code>　(B) 全反應 <code>2H₂O→2H₂(g)+O₂(g)</code><br>(C) 1 F 可產生 2 mol H₂ 和 1 mol O₂　(D) 2 F 可產生 1 mol H₂ 和 0.5 mol O₂<br>(E) 1 F 所產生之混合氣體在 STP 下為 33.6 L</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 合併兩極（陰極 ×2 + 陽極 ×1 消去 4e⁻ 與 4H⁺）：</strong></div>
+        <div>　全反應 <code>2H₂O → 2H₂(g) + O₂(g)</code>（轉移 4 F 電量）⇒ <strong>(A) ✗（未消電子）、(B) ✓</strong>。</div>
+        <div><strong>② 計算 1 F 與 2 F 產氣量（每 4 F 產 2 mol H₂ + 1 mol O₂）：</strong></div>
+        <div>　• 通 <strong>1 F</strong>：產 <code>0.5 mol H₂ + 0.25 mol O₂ = 0.75 mol</code>，STP 體積 <code>= 0.75 × 22.4 = 16.8 L</code> ⇒ <strong>(C) ✗、(E) ✗</strong>。</div>
+        <div>　• 通 <strong>2 F</strong>：產 <code>1.0 mol H₂ + 0.5 mol O₂</code>（STP 下為 33.6 L）⇒ <strong>(D) ✓</strong>。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(B)(D)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l4-ex4-far" data-title="講義例題：p.32 例 4 (pH=12 計時)" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">講義例題</span> 2-4 p.32 例 4：使 pH = 12 所需通電時間</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.32</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-warn">
-    <h3>50 mL NaCl(aq)、0.50 A 電解，使溶液達 pH = 12 需幾秒？</h3>
-    <ul class="bullet-list">
-      <li>pH = 12 ⇒ [OH⁻] = 0.01 M</li>
-      <li>n(OH⁻) = 0.01 × 0.05 = <strong>5 × 10⁻⁴ mol = n(e⁻)</strong></li>
-      <li>t = (5 × 10⁻⁴ × 96500) / 0.50 = <span class="blank">96.5 秒 (選 C)</span></li>
-    </ul>
+    <h3>電解 50 mL 飽和 NaCl(aq)，電流 0.50 A，欲使溶液達 pH = 12 需時若干？</h3>
+    <p style="font-size:0.84rem;margin-bottom:6px;">(A) 558　(B) 75　(C) 96　(D) 112　(E) 130 秒</p>
+    <div class="sol-steps">
+      <div><strong>① 陰極半反應：</strong><code>2H₂O + 2e⁻ → H₂↑ + 2OH⁻</code> ⇒ 每通 1 mol e⁻ 生成 1 mol OH⁻。</div>
+      <div><strong>② 由 pH = 12 求 n(OH⁻)：</strong><code>pOH = 14 − 12 = 2</code> ⇒ <code>[OH⁻] = 10⁻² M</code></div>
+      <div>　<code>n(OH⁻) = 0.01 mol/L × 0.050 L = 5 × 10⁻⁴ mol = n(e⁻)</code></div>
+      <div><strong>③ 求電量 Q 與時間 t：</strong><code>Q = 5 × 10⁻⁴ × 96500 = 48.25 C</code></div>
+      <div>　<code>t = Q / I = 48.25 / 0.50 =</code> <span class="blank">96.5 秒 ≈ 96 秒 (選 C)</span></div>
+    </div>
   </div>
 </section>
 
@@ -2259,16 +2429,81 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="slide-header-right"><span class="page-ref">講義 p.32</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-blue">
-    <h3>熔融電解：析出 1 g Al 需 n F，則析出 1 g Mg 需多少 F？</h3>
-    <ul class="bullet-list">
-      <li>Al (27, +3)：(1 / 27) × 3 = <strong>1 / 9 F</strong></li>
-      <li>Mg (24, +2)：(1 / 24) × 2 = <strong>1 / 12 F</strong></li>
-      <li>比值 = (1 / 12) ÷ (1 / 9) ⇒ 需 <span class="blank">3n / 4 F (選 A)</span></li>
-    </ul>
+    <h3>熔融電解 Al₂O₃(l) 析出 1 g Al 需 n F，則電解熔融 MgCl₂(l) 析出 1 g Mg 需幾 F？</h3>
+    <p style="font-size:0.84rem;margin-bottom:6px;">(Al = 27, Mg = 24)　(A) 3n/4　(B) 4n/9　(C) 8n/9　(D) n/2　(E) 2n/3 F</p>
+    <div class="sol-steps">
+      <div><strong>① 陰極半反應：</strong><code>Al³⁺ + 3e⁻ → Al</code>（1 mol 需 3 F）；<code>Mg²⁺ + 2e⁻ → Mg</code>（1 mol 需 2 F）。</div>
+      <div><strong>② 計算析出 1 g 所需電量：</strong></div>
+      <div>　• 1 g Al：<code>n(e⁻)₁ = (1 / 27) × 3 = 1 / 9 F = n</code></div>
+      <div>　• 1 g Mg：<code>n(e⁻)₂ = (1 / 24) × 2 = 1 / 12 F</code></div>
+      <div><strong>③ 求比值：</strong><code>n(e⁻)₂ / n(e⁻)₁ = (1 / 12) ÷ (1 / 9) = 9 / 12 = 3 / 4</code> ⇒ 需 <span class="blank">3n / 4 F (選 A)</span></div>
+    </div>
   </div>
 </section>
 
-<!-- 法拉第計算器（零硬編碼＋逐步推導） -->
+<section class="slide" data-sid="l4-ex6" data-title="講義例題：2-4 例 6 鉛蓄電解銅" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-4 例 6：鉛蓄電池電解 CuSO₄（多選）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.33</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 6</span><strong>以鉛蓄電池電解 CuSO₄(aq)，一極析出 0.635 g Cu、另一極放氣（Cu = 63.5，多選）</strong></div>
+    <p style="font-size:0.84rem;line-height:1.46;">(A) 該氣體為氧，STP 下 22.4 mL　(B) 該氣體為氧，STP 下 112 mL<br>(C) 由鉛蓄電池取出電量 1930 C　(D) 由鉛蓄電池取出電量 0.01 F<br>(E) 鉛蓄電池中消耗硫酸 0.01 mol</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 求通過電量：</strong>陰極 <code>Cu²⁺ + 2e⁻ → Cu</code>；<code>n(Cu) = 0.635 / 63.5 = 0.01 mol</code></div>
+        <div>　⇒ <code>n(e⁻) = 0.01 × 2 = 0.02 F</code>；<code>Q = 0.02 × 96500 = 1930 C</code> ⇒ <strong>(C) ✓、(D) ✗</strong>。</div>
+        <div><strong>② 求陽極氣體：</strong>陽極 <code>2H₂O → O₂↑ + 4H⁺ + 4e⁻</code>；<code>n(O₂) = 0.02 / 4 = 0.005 mol</code></div>
+        <div>　⇒ STP 體積 <code>V = 0.005 × 22400 = 112 mL</code> ⇒ <strong>(A) ✗、(B) ✓</strong>。</div>
+        <div><strong>③ 鉛蓄電池耗硫酸：</strong><code>Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</code>（2 F 耗 2 mol）⇒ 0.02 F 耗 <strong>0.02 mol</strong> ⇒ <strong>(E) ✗</strong>。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(B)(C)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sid="l4-ex7" data-title="講義例題：2-4 例 7 電解 KI" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-4 例 7：碳棒電解 1 M KI(aq)</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.33</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 7</span><strong>1 M KI(aq) 置於 U 型管中以碳棒電解（100 mL 電解得 STP 氣體 22.4 mL）</strong></div>
+    <p style="font-size:0.82rem;line-height:1.45;">(1) 寫出兩極半反應　(2) 陰極加 FeCl₃(aq) 現象與反應式　(3) 接鉛蓄電池 Pb 極端溶液顏色<br>(4) 需耗電量若干？　(5) 反應後溶液 25℃ 之 pH 值？</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>(1) 半反應：</strong>陽極 <code>2I⁻ → I₂ + 2e⁻</code>（<code>I₂+I⁻⇌I₃⁻</code> 棕色）；陰極 <code>2H₂O + 2e⁻ → H₂↑ + 2OH⁻</code>。</div>
+        <div><strong>(2) 陰極加 FeCl₃：</strong>陰極含 OH⁻，生成<strong>紅褐色沉澱</strong>：<code>Fe³⁺ + 3OH⁻ → Fe(OH)₃(s)↓</code>。</div>
+        <div><strong>(3) 接 Pb 極端：</strong>Pb 為鉛蓄電池負極 ⇒ 所接電極為陰極（產 H₂、OH⁻），溶液呈<strong>無色</strong>。</div>
+        <div><strong>(4) 電量：</strong><code>n(H₂) = 22.4 / 22400 = 10⁻³ mol</code> ⇒ <code>n(e⁻) = 2 × 10⁻³ F</code> ⇒ <code>Q = 0.002 × 96500 =</code> <strong>193 C</strong>。</div>
+        <div><strong>(5) pH 值：</strong><code>n(OH⁻) = n(e⁻) = 2 × 10⁻³ mol</code> ⇒ <code>[OH⁻] = 0.002 / 0.1 = 2 × 10⁻² M</code> ⇒ <code>pOH = 1.70</code> ⇒ <strong style="color:var(--danger);">pH = 12.3</strong>。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sid="l4-ex8" data-title="講義例題：2-4 例 8 同重量時間比" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-4 例 8：同電流析出同重所需時間比</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.33</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 8</span><strong>同電流分別電解 Cu²⁺(甲)、Ag⁺(乙)、Ni²⁺(丙) 水溶液，陰極析出同重量金屬所需時間大小</strong></div>
+    <p style="font-size:0.86rem;">(Cu = 63.5, Ag = 108, Ni = 59)　(A) 乙＞甲＞丙　(B) 甲＞丙＞乙　(C) 乙＞丙＞甲　(D) 丙＞甲＞乙</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 推導時間關係式：</strong>析出質量 W g 金屬（原子量 A、價數 a）所需電量 <code>Q = I·t = (W / A) × a × 96500</code></div>
+        <div>　⇒ 同質量 W、同電流 I 時，<strong><code>t ∝ a / A</code>（價數 ÷ 原子量）</strong>。</div>
+        <div><strong>② 逐一計算 (a / A)：</strong>甲(Cu²⁺) <code>= 2 / 63.5 ≈ 0.0315</code>；乙(Ag⁺) <code>= 1 / 108 ≈ 0.0093</code>；丙(Ni²⁺) <code>= 2 / 59 ≈ 0.0339</code>。</div>
+        <div class="sol-ans">✅ 比較大小：<code>0.0339 ＞ 0.0315 ＞ 0.0093</code> ⇒ 時間 <span style="color:var(--danger);">(D) 丙＞甲＞乙</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l4-far-sim" data-title="互動：法拉第逐步計算器" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">互動計算室</span> 法拉第定量逐步推導計算器</h2>
@@ -2312,62 +2547,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 2-4 例 3、6、7、8 全部改為一題一頁（30px 滿版） -->
-<section class="slide" data-sid="l4-ex3" data-title="講義例題：2-4 例 3 稀硫酸" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-4 例 3：電解稀硫酸（多選）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.32</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 3</span><strong>以鉑電極電解稀硫酸水溶液，哪些正確？（多選）</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">(A) 通 1 F 總產氣 33.6 L　　(B) 通 2 F 產 1 mol H₂ + 0.5 mol O₂<br>(C) 電解後溶液 pH 升高　　(D) 通 2 F 總氣體積 33.6 L (STP)</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box"><strong>答案：<span style="color:var(--danger);">(B)(D)</span></strong>｜2F 產 1mol H₂ + 0.5mol O₂ (33.6L)；1F 僅 16.8L；水減少使 H₂SO₄ 變濃、pH 降！</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l4-ex6" data-title="講義例題：2-4 例 6 鉛蓄電解銅" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-4 例 6：鉛蓄電池電解 CuSO₄（多選）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.33</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 6</span><strong>以鉛蓄電池電解 CuSO₄(aq)，陰極析出 0.635 g Cu（多選）</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">(A) 通過電量 965 C　　(B) 通過電量 1930 C<br>(C) 陽極產 O₂ 112 mL (STP)　　(D) 電池耗硫酸 0.01 mol</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box"><strong>答案：<span style="color:var(--danger);">(B)(C)</span></strong>｜0.01mol Cu ⇒ <strong>0.02 F = 1930 C</strong>；O₂ = 0.005mol = <strong>112 mL</strong>；耗硫酸 0.02 mol。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l4-ex7" data-title="講義例題：2-4 例 7 電解 KI" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-4 例 7：電解 100 mL KI(aq)</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.33</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 7</span><strong>100 mL KI(aq) 電解得 STP 下 H₂ 22.4 mL</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">求：(1) 通過電量 (C)？　(2) 反應後溶液 pH？　(3) 陰極區滴入 FeCl₃(aq) 現象？</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">
-      H₂ = 0.001 mol ⇒ <strong>0.002 F = 193 C</strong>；[OH⁻] = 0.02 M ⇒ <strong>pH = 12.3</strong>；陰極加 FeCl₃ 產紅褐 Fe(OH)₃↓。
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l4-ex8" data-title="講義例題：2-4 例 8 同重量時間比" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-4 例 8：同電流析出同重所需時間比</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.33</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 8</span><strong>同電流分別電解 Cu²⁺(甲)、Ag⁺(乙)、Ni²⁺(丙) 析出相同質量</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">比較所需時間大小（Cu=63.5, Ag=108, Ni=59）：<br>(A) 甲＞乙＞丙　(B) 乙＞甲＞丙　(C) 丙＞乙＞甲　(D) 丙＞甲＞乙</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">比「價數 / 原子量」：Ni(2/59) &gt; Cu(2/63.5) &gt; Ag(1/108) ⇒ <strong style="color:var(--danger);">(D) 丙＞甲＞乙</strong>！</div>
-  </div>
-</section>
-
-<!-- 電鍍與銀鏡拆兩頁（範例 3 校正為 B！） -->
 <section class="slide" data-sid="l4-plate1" data-title="電鍍三要素與陽極材質" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">2-4 六</span> 電鍍三要素：可溶性陽極 vs. 惰性陽極</h2>
@@ -2401,21 +2580,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<section class="slide" data-sid="l4-plate-ex3" data-title="講義例題：範例 3 銅環鍍鎳" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> p.36 範例 3：銅環鍍鎳</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.36</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
-  </div>
-  <div class="card card-warn">
-    <h3>✏️ 欲在銅環表面鍍上一層鎳</h3>
-    <ul class="bullet-list">
-      <li>陽極(＋)＝<span class="blank">鎳棒</span>；陰極(－)＝<span class="blank">銅環</span></li>
-      <li>電解液＝<span class="blank">Ni²⁺(aq)（如 NiSO₄）</span> ⇒ 正解選 <strong>(B)</strong>！</li>
-    </ul>
-  </div>
-</section>
-
-<!-- 鍍鋅鋼板 vs 鍍錫鋼板（馬口鐵）特大模擬器 -->
 <section class="slide" data-sid="l4-rust" data-title="互動：鍍鋅鋼板 vs 馬口鐵防鏽" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
   <div class="slide-header">
     <h2><span class="section-pill">2-4 七</span> 防鏽對決：鍍鋅鋼板 vs. 鍍錫鋼板（馬口鐵）</h2>
@@ -2430,7 +2594,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <div class="svg-frame">
       <svg id="rust-svg" viewBox="0 0 680 275">
         <rect x="24" y="146" width="632" height="102" rx="8" fill="#64748b" stroke="#1e293b" stroke-width="4"/>
-        <text x="340" y="208" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">底層鐵板 Fe (E°red = −0.44 V)</text>
+        <text x="340" y="208" text-anchor="middle" fill="#fff" font-size="28" font-weight="900">底層鐵板 Fe (E°<tspan dy="5" font-size="18">red</tspan><tspan dy="-5">(Fe²⁺|Fe) = −0.44 V)</tspan></text>
         <rect id="coat-l" x="24" y="100" width="286" height="46" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
         <rect id="coat-r" x="370" y="100" width="286" height="46" fill="#cbd5e1" stroke="#334155" stroke-width="3"/>
         <rect id="coat-mid" x="310" y="100" width="60" height="46" fill="#cbd5e1"/>
@@ -2461,7 +2625,21 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- ==================== 第 5 節：2-5 常用電池與講義例題總整理 ==================== -->
+<section class="slide" data-sid="l4-plate-ex3" data-title="講義例題：範例 3 銅環鍍鎳" data-lesson="lesson4" data-group="第 4 節｜2-4 電解、法拉第與電鍍">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> p.36 範例 3：銅環鍍鎳</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.36</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
+  </div>
+  <div class="card card-warn">
+    <h3>✏️ 欲利用直流電鍍裝置在「銅環」表面鍍上一層「鎳」</h3>
+    <div class="sol-steps" style="margin-top:6px;">
+      <div><strong>① 陽極(+)＝擬鍍金屬：</strong>接 <span class="blank">鎳棒</span>，發生氧化 <code>Ni(s) → Ni²⁺(aq) + 2e⁻</code>，持續補充鍍液離子。</div>
+      <div><strong>② 陰極(−)＝被鍍物體：</strong>接 <span class="blank">銅環</span>，發生還原 <code>Ni²⁺(aq) + 2e⁻ → Ni(s)</code>，於銅環表面析出鎳層。</div>
+      <div><strong>③ 電鍍液＝含擬鍍金屬離子之溶液：</strong>須含 <span class="blank">Ni²⁺(aq)（如 NiSO₄）</span> ⇒ 對照表格正解選 <strong>(B)</strong>！</div>
+    </div>
+  </div>
+</section>
+
 <section class="slide slide-cover" data-sid="l5-cover" data-title="2-5 封面：常用電池與總複習" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <span class="cover-tag">第 5 節（最終章）｜講義 2-5</span>
   <h1>常用電化電池、鋰電池與全章例題整理</h1>
@@ -2473,7 +2651,6 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 一次電池拆成三頁（30px 滿版不擁擠） -->
 <section class="slide" data-sid="l5-dry-zn" data-title="一次電池：碳鋅乾電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
     <h2><span class="section-pill">2-5 一</span> 碳鋅乾電池（勒克朗舍電池，1.5 V）</h2>
@@ -2489,37 +2666,26 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<section class="slide" data-sid="l5-dry-alk" data-title="一次電池：鹼性乾電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+<section class="slide" data-sid="l5-ex1" data-title="講義例題：2-5 例 1 乾電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
-    <h2><span class="section-pill">2-5 一</span> 鹼性乾電池（改良版，1.5 V）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.49</span></div>
+    <h2><span class="section-pill">講義例題</span> 2-5 例 1：碳鋅乾電池觀念（多選）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.44</span></div>
   </div>
-  <div class="card card-teal">
-    <h3>⚡ 兩大關鍵改良</h3>
-    <ul class="bullet-list">
-      <li>改用 <strong>KOH 糊狀物</strong>：不產氨氣、不易漏液、電壓更穩定。</li>
-      <li>改用<strong>鋅粉</strong>：反應表面積大，適合大電流放電。</li>
-      <li>全反應：<code>Zn + 2MnO₂ + H₂O → Mn₂O₃ + Zn(OH)₂</code></li>
-    </ul>
+  <div class="example-card">
+    <div><span class="example-badge">例 1</span><strong>關於乾電池（碳鋅電池）的各項敘述，哪些正確？（多選）</strong></div>
+    <p style="font-size:0.86rem;line-height:1.48;">(A) 陰極為碳棒、陽極為鋅　(B) 陽極為碳棒、陰極為鋅<br>(C) 電池反應產生水　(D) 以氯化銨為電解質　(E) 以二氧化錳為去極劑</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 電極與反應：</strong>陽極(−) 為鋅殼（<code>Zn→Zn²⁺+2e⁻</code>）；陰極(+) 為碳棒 ⇒ <strong>(A) ✓、(B) ✗</strong>。</div>
+        <div><strong>② 全反應式：</strong><code>Zn + 2MnO₂ + 2NH₄Cl → Zn(NH₃)₂Cl₂ + Mn₂O₃ + H₂O</code> ⇒ 確實產生水，<strong>(C) ✓</strong>。</div>
+        <div><strong>③ 電解質與去極劑：</strong>以 NH₄Cl、ZnCl₂ 糊狀物為電解質（<strong>(D) ✓</strong>）；MnO₂ 氧化 H₂ 防止極化，為去極劑（<strong>(E) ✓</strong>）。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(A)(C)(D)(E)</span></div>
+      </div>
+    </div>
   </div>
 </section>
 
-<section class="slide" data-sid="l5-primary-table" data-title="水銀、氧化銀與一次鋰電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
-  <div class="slide-header">
-    <h2><span class="section-pill">2-5 補充</span> 常見鈕扣與醫療一次電池比較</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.49–50</span></div>
-  </div>
-  <table class="chem-table">
-    <thead><tr><th>種類</th><th>陽(−)</th><th>陰(+)</th><th>電壓</th><th>特色與應用</th></tr></thead>
-    <tbody>
-      <tr><td><strong>水銀電池</strong></td><td>Zn</td><td>HgO</td><td>1.35 V</td><td>KOH 電解質、電壓穩，含汞須回收</td></tr>
-      <tr><td><strong>氧化銀電池</strong></td><td>Zn</td><td>Ag₂O</td><td>1.5 V</td><td>取代水銀無汞害（手錶／助聽器）</td></tr>
-      <tr><td><strong>一次鋰電池</strong></td><td>Li</td><td>I₂</td><td>約 2.8 V<br><span style="font-size:0.78rem;color:var(--text-muted);">(各類鋰電 2.8~3.6V)</span></td><td>LiI 晶片、壽命十年（<strong>心律調整器</strong>）</td></tr>
-    </tbody>
-  </table>
-</section>
-
-<!-- 鉛蓄電池單一狀態模型特大模擬器 -->
 <section class="slide" data-sid="l5-lead-sim" data-title="互動：鉛蓄電池可逆充放電" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
     <h2><span class="section-pill">互動實驗室</span> 鉛蓄電池：單一狀態可逆充放電與比重計</h2>
@@ -2598,21 +2764,73 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </table>
 </section>
 
+<section class="slide" data-sid="l5-ex2" data-title="講義例題：2-5 例題 2 比重圖" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-5 例題 2：電瓶水比重隨時間變化圖</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.46</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例題 2</span><strong>(1) 以反應式解釋為何電瓶水比重愈高蓄電愈好？ (2) 判斷 a→b 與 b→c 為充電或放電？</strong></div>
+    <svg viewBox="0 0 460 185" style="width:100%;max-height:calc(100vh - 265px);background:var(--svg-bg);border:2px solid var(--border);border-radius:10px;">
+      <line x1="88" y1="18" x2="88" y2="140" stroke="#1e293b" stroke-width="4"/>
+      <line x1="88" y1="140" x2="432" y2="140" stroke="#1e293b" stroke-width="4"/>
+      <text x="12" y="40" font-size="24" font-weight="900" fill="#1e293b">1.30</text>
+      <text x="12" y="86" font-size="24" font-weight="900" fill="#1e293b">1.20</text>
+      <text x="12" y="134" font-size="24" font-weight="900" fill="#1e293b">1.10</text>
+      <text x="260" y="174" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">時間 (分) →</text>
+      <polyline points="88,82 238,28 394,114" fill="none" stroke="#0f766e" stroke-width="6.5"/>
+      <circle cx="88" cy="82" r="9.5" fill="#0284c7"/><text x="102" y="108" font-size="26" font-weight="900" fill="#0284c7">a</text>
+      <circle cx="238" cy="28" r="9.5" fill="#15803d"/><text x="252" y="38" font-size="26" font-weight="900" fill="#15803d">b</text>
+      <circle cx="394" cy="114" r="9.5" fill="#dc2626"/><text x="408" y="122" font-size="26" font-weight="900" fill="#dc2626">c</text>
+    </svg>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>(1) 反應式解釋：</strong><code>Pb + PbO₂ + 2H₂SO₄ ⇌ 2PbSO₄ + 2H₂O</code>（向右放電、向左充電）。放電會消耗 H₂SO₄ 並生成 H₂O 使比重下降；反之充電時再生 H₂SO₄，故比重愈高（滿電約 1.280）蓄電愈好。</div>
+        <div><strong>(2) 區段判斷：</strong><strong>a → b</strong> 比重上升（再生硫酸）⇒ <strong style="color:var(--danger);">充電</strong>；<strong>b → c</strong> 比重下降（消耗硫酸）⇒ <strong style="color:var(--danger);">放電</strong>。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sid="l5-ex3" data-title="講義例題：2-5 例 3 硫酸百分率" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-5 例 3：鉛蓄電池放電後硫酸濃度</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.46</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 3</span><strong>某鉛蓄電池電解液總量 200 g，內含 35% H₂SO₄，以 1.0 A 電流放電 10 小時後，硫酸重量百分率變為若干%？</strong></div>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 原硫酸質量：</strong><code>200 × 35% = 70.0 g</code>。</div>
+        <div><strong>② 計算放電電量與法拉第數：</strong><code>Q = I × t = 1.0 × (10 × 3600) = 36000 C</code> ⇒ <code>n(e⁻) = 36000 / 96500 ≈ 0.373 F</code>。</div>
+        <div><strong>③ 依全反應算質量變化：</strong><code>Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</code>（每 1 F 耗 1 mol H₂SO₄、生 1 mol H₂O）：</div>
+        <div>　• 耗硫酸 <code>0.373 × 98 = 36.56 g</code> ⇒ 剩餘硫酸 <code>= 70.0 − 36.56 = 33.44 g</code></div>
+        <div>　• 生水 <code>0.373 × 18 = 6.71 g</code> ⇒ 剩餘溶液重 <code>= 200 − 36.56 + 6.71 = 170.15 g</code></div>
+        <div class="sol-ans"><strong>④ 新重量百分率：</strong><code>(33.44 / 170.15) × 100% ≈</code> <span style="color:var(--danger);">19.7%</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-sid="l5-ex4" data-title="講義例題：2-5 例 4 鉛蓄電解 CuSO₄" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
     <h2><span class="section-pill">講義例題</span> 2-5 例 4：鉛蓄電池電解 CuSO₄ 電解液質量變化</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.46</span><button class="btn btn-sm btn-reveal-page" onclick="revealCurrentSlideBlanks()">揭曉填空</button></div>
   </div>
   <div class="card card-teal">
-    <h3>以鉛蓄電池電解 CuSO₄(aq)，陰極析出 0.1 mol Cu</h3>
-    <ul class="bullet-list">
-      <li>通過電量 ＝ 0.1 × 2 ＝ <strong>0.2 F</strong></li>
-      <li>每放電 2 F 電解液減輕 160 g ⇒ 減輕 ＝ 160 × (0.2 / 2) ＝ <span class="blank">16 g</span>！</li>
-    </ul>
+    <h3>以鉛蓄電池電解 CuSO₄(aq)，測得析出銅 6.35 g（Cu = 63.5），選出正確者：</h3>
+    <p style="font-size:0.82rem;margin-bottom:6px;">(A) Pb 極減輕 9.6g、PbO₂ 極增重 6.4g　(B) 電池液減輕 16g　(C) 電池液減輕 0.2 mol H₂SO₄ 重　(D) 電池液減輕 3.6g</p>
+    <div class="sol-steps">
+      <div><strong>① 求通過電量：</strong><code>Cu²⁺ + 2e⁻ → Cu</code> ⇒ <code>n(Cu) = 6.35 / 63.5 = 0.1 mol</code> ⇒ <code>n(e⁻) = 0.1 × 2 = 0.2 F</code>。</div>
+      <div><strong>② 鉛蓄電池放電（每 2 F）：</strong><code>Pb + PbO₂ + 2H₂SO₄ → 2PbSO₄ + 2H₂O</code></div>
+      <div>　• 0.2 F 時：Pb 極<strong>增重</strong> <code>96×0.1 = +9.6 g</code>（(A) ✗）；PbO₂ 極增重 <code>+6.4 g</code>。</div>
+      <div>　• 消耗 <code>0.2 mol H₂SO₄</code> (<code>−19.6 g</code>)、生成 <code>0.2 mol H₂O</code> (<code>+3.6 g</code>) ⇒ 電池液淨減輕 <code>19.6 − 3.6 =</code> <span class="blank">16 g (選 B)</span>！</div>
+    </div>
   </div>
 </section>
 
-<!-- 氫氧燃料電池特大模擬器 -->
 <section class="slide" data-sid="l5-fc-sim" data-title="互動：氫氧燃料電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
     <h2><span class="section-pill">2-5 三</span> 氫氧燃料電池：鹼性 (KOH) vs. 酸性 (PEM)</h2>
@@ -2668,7 +2886,77 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 鋰離子電池特大模擬器 -->
+<section class="slide" data-sid="l5-ex5" data-title="講義例題：2-5 範例 5 燃料電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-5 範例 5：鹼性氫氧燃料電池（多選）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.48</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">範例 5</span><strong>下列有關鹼性氫氧燃料電池的敘述，哪些正確？（多選）</strong></div>
+    <p style="font-size:0.86rem;line-height:1.48;">(A) 可直接將化學能轉換成電能　(B) 轉換效率高於火力發電<br>(C) 放電時電池中 OH⁻ 濃度漸增　(D) 放電時 O₂ 在陽極反應　(E) 電解液為高濃度 KOH(aq)</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div><strong>① 電極與全反應：</strong>陽極(−) <code>2H₂+4OH⁻→4H₂O+4e⁻</code>；陰極(+) <code>O₂+2H₂O+4e⁻→4OH⁻</code>；全反應 <code>2H₂+O₂→2H₂O</code>。</div>
+        <div><strong>② 逐項檢驗：</strong>(A)(B) ✓ 化學能直接轉電能，無熱機損耗故效率高；(C) ✗ 全反應生成 H₂O 稀釋溶液，故 <code>[OH⁻]</code> 漸<strong>降</strong>；(D) ✗ O₂ 得電子還原，在<strong>陰極</strong>反應；(E) ✓ 以高濃度 KOH(aq) 作電解液。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(A)(B)(E)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sid="l5-ex6" data-title="講義例題：2-5 例 6 (80 日大)" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+  <div class="slide-header">
+    <h2><span class="section-pill">講義例題</span> 2-5 例 6（80 日大）：電池綜合觀念（多選）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.48</span></div>
+  </div>
+  <div class="example-card">
+    <div><span class="example-badge">例 6</span><strong>下列有關常用電池的敘述，哪些正確？（多選）</strong></div>
+    <p style="font-size:0.86rem;line-height:1.48;">(A) 乾電池（勒克朗舍電池）的陽極是鋅罐　(B) 蓄電池可直接以交流電充電<br>(C) 理論上燃料電池效率低於燃燒發電　(D) 鉛蓄電池溶液含硫酸　(E) SHE 在 1 atm、[H⁺]=1.0M 定為 0V</p>
+    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
+    <div class="solution-box">
+      <div class="sol-steps">
+        <div>• <strong>(A) ✓</strong>：碳鋅乾電池以鋅罐氧化作陽極(−)、碳棒作陰極(+)。</div>
+        <div>• <strong>(B) ✗</strong>：蓄電池充電須固定電子流逆轉方向，必用<strong>直流電</strong>（不可用交流電）。</div>
+        <div>• <strong>(C) ✗</strong>：燃料電池化學能直接轉電能，效率<strong>高於</strong>火力燃燒發電。</div>
+        <div>• <strong>(D) ✓</strong>：鉛蓄電池以比重約 1.3 之硫酸水溶液為電解液。</div>
+        <div>• <strong>(E) ✓</strong>：IUPAC 規定標準氫電極（SHE）於標準狀態下電位為 0.00 V。</div>
+        <div class="sol-ans">✅ 正解：<span style="color:var(--danger);">(A)(D)(E)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-sid="l5-dry-alk" data-title="一次電池：鹼性乾電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+  <div class="slide-header">
+    <h2><span class="section-pill">2-5 一</span> 鹼性乾電池（改良版，1.5 V）</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.49</span></div>
+  </div>
+  <div class="card card-teal">
+    <h3>⚡ 兩大關鍵改良</h3>
+    <ul class="bullet-list">
+      <li>改用 <strong>KOH 糊狀物</strong>：不產氨氣、不易漏液、電壓更穩定。</li>
+      <li>改用<strong>鋅粉</strong>：反應表面積大，適合大電流放電。</li>
+      <li>全反應：<code>Zn + 2MnO₂ + H₂O → Mn₂O₃ + Zn(OH)₂</code></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" data-sid="l5-primary-table" data-title="水銀、氧化銀與一次鋰電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
+  <div class="slide-header">
+    <h2><span class="section-pill">2-5 補充</span> 常見鈕扣與醫療一次電池比較</h2>
+    <div class="slide-header-right"><span class="page-ref">講義 p.49–50</span></div>
+  </div>
+  <table class="chem-table">
+    <thead><tr><th>種類</th><th>陽(−)</th><th>陰(+)</th><th>電壓</th><th>特色與應用</th></tr></thead>
+    <tbody>
+      <tr><td><strong>水銀電池</strong></td><td>Zn</td><td>HgO</td><td>1.35 V</td><td>KOH 電解質、電壓穩，含汞須回收</td></tr>
+      <tr><td><strong>氧化銀電池</strong></td><td>Zn</td><td>Ag₂O</td><td>1.5 V</td><td>取代水銀無汞害（手錶／助聽器）</td></tr>
+      <tr><td><strong>一次鋰電池</strong></td><td>Li</td><td>I₂</td><td>約 2.8 V<br><span style="font-size:0.78rem;color:var(--text-muted);">(各類鋰電 2.8~3.6V)</span></td><td>LiI 晶片、壽命十年（<strong>心律調整器</strong>）</td></tr>
+    </tbody>
+  </table>
+</section>
+
 <section class="slide" data-sid="l5-li-sim" data-title="互動：鋰離子電池搖椅嵌入" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
     <h2><span class="section-pill">2019 諾貝爾獎</span> 鋰離子電池：Li⁺ 層間「嵌入／脫嵌」機制</h2>
@@ -2737,112 +3025,30 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
   </div>
 </section>
 
-<!-- 2-5 例題全面改為一題一頁（30px 滿版） -->
-<section class="slide" data-sid="l5-ex1" data-title="講義例題：2-5 例 1 乾電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-5 例 1：碳鋅乾電池觀念（多選）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.44</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 1</span><strong>關於碳鋅乾電池敘述，哪些正確？（多選）</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">(A) 陰極為碳棒、陽極為鋅殼　(B) 陽極為碳棒、陰極為鋅殼<br>(C) 放電時會產生水　(D) 以 NH₄Cl 為電解質　(E) MnO₂ 為去極劑</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box"><strong>答案：<span style="color:var(--danger);">(A)(C)(D)(E)</span></strong>｜鋅殼為陽極(−)、碳棒為陰極(+)；全反應會生成 H₂O。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-ex2" data-title="講義例題：2-5 例題 2 比重圖" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-5 例題 2：電瓶水比重隨時間變化圖</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.46</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例題 2</span><strong>判斷 a → b 與 b → c 各為充電或放電？</strong></div>
-    <svg viewBox="0 0 460 190" style="width:100%;max-height:calc(100vh - 250px);background:var(--svg-bg);border:2px solid var(--border);border-radius:10px;">
-      <line x1="88" y1="18" x2="88" y2="142" stroke="#1e293b" stroke-width="4"/>
-      <line x1="88" y1="142" x2="432" y2="142" stroke="#1e293b" stroke-width="4"/>
-      <text x="12" y="40" font-size="24" font-weight="900" fill="#1e293b">1.30</text>
-      <text x="12" y="88" font-size="24" font-weight="900" fill="#1e293b">1.20</text>
-      <text x="12" y="136" font-size="24" font-weight="900" fill="#1e293b">1.10</text>
-      <text x="260" y="178" text-anchor="middle" font-size="24" font-weight="900" fill="#334155">時間 →</text>
-      <polyline points="88,82 238,28 394,114" fill="none" stroke="#0f766e" stroke-width="6.5"/>
-      <circle cx="88" cy="82" r="9.5" fill="#0284c7"/><text x="102" y="108" font-size="26" font-weight="900" fill="#0284c7">a</text>
-      <circle cx="238" cy="28" r="9.5" fill="#15803d"/><text x="252" y="38" font-size="26" font-weight="900" fill="#15803d">b</text>
-      <circle cx="394" cy="114" r="9.5" fill="#dc2626"/><text x="408" y="122" font-size="26" font-weight="900" fill="#dc2626">c</text>
-    </svg>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box">a→b 比重上升（再生硫酸）：<strong style="color:var(--danger);">充電</strong>；b→c 比重下降（消耗硫酸）：<strong style="color:var(--danger);">放電</strong>！</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-ex3" data-title="講義例題：2-5 例 3 硫酸百分率" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-5 例 3：鉛蓄電池放電後硫酸濃度</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.46</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 3</span><strong>200 g 電解液 (35% H₂SO₄)，1.0 A 放電 10 小時後百分率？</strong></div>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box" style="font-size:0.88rem;">
-      ① Q = 1.0 × 36000 = 36000 C ⇒ <strong>n(e⁻) = 36000 / 96500 ≈ 0.373 F</strong><br>
-      ② 每 1 F 耗 98 g H₂SO₄、溶液總重減 80 g (98 − 18)：<br>
-      　• 剩餘硫酸 = 70 − 0.373 × 98 = <strong>33.44 g</strong>；剩餘溶液 = 200 − 0.373 × 80 = <strong>170.16 g</strong><br>
-      ③ 新濃度 = 33.44 / 170.16 × 100% ≈ <strong style="color:var(--danger);font-size:1.12rem;">19.7%</strong>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-ex5" data-title="講義例題：2-5 範例 5 燃料電池" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-5 範例 5：鹼性氫氧燃料電池（多選）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.48</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">範例 5</span><strong>關於鹼性氫氧燃料電池，哪些正確？（多選）</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">(A) 化學能直接轉電能　(B) 能量轉換效率高<br>(C) 放電時 [OH⁻] 漸增　(D) O₂ 在陽極反應　(E) 電解質為高濃 KOH</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box"><strong>答案：<span style="color:var(--danger);">(A)(B)(E)</span></strong>｜產水稀釋 KOH 故 [OH⁻] 降；O₂ 在陰極還原。</div>
-  </div>
-</section>
-
-<section class="slide" data-sid="l5-ex6" data-title="講義例題：2-5 例 6 (80 日大)" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
-  <div class="slide-header">
-    <h2><span class="section-pill">講義例題</span> 2-5 例 6（80 日大）：電池綜合觀念（多選）</h2>
-    <div class="slide-header-right"><span class="page-ref">講義 p.48</span></div>
-  </div>
-  <div class="example-card">
-    <div><span class="example-badge">例 6</span><strong>有關常用電池敘述，哪些正確？（多選）</strong></div>
-    <p style="font-size:0.88rem;line-height:1.5;">(A) 乾電池陽極為鋅罐　(B) 蓄電池以交流電充電<br>(C) 燃料電池效率低　(D) 鉛蓄電池含硫酸　(E) SHE 定 0V</p>
-    <div><button class="btn btn-sm btn-accent" onclick="toggleSolution(this)">顯示詳解</button></div>
-    <div class="solution-box"><strong>答案：<span style="color:var(--danger);">(A)(D)(E)</span></strong>｜充電必用直流電！燃料電池效率高！</div>
-  </div>
-</section>
-
-<!-- 全章例題速查表拆成兩頁（僅保留原講義正文例題！） -->
 <section class="slide" data-sid="l5-index-1" data-title="全章例題速查（上：2-1～2-3）" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
-    <h2><span class="section-pill">總索引 上</span> 講義例題速查：2-1 ～ 2-3（點擊直達！）</h2>
+    <h2><span class="section-pill">總索引 上</span> 講義例題速查：2-1 ～ 2-3（依講義順序，點擊直達！）</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.2–19</span></div>
   </div>
   <table class="chem-table" style="font-size:0.84rem;">
     <thead><tr><th style="width:76px;">章節</th><th>題號與解答速查按鈕</th></tr></thead>
     <tbody>
       <tr><td><strong>2-1</strong></td><td>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l1-ex1')">例 1 (ABD) 銅銀電池</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l1-ex1')">p.2 例 1 (ABD)</button>
         <button class="btn btn-sm" onclick="goToSlideId('l1-vp-chart')">p.62 伏打堆探究</button>
       </td></tr>
       <tr><td><strong>2-2</strong></td><td>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex3')">例 3 (+1.56V)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex4')">例 4 (−0.76/+0.34)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex5')">例 5 (C⁺＞D⁻＞B＞A)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex6-1')">例 6 秒錶</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex7')">例 7 (CE)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex8')">例 8 (2.00V)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex9')">例 9 (+0.46V B)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex10')">例 10 (CE)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex3')">p.8 例 3 (+1.56V)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex4')">p.8 例 4 (−0.76/+0.34)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex5')">p.10 例 5 (C⁺＞D⁻＞B＞A)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex6-1')">p.12 例 6 秒錶</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex7')">p.12 例 7 (CE)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex8')">p.12 例 8 (2.00V)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex9')">p.13 例題 9 (+0.46V B)</button>
       </td></tr>
-      <tr><td><strong>2-3</strong></td><td>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l3-ex11a')">例 11 (1.50V / 5×10⁵²)</button>
+      <tr><td><strong>2-2後<br>&amp; 2-3</strong></td><td>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l2-ex10')">p.15 例 10 (CE)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l3-ex11a')">p.15 例 11 (1.50V / 5×10⁵²)</button>
         <button class="btn btn-sm btn-primary" onclick="goToSlideId('l3-ex19a')">p.19 雙電池 (1.02 / 3.22V)</button>
       </td></tr>
     </tbody>
@@ -2851,32 +3057,32 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
 
 <section class="slide" data-sid="l5-index-2" data-title="全章例題速查（下：2-4～2-5）" data-lesson="lesson5" data-group="第 5 節｜2-5 常用電池與總複習">
   <div class="slide-header">
-    <h2><span class="section-pill">總索引 下</span> 講義例題速查：2-4 ～ 2-5（點擊直達！）</h2>
+    <h2><span class="section-pill">總索引 下</span> 講義例題速查：2-4 ～ 2-5（依講義順序，點擊直達！）</h2>
     <div class="slide-header-right"><span class="page-ref">講義 p.26–48</span></div>
   </div>
   <table class="chem-table" style="font-size:0.84rem;">
     <thead><tr><th style="width:76px;">章節</th><th>題號與解答速查按鈕</th></tr></thead>
     <tbody>
       <tr><td><strong>2-4</strong></td><td>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex1a')">範例 1 (C)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex1a')">p.26 範例 1 (C)</button>
         <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex1b')">p.28 電解水</button>
         <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex4a')">p.29 例 4 (AC)</button>
         <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex2b')">p.31 鹼氯例 2</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex3')">p.32 例 3 (BD)</button>
         <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex4-far')">p.32 例 4 (96.5s)</button>
         <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex5-far')">p.32 例 5 (3n/4)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex3')">例 3 (BD)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex6')">例 6 (BC)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex7')">例 7 (193C, pH12.3)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex8')">例 8 (D)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-plate-ex3')">範例 3 (B) 鍍鎳</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex6')">p.33 例 6 (BC)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex7')">p.33 例 7 (193C, pH12.3)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-ex8')">p.33 例 8 (D)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l4-plate-ex3')">p.36 範例 3 (B) 鍍鎳</button>
       </td></tr>
       <tr><td><strong>2-5</strong></td><td>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex1')">例 1 (ACDE)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex2')">例題 2 比重圖</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex3')">例 3 (19.7%)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex4')">例 4 (減 16g)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex5')">範例 5 (ABE)</button>
-        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex6')">例 6 (ADE)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex1')">p.44 例 1 (ACDE)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex2')">p.46 例題 2 比重圖</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex3')">p.46 例 3 (19.7%)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex4')">p.46 例 4 (減 16g)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex5')">p.48 範例 5 (ABE)</button>
+        <button class="btn btn-sm btn-primary" onclick="goToSlideId('l5-ex6')">p.48 例 6 (ADE)</button>
       </td></tr>
     </tbody>
   </table>
@@ -2892,7 +3098,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
       <h3>🔋 1–2 節</h3>
       <ul class="bullet-list" style="font-size:0.84rem;">
         <li>陽氧陰還、ΔH 觀反應熱</li>
-        <li>E°=E°(陰)−E°(陽)、原點平移</li>
+        <li><span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(陰) − <span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(陽)、原點平移</li>
       </ul>
     </div>
     <div class="card card-purple">
@@ -2915,6 +3121,7 @@ body.reduce-motion .she-bub-fast, body.reduce-motion .she-bub-slow { animation-p
     <button class="btn" onclick="goToSlideId('l5-index-1')">📋 全章例題索引</button>
   </div>
 </section>
+
 
     <div class="slide-footer-nav">
       <button type="button" class="btn" id="btn-prev-foot" onclick="prevSlide()">◀ 上一頁</button>
@@ -3267,7 +3474,7 @@ function initRefDrawer() {
   const backdrop = document.createElement("div"); backdrop.className = "drawer-backdrop"; backdrop.id = "drawer-backdrop";
   const drawer = document.createElement("aside"); drawer.className = "ref-drawer"; drawer.id = "ref-drawer";
   drawer.innerHTML = `
-    <div class="drawer-head"><strong>⚡ 25℃ 標準還原電位表 (E°<sub>red</sub>)</strong><button class="btn btn-sm" id="close-drawer">✕ 關閉</button></div>
+    <div class="drawer-head"><strong>⚡ 25℃ 標準還原電位表 (<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>)</strong><button class="btn btn-sm" id="close-drawer">✕ 關閉</button></div>
     <div class="drawer-body">
       <input type="text" class="drawer-search" id="srp-search" placeholder="搜尋 Cu, Ag, Mn, MnO4, 酸性...">
       <table class="chem-table" style="font-size:18px;"><thead><tr><th>還原半反應</th><th style="text-align:right;">E° (V)</th><th>說明</th></tr></thead><tbody id="srp-tbody"></tbody></table>
@@ -3357,7 +3564,7 @@ function initSimulators() {
       } else if (m === "nobridge") {
         vt.textContent = "開路"; vt.setAttribute("fill", "#fbbf24");
         vr.textContent = "開路（停止放電）"; vr.className = "readout-val warn"; et.textContent = "離子通路中斷";
-        note.innerHTML = "<strong>⚠️ 拔鹽橋：</strong>離子通路中斷，無法維持電中性而<strong>停止放電</strong>（屬開路斷電，不同於化學平衡 ΔE = 0）。";
+        note.innerHTML = "<strong>⚠️ 拔鹽橋：</strong>離子通路中斷，無法維持電中性而<strong>停止放電</strong>（屬開路斷電，不同於化學平衡 ΔE<sub>cell</sub> = 0）。";
       } else {
         vr.textContent = "無外電路"; vr.className = "readout-val warn"; et.textContent = "直接接觸反應";
         note.innerHTML = "<strong>直接接觸：</strong>Zn 直接交給 Cu²⁺ 電子，本案例觀察到升溫（放熱），無外電路電流。";
@@ -3416,19 +3623,19 @@ function initSimulators() {
         if (h1G) { h1G.style.display = "block"; h1G.setAttribute("class", "anim-ion-eq"); }
         if (h2G) { h2G.style.display = "block"; h2G.setAttribute("class", "anim-ion-eq"); }
         if (h1T) h1T.textContent = "H⁺ ⇌"; if (h2T) h2T.textContent = "⇌ H⁺";
-        bubs.forEach((c) => c.setAttribute("class", "she-bub")); rl.textContent = "參考基準：動態平衡"; ev.textContent = "E° = 0.00 V"; nt.textContent = "正逆速率相等"; rx.textContent = "2H⁺(1M) + 2e⁻ ⇌ H₂(1atm)";
+        bubs.forEach((c) => c.setAttribute("class", "she-bub")); rl.textContent = "參考基準：動態平衡"; ev.innerHTML = 'E°<tspan dy="6" font-size="18">red</tspan><tspan dy="-6" font-size="24">(H⁺|H₂)=0.00V</tspan>'; nt.textContent = "正逆速率相等"; rx.textContent = "2H⁺(1M) + 2e⁻ ⇌ H₂(1atm)";
       } else if (m === "ox") {
         bOx.classList.add("active"); ef.style.display = "block"; ef.setAttribute("stroke", "#ef4444"); ef.setAttribute("class", "anim-flow"); et.textContent = "← e⁻ 流出"; et.setAttribute("fill", "#b91c1c"); foil?.setAttribute("fill", "#991b1b");
         if (h1G) h1G.style.display = "none";
         if (h2G) { h2G.style.display = "block"; h2G.setAttribute("class", "anim-ion-out-rs"); }
         if (h2T) h2T.textContent = "→ H⁺";
-        bubs.forEach((c) => c.setAttribute("class", "she-bub-slow")); rl.textContent = "陽極(−)：H₂ 氧化"; ev.textContent = "E°ox = 0.00 V"; nt.textContent = "左極 Pt 向右產 H⁺"; rx.textContent = "陽極氧化：H₂(g) → 2H⁺(aq) + 2e⁻";
+        bubs.forEach((c) => c.setAttribute("class", "she-bub-slow")); rl.textContent = "陽極(−)：H₂ 氧化"; ev.innerHTML = 'E°<tspan dy="6" font-size="18">ox</tspan><tspan dy="-6" font-size="24">(H₂|H⁺)=0.00V</tspan>'; nt.textContent = "左極 Pt 向右產 H⁺"; rx.textContent = "陽極氧化：H₂(g) → 2H⁺(aq) + 2e⁻";
       } else {
         bRed.classList.add("active"); ef.style.display = "block"; ef.setAttribute("stroke", "#0284c7"); ef.setAttribute("class", "anim-flow-rev"); et.textContent = "e⁻ 流入 →"; et.setAttribute("fill", "#0369a1"); foil?.setAttribute("fill", "#075985");
         if (h1G) { h1G.style.display = "block"; h1G.setAttribute("class", "anim-ion-in-ls"); }
         if (h2G) h2G.style.display = "none";
         if (h1T) h1T.textContent = "H⁺ →";
-        bubs.forEach((c) => c.setAttribute("class", "she-bub-fast")); rl.textContent = "陰極(+)：H⁺ 還原"; ev.textContent = "E°red = 0.00 V"; nt.textContent = "左 H⁺ 向右至 Pt 產 H₂"; rx.textContent = "陰極還原：2H⁺(aq) + 2e⁻ → H₂(g)↑";
+        bubs.forEach((c) => c.setAttribute("class", "she-bub-fast")); rl.textContent = "陰極(+)：H⁺ 還原"; ev.innerHTML = 'E°<tspan dy="6" font-size="18">red</tspan><tspan dy="-6" font-size="24">(H⁺|H₂)=0.00V</tspan>'; nt.textContent = "左 H⁺ 向右至 Pt 產 H₂"; rx.textContent = "陰極還原：2H⁺(aq) + 2e⁻ → H₂(g)↑";
       }
     }
     bEq.onclick = () => setM("eq"); bOx.onclick = () => setM("ox"); bRed.onclick = () => setM("red");
@@ -3457,10 +3664,8 @@ function initSimulators() {
       rR.textContent = isCu ? "陰極(＋) 還原" : "陽極(−) 氧化";
       rR.setAttribute("fill", isCu ? "#0369a1" : "#b91c1c");
       const iL = document.getElementById("she-ion-l"), iR = document.getElementById("she-ion-r");
-      iL.textContent = isCu ? "← 陰離子" : "← 陽離子";
-      iL.setAttribute("fill", isCu ? "#b91c1c" : "#0369a1");
-      iR.textContent = isCu ? "陽離子 →" : "陰離子 →";
-      iR.setAttribute("fill", isCu ? "#0369a1" : "#b91c1c");
+      if (iL) { iL.textContent = isCu ? "← 陰離子" : "← 陽離子"; iL.setAttribute("fill", isCu ? "#b91c1c" : "#0369a1"); }
+      if (iR) { iR.textContent = isCu ? "陽離子 →" : "陰離子 →"; iR.setAttribute("fill", isCu ? "#0369a1" : "#b91c1c"); }
       // 統一陽離子規則：氧化＝左電極→右陽離子；還原＝左陽離子→右電極
       document.getElementById("she-bk-l-g")?.setAttribute("class", isCu ? "anim-ion-out-rs" : "anim-ion-in-ls");
       const bkLT = document.getElementById("she-bk-l-txt");
@@ -3470,13 +3675,13 @@ function initSimulators() {
       if (bkRT) { bkRT.setAttribute("x", isCu ? "540" : "664"); bkRT.textContent = isCu ? "Cu²⁺ →" : "→ Zn²⁺"; }
       document.getElementById("she-panel").innerHTML = isCu
         ? `<div class="sim-readout"><span>電子：H₂ → Cu</span><span class="readout-val pos">0.34 V</span></div>
-           <div class="chem-eq anode" style="font-size:0.88rem;">陽：H₂ → 2H⁺ + 2e⁻ (0.00V)</div>
-           <div class="chem-eq cathode" style="font-size:0.88rem;">陰：Cu²⁺ + 2e⁻ → Cu (+0.34V)</div>
-           <div class="card card-blue" style="padding:10px 14px;font-size:0.9rem;">E°<sub>red</sub>(Cu²⁺/Cu) = <span class="blank" tabindex="0" role="button">+0.34 V</span><br>Cu²⁺ 比 H⁺ 更易得電子！</div>`
+           <div class="chem-eq anode" style="font-size:0.84rem;">陽：H₂ → 2H⁺ + 2e⁻（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(H₂|H⁺)=0.00V）</div>
+           <div class="chem-eq cathode" style="font-size:0.84rem;">陰：Cu²⁺ + 2e⁻ → Cu（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu)=+0.34V）</div>
+           <div class="card card-blue" style="padding:10px 14px;font-size:0.88rem;"><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Cu²⁺|Cu) = <span class="blank" tabindex="0" role="button">+0.34 V</span><br>Cu²⁺ 比 H⁺ 更易得電子！</div>`
         : `<div class="sim-readout"><span>電子：Zn → H₂</span><span class="readout-val pos">0.76 V</span></div>
-           <div class="chem-eq anode" style="font-size:0.88rem;">陽：Zn → Zn²⁺ + 2e⁻ (+0.76V)</div>
-           <div class="chem-eq cathode" style="font-size:0.88rem;">陰：2H⁺ + 2e⁻ → H₂ (0.00V)</div>
-           <div class="card card-red" style="padding:10px 14px;font-size:0.9rem;">E°<sub>red</sub>(Zn²⁺/Zn) = <span class="blank" tabindex="0" role="button">−0.76 V</span><br>Zn 比 H₂ 更易失電子！</div>`;
+           <div class="chem-eq anode" style="font-size:0.84rem;">陽：Zn → Zn²⁺ + 2e⁻（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(Zn|Zn²⁺)=+0.76V）</div>
+           <div class="chem-eq cathode" style="font-size:0.84rem;">陰：2H⁺ + 2e⁻ → H₂（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(H⁺|H₂)=0.00V）</div>
+           <div class="card card-red" style="padding:10px 14px;font-size:0.88rem;"><span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(Zn²⁺|Zn) = <span class="blank" tabindex="0" role="button">−0.76 V</span><br>Zn 比 H₂ 更易失電子！</div>`;
       syncRevealButtonLabel();
     }
     tCu.onclick = () => render("cu"); tZn.onclick = () => render("zn");
@@ -3527,7 +3732,7 @@ function initSimulators() {
         rL.textContent = "無淨反應"; rL.setAttribute("fill", "#475569");
         rR.textContent = "無淨反應"; rR.setAttribute("fill", "#475569");
         document.getElementById("b-volt").textContent = "0.00 V"; document.getElementById("b-de").textContent = "0.00 V";
-        document.getElementById("b-edir").textContent = "相同半電池 (ΔE°=0, K=1)";
+        document.getElementById("b-edir").textContent = "相同半電池 (ΔE°cell=0, K=1)";
         document.getElementById("b-notation").textContent = "相同半電池（無標準電位差）";
         document.getElementById("b-anode-eq").textContent = "標準狀態無電位差（若濃度不同則為濃差電池）";
         document.getElementById("b-cathode-eq").textContent = "標準狀態無淨趨勢（K = 1）";
@@ -3554,55 +3759,250 @@ function initSimulators() {
       const anNot = an.id === "H2" ? "Pt|H₂|H⁺" : `${an.sym}|${an.ion}`;
       const caNot = ca.id === "H2" ? "H⁺|H₂|Pt" : `${ca.ion}|${ca.sym}`;
       document.getElementById("b-notation").textContent = `${anNot} || ${caNot}`;
-      document.getElementById("b-anode-eq").textContent = `陽：${an.ox} (E°ox=${fmtV(-an.e)})`;
-      document.getElementById("b-cathode-eq").textContent = `陰：${ca.red} (E°red=${fmtV(ca.e)})`;
+      const anBase = an.id === "H2" ? "H₂" : an.sym, caBase = ca.id === "H2" ? "H₂" : ca.sym;
+      document.getElementById("b-anode-eq").innerHTML = `陽：${an.ox}（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">ox</span></span></span>(${anBase}|${an.ion})=${fmtV(-an.e)}）`;
+      document.getElementById("b-cathode-eq").innerHTML = `陰：${ca.red}（<span class="esym">E<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">red</span></span></span>(${ca.ion}|${caBase})=${fmtV(ca.e)}）`;
       const lcm = (an.n * ca.n) / gcd(an.n, ca.n), mA = lcm / an.n, mC = lcm / ca.n;
-      document.getElementById("b-net-eq").textContent = `全：${sc(an.oxS, mA)} + ${sc(ca.rS, mC)} → ${sc(an.oxP, mA)} + ${sc(ca.rP, mC)} (ΔE°=+${dE}V)`;
+      document.getElementById("b-net-eq").innerHTML = `全：${sc(an.oxS, mA)} + ${sc(ca.rS, mC)} → ${sc(an.oxP, mA)} + ${sc(ca.rP, mC)}（<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span>(${anBase}|${ca.ion})=+${dE}V）`;
     }
     selL.onchange = upd; selR.onchange = upd;
     presetBtns.forEach((p) => { if (p.el) p.el.onclick = () => { selL.value = p.l; selR.value = p.r; upd(); }; });
     upd();
   })();
 
-  // 6. 參考電極數線平移器（防標籤重疊＋特大字）
+  // 6. 參考電極數線平移器（金屬離子標示・點擊對照氧化電位・水平/向上/向下座標軸）
   (function () {
     const svg = document.getElementById("ref-axis-svg");
     if (!svg) return;
     const items = [
-      { name: "Li", e: -3.05, c: "#ef4444" }, { name: "Al", e: -1.66, c: "#f59e0b" },
-      { name: "Zn", e: -0.76, c: "#10b981" }, { name: "H₂", e: 0.00, c: "#0f172a" },
-      { name: "Cu", e: 0.34, c: "#0284c7" }, { name: "Ag", e: 0.80, c: "#6366f1" }, { name: "Au", e: 1.42, c: "#9333ea" }
+      { id: "Li", ion: "Li⁺",  metal: "Li", e: -3.05, c: "#ef4444" },
+      { id: "Al", ion: "Al³⁺", metal: "Al", e: -1.66, c: "#f59e0b" },
+      { id: "Zn", ion: "Zn²⁺", metal: "Zn", e: -0.76, c: "#10b981" },
+      { id: "H2", ion: "H⁺",   metal: "H₂", e:  0.00, c: "#0f172a" },
+      { id: "Cu", ion: "Cu²⁺", metal: "Cu", e:  0.34, c: "#0284c7" },
+      { id: "Ag", ion: "Ag⁺",  metal: "Ag", e:  0.80, c: "#6366f1" },
+      { id: "Au", ion: "Au³⁺", metal: "Au", e:  1.42, c: "#9333ea" }
     ];
-    function draw(ref) {
-      const sh = -ref;
-      document.getElementById("ref-shift-txt").textContent = `${sh >= 0 ? "+" : ""}${sh.toFixed(2)} V`;
-      const mx = (v) => 68 + ((v + 3.3) / 5.0) * 784;
-      let h = `<line x1="40" y1="120" x2="882" y2="120" stroke="#0f172a" stroke-width="5"/><polygon points="880,110 902,120 880,130" fill="#0f172a"/>`;
-      h += `<text x="896" y="102" text-anchor="end" font-size="21" font-weight="900" fill="#334155">標準還原電位 E°' (V)</text>`;
-      const xZn = mx(-0.76), xCu = mx(0.34), xAg = mx(0.80);
-      h += `<path d="M ${xZn} 200 L ${xZn} 220 L ${xCu} 220 L ${xCu} 200" fill="none" stroke="#0f766e" stroke-width="4"/>`;
-      h += `<text x="${(xZn + xCu) / 2 - 10}" y="252" text-anchor="middle" font-size="24" font-weight="900" fill="#0f766e">1.10 V（不變）</text>`;
-      h += `<path d="M ${xCu + 4} 200 L ${xCu + 4} 220 L ${xAg} 220 L ${xAg} 200" fill="none" stroke="#4f46e5" stroke-width="4"/>`;
-      h += `<text x="${(xCu + xAg) / 2 + 28}" y="252" text-anchor="middle" font-size="24" font-weight="900" fill="#4f46e5">0.46 V</text>`;
-      items.forEach((it) => {
-        const x = mx(it.e), ne = (it.e + sh).toFixed(2), z = Math.abs(it.e - ref) < 0.001;
-        const valY = it.name === "Cu" ? 192 : 168;
-        const valX = it.name === "H₂" ? x - 8 : it.name === "Cu" ? x + 8 : x;
-        h += `<line x1="${x}" y1="104" x2="${x}" y2="136" stroke="${z ? "#dc2626" : "#334155"}" stroke-width="${z ? 5.5 : 3}"/>`;
-        if (it.name === "Cu") h += `<line x1="${x}" y1="138" x2="${valX}" y2="170" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>`;
-        h += `<circle cx="${x}" cy="120" r="${z ? 12 : 8.5}" fill="${z ? "#dc2626" : it.c}" stroke="#fff" stroke-width="2"/>`;
-        h += `<text x="${x}" y="88" text-anchor="middle" font-size="28" font-weight="900" fill="${z ? "#dc2626" : "#0f172a"}">${it.name}</text>`;
-        h += `<text x="${valX}" y="${valY}" text-anchor="middle" font-size="23" font-family="Consolas" font-weight="900" fill="${z ? "#dc2626" : "#1e293b"}">${ne >= 0 && ne !== "0.00" ? "+" : ""}${ne}</text>`;
-        if (z) {
-          h += `<text x="${x}" y="28" text-anchor="middle" font-size="24" font-weight="900" fill="#dc2626">新原點 0 V</text>`;
-          h += `<line x1="${x}" y1="36" x2="${x}" y2="54" stroke="#dc2626" stroke-width="4.5"/>`;
-          h += `<polygon points="${x},66 ${x - 9},52 ${x + 9},52" fill="#dc2626"/>`;
+    let curRef = 0, curDir = "horiz";
+    const oxShown = new Set();
+    const oxBtn = document.getElementById("ref-ox-toggle");
+
+    function fmtV(v) {
+      if (Math.abs(v) < 0.0005) return "0.00";
+      return `${v > 0 ? "+" : "−"}${Math.abs(v).toFixed(2)}`;
+    }
+    function syncOxBtn() {
+      if (!oxBtn) return;
+      const n = oxShown.size;
+      oxBtn.classList.toggle("active", n > 0);
+      if (n === 0) oxBtn.textContent = "🔄 氧化電位對照：關";
+      else if (n === items.length) oxBtn.textContent = "🔄 氧化電位對照：全開";
+      else oxBtn.textContent = `🔄 氧化電位對照 (${n}/${items.length})`;
+    }
+    function resolveVerticalY(rawYs, minGap, yMin, yMax) {
+      const order = rawYs.map((_, i) => i).sort((a, b) => rawYs[a] - rawYs[b]);
+      const ys = order.map((i) => rawYs[i]);
+      for (let iter = 0; iter < 24; iter++) {
+        for (let k = 0; k < ys.length - 1; k++) {
+          const diff = ys[k + 1] - ys[k];
+          if (diff < minGap) {
+            const push = (minGap - diff) / 2;
+            ys[k] -= push;
+            ys[k + 1] += push;
+          }
         }
+        if (ys[0] < yMin) ys[0] = yMin;
+        if (ys[ys.length - 1] > yMax) ys[ys.length - 1] = yMax;
+      }
+      for (let k = 1; k < ys.length; k++) { if (ys[k] - ys[k - 1] < minGap) ys[k] = ys[k - 1] + minGap; }
+      if (ys[ys.length - 1] > yMax) {
+        ys[ys.length - 1] = yMax;
+        for (let k = ys.length - 2; k >= 0; k--) { if (ys[k + 1] - ys[k] < minGap) ys[k] = ys[k + 1] - minGap; }
+      }
+      const out = new Array(rawYs.length);
+      order.forEach((idx, pos) => { out[idx] = ys[pos]; });
+      return out;
+    }
+
+    function drawHoriz(sh) {
+      svg.setAttribute("viewBox", "0 0 920 332");
+      const mx = (v) => 156 + ((v + 3.15) / 4.82) * 712;
+      const anyOx = oxShown.size > 0;
+      let h = "";
+      h += `<line x1="128" y1="130" x2="880" y2="130" stroke="#0f172a" stroke-width="5"/>`;
+      h += `<polygon points="878,120 902,130 878,140" fill="#0f172a"/>`;
+      h += `<text x="900" y="22" text-anchor="end" font-size="19" font-weight="900" fill="#0369a1">標準還原電位 E°'<tspan dy="4" font-size="13">red</tspan><tspan dy="-4"> (V) →</tspan></text>`;
+      if (!anyOx) {
+        h += `<text x="14" y="22" font-size="18" font-weight="800" fill="#64748b">👆 點選任一離子或上方按鈕，增加對照氧化電位值</text>`;
+      } else {
+        h += `<text x="14" y="22" font-size="18" font-weight="900" fill="#b91c1c">⚡ 氧化電位 E°'<tspan dy="4" font-size="13">ox</tspan><tspan dy="-4"> = −</tspan>E°'<tspan dy="4" font-size="13">red</tspan><tspan dy="-4">（同值異號，點擊可個別切換）</tspan></text>`;
+      }
+      // 左側列標頭
+      h += `<rect x="10" y="150" width="112" height="30" rx="8" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>`;
+      h += `<text x="66" y="171" text-anchor="middle" font-size="17" font-weight="900" fill="#0369a1">還原 E°'<tspan dy="4" font-size="13">red</tspan><tspan dy="-4"></tspan></text>`;
+      if (anyOx) {
+        h += `<rect x="10" y="210" width="112" height="30" rx="8" fill="#fee2e2" stroke="#f87171" stroke-width="2"/>`;
+        h += `<text x="66" y="231" text-anchor="middle" font-size="17" font-weight="900" fill="#b91c1c">氧化 E°'<tspan dy="4" font-size="13">ox</tspan><tspan dy="-4"></tspan></text>`;
+      }
+      // 底部距離不變括弧
+      const xZn = mx(-0.76), xCu = mx(0.34), xAg = mx(0.80);
+      h += `<path d="M ${xZn} 272 L ${xZn} 290 L ${xCu} 290 L ${xCu} 272" fill="none" stroke="#0f766e" stroke-width="4"/>`;
+      h += `<text x="${(xZn + xCu) / 2 - 14}" y="320" text-anchor="middle" font-size="22" font-weight="900" fill="#0f766e">1.10 V（不變）</text>`;
+      h += `<path d="M ${xCu + 4} 272 L ${xCu + 4} 290 L ${xAg} 290 L ${xAg} 272" fill="none" stroke="#4f46e5" stroke-width="4"/>`;
+      h += `<text x="${(xCu + xAg) / 2 + 26}" y="320" text-anchor="middle" font-size="22" font-weight="900" fill="#4f46e5">0.46 V</text>`;
+
+      items.forEach((it) => {
+        const x = mx(it.e), redV = it.e + sh, oxV = -redV;
+        const z = Math.abs(it.e - curRef) < 0.001, showO = oxShown.has(it.id);
+        const ionX = it.id === "H2" ? x - 7 : it.id === "Cu" ? x + 8 : x;
+        const valX = it.id === "H2" ? x - 10 : it.id === "Cu" ? x + 8 : it.id === "Ag" ? x - 4 : it.id === "Au" ? x + 8 : x;
+        const valY = it.id === "Cu" ? 196 : 172;
+        const oxY = it.id === "Cu" ? 254 : 230;
+
+        h += `<g class="ref-node" data-id="${it.id}">`;
+        h += `<rect x="${x - 24}" y="70" width="48" height="192" fill="transparent"/>`;
+        h += `<line x1="${x}" y1="114" x2="${x}" y2="146" stroke="${z ? "#dc2626" : "#334155"}" stroke-width="${z ? 5.5 : 3}"/>`;
+        if (it.id === "Cu") h += `<line x1="${x}" y1="146" x2="${valX}" y2="175" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3 3"/>`;
+        if (showO) h += `<circle cx="${x}" cy="130" r="${z ? 16 : 13}" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="4 3"/>`;
+        h += `<circle class="ref-dot-ring" cx="${x}" cy="130" r="${z ? 12 : 8.5}" fill="${z ? "#dc2626" : it.c}" stroke="#fff" stroke-width="2.2"/>`;
+        h += `<text x="${ionX}" y="101" text-anchor="middle" font-size="25" font-weight="900" fill="${z ? "#dc2626" : "#0f172a"}">${it.ion}</text>`;
+        h += `<text x="${valX}" y="${valY}" text-anchor="middle" font-size="21" font-family="Consolas" font-weight="900" fill="${z ? "#dc2626" : "#0369a1"}">${fmtV(redV)}</text>`;
+        if (showO) {
+          const oxStr = `${it.metal} ${fmtV(oxV)}`;
+          const pw = Math.max(78, oxStr.length * 9.5 + 10);
+          h += `<rect x="${valX - pw / 2}" y="${oxY - 19}" width="${pw}" height="26" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>`;
+          h += `<text x="${valX}" y="${oxY - 1}" text-anchor="middle" font-size="16" font-family="Consolas,'Noto Sans TC'" font-weight="900" fill="#991b1b">${oxStr}</text>`;
+        }
+        if (z) {
+          h += `<text x="${x}" y="48" text-anchor="middle" font-size="21" font-weight="900" fill="#dc2626">新原點 0 V</text>`;
+          h += `<line x1="${x}" y1="54" x2="${x}" y2="66" stroke="#dc2626" stroke-width="4"/>`;
+          h += `<polygon points="${x},76 ${x - 8},63 ${x + 8},63" fill="#dc2626"/>`;
+        }
+        h += `</g>`;
       });
       svg.innerHTML = h;
     }
-    document.querySelectorAll(".ref-btn").forEach((b) => { b.onclick = () => { document.querySelectorAll(".ref-btn").forEach((x) => x.classList.remove("active")); b.classList.add("active"); draw(parseFloat(b.dataset.ref)); }; });
-    draw(0);
+
+    function drawVertical(sh, isUp) {
+      svg.setAttribute("viewBox", "0 0 920 444");
+      const axisX = 460;
+      const my = (v) => isUp
+        ? 380 - ((v + 3.15) / 4.72) * 294
+        : 86 + ((v + 3.15) / 4.72) * 294;
+      const rawYs = items.map((it) => my(it.e));
+      const labelYs = resolveVerticalY(rawYs, 35, 84, 388);
+      const anyOx = oxShown.size > 0;
+
+      let h = "";
+      // 垂直座標軸與方向箭頭（向上或向下）
+      h += `<line x1="${axisX}" y1="54" x2="${axisX}" y2="394" stroke="#0f172a" stroke-width="5"/>`;
+      if (isUp) {
+        h += `<polygon points="${axisX},34 ${axisX - 11},58 ${axisX + 11},58" fill="#0f172a"/>`;
+        h += `<text x="${axisX}" y="24" text-anchor="middle" font-size="19" font-weight="900" fill="#0369a1">▲ 還原電位 E°'<tspan dy="4" font-size="13">red</tspan><tspan dy="-4"> 愈高（氧化劑愈強）</tspan></text>`;
+        h += `<text x="${axisX}" y="432" text-anchor="middle" font-size="19" font-weight="900" fill="#b91c1c">▼ 氧化電位 E°'<tspan dy="4" font-size="13">ox</tspan><tspan dy="-4"> 愈高（還原劑愈強）</tspan></text>`;
+      } else {
+        h += `<polygon points="${axisX},412 ${axisX - 11},388 ${axisX + 11},388" fill="#0f172a"/>`;
+        h += `<text x="${axisX}" y="24" text-anchor="middle" font-size="19" font-weight="900" fill="#b91c1c">▲ 氧化電位 E°'<tspan dy="4" font-size="13">ox</tspan><tspan dy="-4"> 愈高（還原劑愈強）</tspan></text>`;
+        h += `<text x="${axisX}" y="434" text-anchor="middle" font-size="19" font-weight="900" fill="#0369a1">▼ 還原電位 E°'<tspan dy="4" font-size="13">red</tspan><tspan dy="-4"> 愈高（氧化劑愈強）</tspan></text>`;
+      }
+
+      // 左右兩欄標頭
+      h += `<rect x="206" y="38" width="224" height="30" rx="9" fill="#e0f2fe" stroke="#38bdf8" stroke-width="2"/>`;
+      h += `<text x="318" y="59" text-anchor="middle" font-size="18" font-weight="900" fill="#0369a1">標準還原電位 E°'<tspan dy="4" font-size="13">red</tspan><tspan dy="-4"> (V)</tspan></text>`;
+      h += `<rect x="492" y="38" width="252" height="30" rx="9" fill="${anyOx ? "#fee2e2" : "#f1f5f9"}" stroke="${anyOx ? "#f87171" : "#94a3b8"}" stroke-width="2"/>`;
+      h += `<text x="618" y="59" text-anchor="middle" font-size="18" font-weight="900" fill="${anyOx ? "#b91c1c" : "#475569"}">${anyOx ? '對照氧化電位 E°\'<tspan dy="4" font-size="13">ox</tspan><tspan dy="-4"> (V)</tspan>' : "👆 點選離子顯示氧化電位"}</text>`;
+
+      // 最左側距離不變雙向括弧
+      const yZn = my(-0.76), yCu = my(0.34), yAg = my(0.80);
+      const yCuAdj = isUp ? yCu + 3 : yCu - 3;
+      const yCuAdj2 = isUp ? yCu - 3 : yCu + 3;
+      h += `<path d="M 192 ${yZn} L 172 ${yZn} L 172 ${yCuAdj} L 192 ${yCuAdj}" fill="none" stroke="#0f766e" stroke-width="4"/>`;
+      h += `<text x="162" y="${(yZn + yCuAdj) / 2 - 2}" text-anchor="end" font-size="21" font-weight="900" fill="#0f766e">1.10 V</text>`;
+      h += `<text x="162" y="${(yZn + yCuAdj) / 2 + 20}" text-anchor="end" font-size="16" font-weight="800" fill="#0f766e">(Zn−Cu 不變)</text>`;
+      h += `<path d="M 192 ${yCuAdj2} L 172 ${yCuAdj2} L 172 ${yAg} L 192 ${yAg}" fill="none" stroke="#4f46e5" stroke-width="4"/>`;
+      h += `<text x="162" y="${(yCuAdj2 + yAg) / 2 + 7}" text-anchor="end" font-size="20" font-weight="900" fill="#4f46e5">0.46 V</text>`;
+
+      items.forEach((it, idx) => {
+        const dotY = rawYs[idx], ly = labelYs[idx];
+        const redV = it.e + sh, oxV = -redV;
+        const z = Math.abs(it.e - curRef) < 0.001, showO = oxShown.has(it.id);
+
+        h += `<g class="ref-node" data-id="${it.id}">`;
+        h += `<rect x="206" y="${ly - 16}" width="540" height="32" rx="8" fill="${z ? "rgba(254,226,226,0.45)" : "transparent"}"/>`;
+        // 左側：還原電位（金屬離子 + 數值）與導引線
+        h += `<line x1="430" y1="${ly}" x2="${axisX}" y2="${dotY}" stroke="${z ? "#dc2626" : "#94a3b8"}" stroke-width="${z ? 2.8 : 2}" stroke-dasharray="${Math.abs(ly - dotY) > 2 ? "4 3" : "none"}"/>`;
+        h += `<rect x="210" y="${ly - 15}" width="220" height="30" rx="8" fill="${z ? "#fef2f2" : "#ffffff"}" stroke="${z ? "#dc2626" : "#cbd5e1"}" stroke-width="${z ? 2.5 : 1.8}"/>`;
+        h += `<text x="224" y="${ly + 7}" font-size="22" font-weight="900" fill="${z ? "#dc2626" : "#0f172a"}">${it.ion}</text>`;
+        h += `<text x="418" y="${ly + 7}" text-anchor="end" font-size="21" font-family="Consolas" font-weight="900" fill="${z ? "#dc2626" : "#0369a1"}">${fmtV(redV)} V</text>`;
+
+        // 中央軸上刻點
+        h += `<line x1="${axisX - 10}" y1="${dotY}" x2="${axisX + 10}" y2="${dotY}" stroke="${z ? "#dc2626" : "#334155"}" stroke-width="${z ? 4.5 : 2.8}"/>`;
+        if (showO) h += `<circle cx="${axisX}" cy="${dotY}" r="${z ? 15 : 12.5}" fill="none" stroke="#ef4444" stroke-width="2.8" stroke-dasharray="4 3"/>`;
+        h += `<circle class="ref-dot-ring" cx="${axisX}" cy="${dotY}" r="${z ? 11 : 8.2}" fill="${z ? "#dc2626" : it.c}" stroke="#fff" stroke-width="2.2"/>`;
+
+        // 右側：對照氧化電位（點擊展開）
+        if (showO) {
+          h += `<line x1="${axisX}" y1="${dotY}" x2="492" y2="${ly}" stroke="#ef4444" stroke-width="2.2" stroke-dasharray="${Math.abs(ly - dotY) > 2 ? "4 3" : "none"}"/>`;
+          h += `<rect x="492" y="${ly - 15}" width="252" height="30" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="2"/>`;
+          h += `<text x="506" y="${ly + 6}" font-size="18" font-weight="900" fill="#7f1d1d">${it.metal}|${it.ion}</text>`;
+          h += `<text x="734" y="${ly + 7}" text-anchor="end" font-size="21" font-family="Consolas" font-weight="900" fill="#b91c1c">${fmtV(oxV)} V</text>`;
+        }
+
+        // 最右側：新原點 0 V 徽章
+        if (z) {
+          h += `<rect x="760" y="${ly - 15}" width="148" height="30" rx="9" fill="#dc2626"/>`;
+          h += `<text x="834" y="${ly + 6}" text-anchor="middle" font-size="18" font-weight="900" fill="#ffffff">◀ 新原點 0 V</text>`;
+        }
+        h += `</g>`;
+      });
+      svg.innerHTML = h;
+    }
+
+    function draw() {
+      const sh = -curRef;
+      document.getElementById("ref-shift-txt").textContent = `${fmtV(sh)} V`;
+      if (curDir === "horiz") drawHoriz(sh);
+      else drawVertical(sh, curDir === "up");
+      syncOxBtn();
+      setTimeout(fitPage, 20);
+    }
+
+    svg.addEventListener("click", (ev) => {
+      const node = ev.target.closest(".ref-node");
+      if (!node) return;
+      const id = node.dataset.id;
+      if (oxShown.has(id)) oxShown.delete(id);
+      else oxShown.add(id);
+      draw();
+    });
+
+    if (oxBtn) {
+      oxBtn.onclick = () => {
+        if (oxShown.size === items.length) oxShown.clear();
+        else items.forEach((it) => oxShown.add(it.id));
+        draw();
+      };
+    }
+
+    document.querySelectorAll(".ref-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".ref-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curRef = parseFloat(b.dataset.ref);
+        draw();
+      };
+    });
+
+    document.querySelectorAll(".ref-dir-btn").forEach((b) => {
+      b.onclick = () => {
+        document.querySelectorAll(".ref-dir-btn").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        curDir = b.dataset.dir;
+        draw();
+      };
+    });
+
+    draw();
   })();
 
   // 7. 能斯特與 E-logQ 動態直線圖
@@ -3628,7 +4028,7 @@ function initSimulators() {
       de.className = "readout-val " + (E > 0.001 ? "pos" : E < -0.001 ? "neg" : "warn");
       const desc = document.getElementById("nernst-desc");
       if (mode === "conc") desc.textContent = Math.abs(cA - cC) < 0.002 ? "⚖️ 兩側等濃度：達化學平衡 (E = 0)" : (cA < cC ? "🔋 左稀(陽極−) → 右濃(陰極+)" : "🔄 極性反轉！右稀(陽極−) → 左濃(陰極+)");
-      else desc.textContent = E > m.e0 + 0.001 ? "📈 電壓高於標準值（傾向向右）" : (E < m.e0 - 0.001 ? "📉 電壓低於標準值（傾向向左）" : "⚖️ 標準狀態 (Q = 1, E = E°)");
+      else desc.textContent = E > m.e0 + 0.001 ? "📈 電壓高於標準值（傾向向右）" : (E < m.e0 - 0.001 ? "📉 電壓低於標準值（傾向向左）" : "⚖️ 標準狀態 (Q = 1, ΔEcell = ΔE°cell)");
 
       const W = 460, H = 285, pL = 96, pR = 16, pT = 26, pB = 48;
       const xMin = -4, xMax = 6.5, yMin = m.e0 - 0.25, yMax = m.e0 + 0.25;
@@ -3642,8 +4042,8 @@ function initSimulators() {
         <line x1="${pL}" y1="${y0}" x2="${W - pR}" y2="${y0}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6 4"/>
         <line x1="${mx(xMin)}" y1="${my(y1)}" x2="${mx(xMax)}" y2="${my(y2)}" stroke="#6d28d9" stroke-width="4.5"/>
         <circle cx="${cx}" cy="${cy}" r="10" fill="#dc2626" stroke="#fff" stroke-width="3"/>
-        <text x="12" y="${pT + 14}" font-size="19" font-weight="900" fill="#334155">E (V)</text>
-        <text x="${pL - 6}" y="${y0 + 6}" text-anchor="end" font-size="19.5" font-weight="900" fill="#0f172a">E°=${m.e0.toFixed(2)}</text>
+        <text x="8" y="${pT + 14}" font-size="18" font-weight="900" fill="#334155">ΔE<tspan dy="4" font-size="12">cell</tspan><tspan dy="-4">(V)</tspan></text>
+        <text x="${pL - 6}" y="${y0 + 6}" text-anchor="end" font-size="17" font-weight="900" fill="#0f172a">ΔE°<tspan dy="4" font-size="11">cell</tspan><tspan dy="-4">=${m.e0.toFixed(2)}</tspan></text>
         <text x="${pL}" y="${H - 14}" text-anchor="middle" font-size="19" font-weight="900" fill="#475569">-4</text>
         <text x="${x0}" y="${H - 14}" text-anchor="middle" font-size="21" font-weight="900" fill="#0f172a">0</text>
         <text x="${mx(6)}" y="${H - 14}" text-anchor="middle" font-size="19" font-weight="900" fill="#475569">+6</text>
@@ -3658,32 +4058,96 @@ function initSimulators() {
     upd();
   })();
 
-  // 8. 雙電池順接／逆接
+  // 8. 單電池測量 ＆ 雙電池順接／逆接
   (function () {
-    const bS = document.getElementById("dual-series"), bO = document.getElementById("dual-oppose");
-    if (!bS) return;
-    function setD(ser) {
-      bS.classList.toggle("active", ser); bO.classList.toggle("active", !ser);
-      document.getElementById("d-volt").textContent = ser ? "2.15 V" : "0.97 V";
-      document.getElementById("d-box2").setAttribute("fill", ser ? "#f0fdfa" : "#fef2f2");
-      document.getElementById("d-box2").setAttribute("stroke", ser ? "#0f766e" : "#dc2626");
-      document.getElementById("d-box2-lbl").setAttribute("fill", ser ? "#0f766e" : "#b91c1c");
-      document.getElementById("d-box2-lbl").textContent = ser ? "電池Ⅱ：電化電池 (+0.59V)" : "⚠️ 電池Ⅱ變電解池 (−0.59V)";
-      document.getElementById("d-c-sym").textContent = ser ? "Ni" : "Cu";
-      document.getElementById("d-d-sym").textContent = ser ? "Cu" : "Ni";
-      document.getElementById("d-c-plate").setAttribute("fill", ser ? "#f59e0b" : "#b45309");
-      document.getElementById("d-d-plate").setAttribute("fill", ser ? "#b45309" : "#f59e0b");
-      document.getElementById("d-c-liq")?.setAttribute("fill", ser ? "#dcfce7" : "#bae6fd");
-      document.getElementById("d-d-liq")?.setAttribute("fill", ser ? "#bae6fd" : "#dcfce7");
+    const bBoth = document.getElementById("dual-both-single");
+    const bS1 = document.getElementById("dual-single1");
+    const bS2 = document.getElementById("dual-single2");
+    const bSer = document.getElementById("dual-series");
+    const bOpp = document.getElementById("dual-oppose");
+    if (!bSer) return;
+    const allBtns = [bBoth, bS1, bS2, bSer, bOpp];
+
+    function setMode(mode) {
+      allBtns.forEach((b) => b?.classList.remove("active"));
+      const btnMap = { both: bBoth, s1: bS1, s2: bS2, series: bSer, oppose: bOpp };
+      btnMap[mode]?.classList.add("active");
+
+      const isDual = mode === "series" || mode === "oppose";
+      const isOpp = mode === "oppose";
+      const c1Active = mode !== "s2";
+      const c2Active = mode !== "s1";
+
+      // 外電路與伏特計切換
+      document.getElementById("d-wire-dual").style.display = isDual ? "block" : "none";
+      document.getElementById("d-wire-s1").style.display = (mode === "both" || mode === "s1") ? "block" : "none";
+      document.getElementById("d-wire-s2").style.display = (mode === "both" || mode === "s2") ? "block" : "none";
+      const midSt = document.getElementById("d-mid-status");
+      if (midSt) midSt.style.display = isDual ? "none" : "block";
+
+      // 電池Ⅰ 狀態
+      document.getElementById("d-cell1-group").setAttribute("opacity", c1Active ? "1" : "0.38");
+      document.getElementById("d-ions-c1").style.display = c1Active ? "block" : "none";
+      document.getElementById("d-a-role").textContent = c1Active ? "陽極(−)" : "未連接";
+      document.getElementById("d-b-role").textContent = c1Active ? "陰極(+)" : "未連接";
+      document.getElementById("d-box1-lbl").textContent =
+        mode === "s2" ? "電池Ⅰ：未連接（開路待機）"
+        : isDual ? "電池Ⅰ：電化電池 (1.56V 主導)"
+        : "電池Ⅰ：單獨測量 (+1.56V)";
+
+      // 電池Ⅱ 狀態
+      document.getElementById("d-cell2-group").setAttribute("opacity", c2Active ? "1" : "0.38");
+      document.getElementById("d-ions-c2").style.display = c2Active ? "block" : "none";
+      document.getElementById("d-box2").setAttribute("fill", isOpp ? "#fef2f2" : "#f0fdfa");
+      document.getElementById("d-box2").setAttribute("stroke", isOpp ? "#dc2626" : "#0f766e");
+      document.getElementById("d-box2-lbl").setAttribute("fill", isOpp ? "#b91c1c" : "#0f766e");
+      document.getElementById("d-box2-lbl").textContent =
+        mode === "s1" ? "電池Ⅱ：未連接（開路待機）"
+        : isOpp ? "⚠️ 電池Ⅱ變電解池 (−0.59V)"
+        : mode === "series" ? "電池Ⅱ：電化電池 (+0.59V)"
+        : "電池Ⅱ：單獨測量 (+0.59V)";
+
+      document.getElementById("d-c-sym").textContent = isOpp ? "Cu" : "Ni";
+      document.getElementById("d-d-sym").textContent = isOpp ? "Ni" : "Cu";
+      document.getElementById("d-c-plate").setAttribute("fill", isOpp ? "#b45309" : "#f59e0b");
+      document.getElementById("d-d-plate").setAttribute("fill", isOpp ? "#f59e0b" : "#b45309");
+      document.getElementById("d-c-liq")?.setAttribute("fill", isOpp ? "#bae6fd" : "#dcfce7");
+      document.getElementById("d-d-liq")?.setAttribute("fill", isOpp ? "#dcfce7" : "#bae6fd");
       const dIC = document.getElementById("d-ion-c-txt"), dID = document.getElementById("d-ion-d-txt");
-      if (dIC) dIC.textContent = ser ? "→ Ni²⁺" : "→ Cu²⁺";
-      if (dID) dID.textContent = ser ? "Cu²⁺ →" : "Ni²⁺ →";
-      document.getElementById("d-c-role").textContent = ser ? "陽極(−)" : "被迫陽(+)!";
-      document.getElementById("d-d-role").textContent = ser ? "陰極(+)" : "被迫陰(−)!";
-      document.getElementById("dual-formula").innerHTML = ser ? 'ΔE° = 1.56 + 0.59 = <strong style="color:#4ade80;">2.15 V</strong>' : 'ΔE° = 1.56 − 0.59 = <strong style="color:#fbbf24;">0.97 V</strong>';
-      document.getElementById("dual-c2-rxn").textContent = ser ? "電池Ⅱ：Ni → Ni²⁺ + 2e⁻；Cu²⁺ + 2e⁻ → Cu" : "電池Ⅱ(電解池)：Cu → Cu²⁺ + 2e⁻；Ni²⁺ + 2e⁻ → Ni";
+      if (dIC) dIC.textContent = isOpp ? "→ Cu²⁺" : "→ Ni²⁺";
+      if (dID) dID.textContent = isOpp ? "Ni²⁺ →" : "Cu²⁺ →";
+      document.getElementById("d-c-role").textContent = !c2Active ? "未連接" : isOpp ? "被迫陽(+)!" : "陽極(−)";
+      document.getElementById("d-d-role").textContent = !c2Active ? "未連接" : isOpp ? "被迫陰(−)!" : "陰極(+)";
+
+      // 伏特計讀數與底部公式讀出
+      const dVolt = document.getElementById("d-volt");
+      if (dVolt) dVolt.textContent = isOpp ? "0.97 V" : "2.15 V";
+      const fm = document.getElementById("dual-formula");
+      const rx = document.getElementById("dual-c2-rxn");
+      if (mode === "both") {
+        fm.innerHTML = '連接前：<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span>(Zn|Ag⁺) = <strong style="color:#4ade80;">1.56 V</strong> ｜ <span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span>(Ni|Cu²⁺) = <strong style="color:#4ade80;">0.59 V</strong>';
+        rx.textContent = "兩單電池獨立測量：Zn→Ag (+1.56V)、Ni→Cu (+0.59V)";
+      } else if (mode === "s1") {
+        fm.innerHTML = '<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,1</span></span></span>(Zn|Ag⁺) = 0.76 + 0.80 = <strong style="color:#4ade80;">1.56 V</strong>';
+        rx.textContent = "單測電池Ⅰ：Zn → Zn²⁺ + 2e⁻；Ag⁺ + e⁻ → Ag";
+      } else if (mode === "s2") {
+        fm.innerHTML = '<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell,2</span></span></span>(Ni|Cu²⁺) = 0.25 + 0.34 = <strong style="color:#4ade80;">0.59 V</strong>';
+        rx.textContent = "單測電池Ⅱ：Ni → Ni²⁺ + 2e⁻；Cu²⁺ + 2e⁻ → Cu";
+      } else if (mode === "series") {
+        fm.innerHTML = '<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = 1.56 + 0.59 = <strong style="color:#4ade80;">2.15 V</strong>';
+        rx.textContent = "電池Ⅱ：Ni → Ni²⁺ + 2e⁻；Cu²⁺ + 2e⁻ → Cu";
+      } else {
+        fm.innerHTML = '<span class="esym">ΔE<span class="esym-sc"><span class="esym-sup">°</span><span class="esym-sub">cell</span></span></span> = 1.56 − 0.59 = <strong style="color:#fbbf24;">0.97 V</strong>';
+        rx.textContent = "電池Ⅱ(電解池)：Cu → Cu²⁺ + 2e⁻；Ni²⁺ + 2e⁻ → Ni";
+      }
     }
-    bS.onclick = () => setD(true); bO.onclick = () => setD(false);
+
+    bBoth.onclick = () => setMode("both");
+    bS1.onclick = () => setMode("s1");
+    bS2.onclick = () => setMode("s2");
+    bSer.onclick = () => setMode("series");
+    bOpp.onclick = () => setMode("oppose");
+    setMode("both");
   })();
 
   // 9. 水溶液電解模擬器
@@ -3760,7 +4224,7 @@ function initSimulators() {
       bZn.classList.toggle("active", m === "zn"); bSn.classList.toggle("active", m === "sn");
       const c = m === "zn" ? "#cbd5e1" : "#fde68a";
       ["coat-l", "coat-r", "coat-mid"].forEach((id) => document.getElementById(id).setAttribute("fill", c));
-      document.getElementById("coat-lbl").textContent = m === "zn" ? "鍍鋅層 Zn (−0.76V)" : "鍍錫層 Sn (−0.14V)";
+      document.getElementById("coat-lbl").textContent = m === "zn" ? "鍍鋅層 Zn (Zn²⁺|Zn −0.76V)" : "鍍錫層 Sn (Sn²⁺|Sn −0.14V)";
       document.getElementById("coat-mid").style.display = sc ? "none" : "block";
       document.getElementById("scratch-fx").style.display = sc ? "block" : "none";
       const arr = document.getElementById("rust-arrow"), sp = document.getElementById("rust-spot");
